@@ -1,0 +1,39 @@
+{
+  "name": "luzon-lifeline-foundry-c2",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Palantir Foundry OSDK Contested Logistics & Typhoon Disaster Relief C2 Demonstration for a 50-aircraft BETA Technologies MV250 Cargo UAV Fleet over Luzon",
+  "scripts": {
+    "dev": "vite",
+    "start": "tsx server/index.ts",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "seed": "python3 foundry/transforms/seed_theater_datasets.py",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@osdk/client": "^2.1.0",
+    "@osdk/oauth": "^1.0.0",
+    "cors": "^2.8.5",
+    "express": "^5.1.0",
+    "leaflet": "^1.9.4",
+    "lucide-react": "^0.511.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.17",
+    "@types/express": "^5.0.1",
+    "@types/leaflet": "^1.9.18",
+    "@types/node": "^22.15.0",
+    "@types/react": "^19.1.2",
+    "@types/react-dom": "^19.1.2",
+    "@vitejs/plugin-react": "^4.4.1",
+    "concurrently": "^9.1.2",
+    "tsx": "^4.19.4",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5",
+    "vitest": "^3.1.3"
+  }
+}

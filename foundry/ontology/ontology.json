@@ -1,0 +1,329 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.luzon-lifeline-001",
+  "apiName": "luzon-lifeline-c2",
+  "displayName": "Operation Luzon Lifeline — MV250 Contested Logistics Ontology",
+  "description": "Palantir Foundry Ontology modeling a 50-aircraft BETA Technologies MV250 cargo UAV fleet, Philippine theater airfields & austere VTOL landing zones, transport missions, weather-aware flight plans, C2 communications, typhoon weather hazards, and disaster relief cargo demand across Luzon and Southern Philippines supply hubs.",
+  "version": "2.0.0",
+  "objectTypes": [
+    {
+      "apiName": "Mv250Aircraft",
+      "rid": "ri.ontology.main.object-type.mv250-aircraft",
+      "displayName": "MV250 Cargo UAV",
+      "pluralDisplayName": "MV250 Cargo UAVs",
+      "primaryKey": "aircraftId",
+      "titleProperty": "callsign",
+      "backingDataset": "/LuzonLifeline/datasets/mv250_aircraft",
+      "properties": {
+        "aircraftId": { "type": "string", "description": "Unique tail identifier (MV250-01 through MV250-50)" },
+        "callsign": { "type": "string", "description": "Tactical radio callsign (LIFELINE-01..50)" },
+        "serialNumber": { "type": "string", "description": "BETA Technologies airframe serial" },
+        "squadron": { "type": "string", "description": "Assigned UAV Logistics Detachment" },
+        "status": { "type": "string", "enum": ["IN_FLIGHT", "LOADING", "UNLOADING", "READY", "REFUELING", "MAINTENANCE", "EMERGENCY"] },
+        "autonomyMode": { "type": "string", "enum": ["MATRIX_AUTONOMOUS", "SUPERVISED_BLOS", "REMOTE_OVERRIDE", "GROUND_IDLE"] },
+        "autonomyFirmware": { "type": "string", "description": "Sikorsky Matrix autonomy release" },
+        "homeAirfieldId": { "type": "string" },
+        "currentAirfieldId": { "type": "string", "nullable": true },
+        "assignedMissionId": { "type": "string", "nullable": true },
+        "activeFlightPlanId": { "type": "string", "nullable": true },
+        "latitude": { "type": "double" },
+        "longitude": { "type": "double" },
+        "geopoint": { "type": "geopoint" },
+        "altitudeFt": { "type": "integer" },
+        "groundSpeedKts": { "type": "integer" },
+        "headingDeg": { "type": "integer" },
+        "fuelLbs": { "type": "double", "description": "JP-8 / JP-5 fuel remaining (max 1,100 lbs)" },
+        "maxFuelLbs": { "type": "double" },
+        "batterySocPct": { "type": "double", "description": "Hybrid-electric VTOL buffer battery state of charge (%)" },
+        "payloadLbs": { "type": "double", "description": "Current onboard cargo weight (max 2,000 lbs)" },
+        "maxPayloadLbs": { "type": "double" },
+        "cabinVolumeUsedCuFt": { "type": "double", "description": "Cabin volume utilized (max 250 cu ft)" },
+        "jmicLoaded": { "type": "integer", "description": "Joint Modular Intermodal Containers onboard (0-3)" },
+        "turbogeneratorHours": { "type": "double", "description": "GE Aerospace 1.3 MW hybrid turbogenerator runtime" },
+        "offboardPowerActive": { "type": "boolean", "description": "Exporting ground power via 1.3 MW turbogenerator" },
+        "healthScorePct": { "type": "integer" },
+        "sortiesCompleted": { "type": "integer" },
+        "totalCargoDeliveredLbs": { "type": "double" },
+        "lastTelemetryAt": { "type": "timestamp" }
+      }
+    },
+    {
+      "apiName": "Airfield",
+      "rid": "ri.ontology.main.object-type.airfield",
+      "displayName": "Theater Airfield / LZ",
+      "pluralDisplayName": "Theater Airfields & LZs",
+      "primaryKey": "airfieldId",
+      "titleProperty": "name",
+      "backingDataset": "/LuzonLifeline/datasets/airfields",
+      "properties": {
+        "airfieldId": { "type": "string", "description": "ICAO code or austere LZ identifier" },
+        "name": { "type": "string" },
+        "region": { "type": "string" },
+        "role": { "type": "string", "enum": ["SOUTHERN_SUPPLY_HUB", "STAGING_HUB", "DISASTER_RELIEF_AIRFIELD", "AUSTERE_VTOL_LZ"] },
+        "latitude": { "type": "double" },
+        "longitude": { "type": "double" },
+        "geopoint": { "type": "geopoint" },
+        "elevationFt": { "type": "integer" },
+        "runwayLengthFt": { "type": "integer" },
+        "runwayStatus": { "type": "string", "enum": ["OPEN", "DEGRADED_VTOL_ONLY", "OBSTRUCTED", "NONE_VTOL_PAD"] },
+        "vtolPadsTotal": { "type": "integer" },
+        "vtolPadsOccupied": { "type": "integer" },
+        "jp8ReserveGal": { "type": "integer" },
+        "cargoStockLbs": { "type": "integer" },
+        "cargoDemandLbs": { "type": "integer" },
+        "typhoonDamageLevel": { "type": "string", "enum": ["NONE", "MINOR", "MODERATE", "SEVERE", "CATASTROPHIC"] },
+        "roadAccessStatus": { "type": "string", "enum": ["OPEN", "RESTRICTED", "SEVERED"] },
+        "gridPowerStatus": { "type": "string", "enum": ["NORMAL", "GENERATOR", "OUTAGE"] },
+        "windKts": { "type": "integer" },
+        "windDirDeg": { "type": "integer" },
+        "visibilityNm": { "type": "double" },
+        "ceilingFt": { "type": "integer" },
+        "supportedDeliveryMethods": { "type": "array<string>" },
+        "notes": { "type": "string" }
+      }
+    },
+    {
+      "apiName": "TransportMission",
+      "rid": "ri.ontology.main.object-type.transport-mission",
+      "displayName": "Transport Mission",
+      "pluralDisplayName": "Transport Missions",
+      "primaryKey": "missionId",
+      "titleProperty": "missionCode",
+      "backingDataset": "/LuzonLifeline/datasets/transport_missions",
+      "properties": {
+        "missionId": { "type": "string" },
+        "missionCode": { "type": "string" },
+        "priority": { "type": "string", "enum": ["FLASH", "IMMEDIATE", "PRIORITY", "ROUTINE"] },
+        "status": { "type": "string", "enum": ["PLANNED", "ASSIGNED", "EN_ROUTE_PICKUP", "LOADING", "IN_TRANSIT", "DELIVERING", "COMPLETED", "DIVERTED", "ABORTED"] },
+        "pickupAirfieldId": { "type": "string" },
+        "deliveryAirfieldId": { "type": "string" },
+        "assignedAircraftId": { "type": "string", "nullable": true },
+        "flightPlanId": { "type": "string", "nullable": true },
+        "cargoCategory": { "type": "string", "enum": ["MEDICAL_TRAUMA", "CLEAN_WATER", "FOOD_MRE", "GENERATOR_POWER", "COMMS_STARLINK", "SHELTER_TARPS", "FUEL_BLADDER"] },
+        "cargoDescription": { "type": "string" },
+        "cargoWeightLbs": { "type": "double" },
+        "cargoVolumeCuFt": { "type": "double" },
+        "jmicCount": { "type": "integer" },
+        "deliveryMethod": { "type": "string", "enum": ["VTOL_LAND_UNLOAD", "CTOL_RUNWAY_UNLOAD", "LOW_ALTITUDE_AIRDROP", "SLING_LOAD_RELEASE", "HOVER_POWER_SUPPORT"] },
+        "requiresColdChain": { "type": "boolean" },
+        "requiresOffboardPower": { "type": "boolean" },
+        "requestedByUnit": { "type": "string" },
+        "createdAt": { "type": "timestamp" },
+        "estimatedArrivalAt": { "type": "timestamp", "nullable": true },
+        "completedAt": { "type": "timestamp", "nullable": true },
+        "progressPct": { "type": "double" },
+        "notes": { "type": "string" }
+      }
+    },
+    {
+      "apiName": "FlightPlan",
+      "rid": "ri.ontology.main.object-type.flight-plan",
+      "displayName": "Flight Plan",
+      "pluralDisplayName": "Flight Plans",
+      "primaryKey": "flightPlanId",
+      "titleProperty": "flightPlanId",
+      "backingDataset": "/LuzonLifeline/datasets/flight_plans",
+      "properties": {
+        "flightPlanId": { "type": "string" },
+        "missionId": { "type": "string" },
+        "aircraftId": { "type": "string", "nullable": true },
+        "originAirfieldId": { "type": "string" },
+        "destinationAirfieldId": { "type": "string" },
+        "routeType": { "type": "string", "enum": ["DIRECT_VTOL", "WEATHER_AVOIDANCE_CORRIDOR", "COASTAL_LOW_LEVEL", "HIGH_ALTITUDE_FERRY"] },
+        "waypointsJson": { "type": "string", "description": "Ordered JSON waypoint array with lat/lon/alt/speed/action" },
+        "totalDistanceNm": { "type": "double" },
+        "estimatedFlightTimeMin": { "type": "integer" },
+        "cruiseAltitudeFt": { "type": "integer" },
+        "cruiseSpeedKts": { "type": "integer" },
+        "estimatedFuelBurnLbs": { "type": "double" },
+        "fuelReserveLbs": { "type": "double" },
+        "rangeEnvelopeStatus": { "type": "string", "enum": ["WITHIN_TACTICAL_250NM", "WITHIN_INTRA_THEATER_750NM", "FERRY_PROFILE_1300NM", "EXCEEDS_ENVELOPE"] },
+        "weatherHazardRisk": { "type": "string", "enum": ["LOW", "MODERATE", "HIGH"] },
+        "approvalStatus": { "type": "string", "enum": ["DRAFT", "VALIDATED", "APPROVED", "ACTIVE", "COMPLETED", "DIVERTED"] },
+        "approvedBy": { "type": "string", "nullable": true },
+        "updatedAt": { "type": "timestamp" }
+      }
+    },
+    {
+      "apiName": "C2Message",
+      "rid": "ri.ontology.main.object-type.c2-message",
+      "displayName": "C2 Message",
+      "pluralDisplayName": "C2 Messages",
+      "primaryKey": "messageId",
+      "titleProperty": "messageType",
+      "backingDataset": "/LuzonLifeline/datasets/c2_messages",
+      "properties": {
+        "messageId": { "type": "string" },
+        "timestamp": { "type": "timestamp" },
+        "messageType": { "type": "string", "enum": ["TASKING_ORDER", "FLIGHT_PLAN_AUTH", "POSITION_REPORT", "DELIVERY_CONFIRM", "WEATHER_ADVISORY", "DIVERT_ORDER", "MAINTENANCE_ALERT", "EMERGENCY_RTB", "SITREP"] },
+        "priority": { "type": "string", "enum": ["FLASH", "IMMEDIATE", "PRIORITY", "ROUTINE"] },
+        "sender": { "type": "string" },
+        "recipient": { "type": "string" },
+        "channel": { "type": "string", "enum": ["SATCOM_BLOS", "LINK_16", "MATRIX_AUTONOMY", "VHF_ATC"] },
+        "aircraftId": { "type": "string", "nullable": true },
+        "missionId": { "type": "string", "nullable": true },
+        "airfieldId": { "type": "string", "nullable": true },
+        "body": { "type": "string" },
+        "acknowledged": { "type": "boolean" },
+        "acknowledgedBy": { "type": "string", "nullable": true }
+      }
+    },
+    {
+      "apiName": "WeatherHazard",
+      "rid": "ri.ontology.main.object-type.weather-hazard",
+      "displayName": "Weather Hazard",
+      "pluralDisplayName": "Weather Hazards",
+      "primaryKey": "hazardId",
+      "titleProperty": "name",
+      "backingDataset": "/LuzonLifeline/datasets/weather_hazards",
+      "properties": {
+        "hazardId": { "type": "string" },
+        "name": { "type": "string" },
+        "hazardType": { "type": "string", "enum": ["TYPHOON_REMNANT", "SEVERE_TURBULENCE", "FLOOD_ZONE", "MOUNTAIN_OBSCURATION", "COASTAL_GALE"] },
+        "severity": { "type": "string", "enum": ["EXTREME", "HIGH", "MODERATE"] },
+        "centerLat": { "type": "double" },
+        "centerLon": { "type": "double" },
+        "radiusNm": { "type": "double" },
+        "maxWindKts": { "type": "integer" },
+        "ceilingFt": { "type": "integer" },
+        "advisoryText": { "type": "string" },
+        "active": { "type": "boolean" }
+      }
+    },
+    {
+      "apiName": "CargoDemand",
+      "rid": "ri.ontology.main.object-type.cargo-demand",
+      "displayName": "Relief Cargo Demand",
+      "pluralDisplayName": "Relief Cargo Demands",
+      "primaryKey": "demandId",
+      "titleProperty": "cargoCategory",
+      "backingDataset": "/LuzonLifeline/datasets/cargo_demands",
+      "properties": {
+        "demandId": { "type": "string" },
+        "airfieldId": { "type": "string" },
+        "cargoCategory": { "type": "string" },
+        "requestedLbs": { "type": "integer" },
+        "deliveredLbs": { "type": "integer" },
+        "urgency": { "type": "string", "enum": ["CRITICAL", "HIGH", "STANDARD"] },
+        "affectedPopulation": { "type": "integer" },
+        "preferredDeliveryMethod": { "type": "string" },
+        "status": { "type": "string", "enum": ["OPEN", "IN_PROGRESS", "FULFILLED"] },
+        "notes": { "type": "string" }
+      }
+    }
+  ],
+  "linkTypes": [
+    {
+      "apiName": "aircraftAssignedMission",
+      "fromObjectType": "Mv250Aircraft",
+      "toObjectType": "TransportMission",
+      "cardinality": "MANY_TO_ONE",
+      "foreignKey": "assignedMissionId"
+    },
+    {
+      "apiName": "aircraftHomeBase",
+      "fromObjectType": "Mv250Aircraft",
+      "toObjectType": "Airfield",
+      "cardinality": "MANY_TO_ONE",
+      "foreignKey": "homeAirfieldId"
+    },
+    {
+      "apiName": "missionPickupAirfield",
+      "fromObjectType": "TransportMission",
+      "toObjectType": "Airfield",
+      "cardinality": "MANY_TO_ONE",
+      "foreignKey": "pickupAirfieldId"
+    },
+    {
+      "apiName": "missionDeliveryAirfield",
+      "fromObjectType": "TransportMission",
+      "toObjectType": "Airfield",
+      "cardinality": "MANY_TO_ONE",
+      "foreignKey": "deliveryAirfieldId"
+    },
+    {
+      "apiName": "missionFlightPlan",
+      "fromObjectType": "TransportMission",
+      "toObjectType": "FlightPlan",
+      "cardinality": "ONE_TO_ONE",
+      "foreignKey": "flightPlanId"
+    },
+    {
+      "apiName": "c2MessageContext",
+      "fromObjectType": "C2Message",
+      "toObjectType": "TransportMission",
+      "cardinality": "MANY_TO_ONE",
+      "foreignKey": "missionId"
+    }
+  ],
+  "actionTypes": [
+    {
+      "apiName": "createTransportMission",
+      "rid": "ri.ontology.main.action-type.create-transport-mission",
+      "displayName": "Create Transport Mission & Flight Plan",
+      "description": "Validates MV250 payload-range envelope, creates a TransportMission and weather-aware FlightPlan, optionally assigns a ready MV250, and logs a TASKING_ORDER C2Message.",
+      "functionBacked": "luzonLifelineFunctions::createTransportMission",
+      "parameters": [
+        "pickupAirfieldId",
+        "deliveryAirfieldId",
+        "cargoCategory",
+        "cargoDescription",
+        "cargoWeightLbs",
+        "jmicCount",
+        "deliveryMethod",
+        "priority",
+        "assignedAircraftId",
+        "routeType",
+        "requiresColdChain",
+        "requiresOffboardPower",
+        "requestedByUnit"
+      ]
+    },
+    {
+      "apiName": "assignAircraftToMission",
+      "rid": "ri.ontology.main.action-type.assign-aircraft",
+      "displayName": "Assign MV250 to Mission",
+      "description": "Assigns a READY MV250 aircraft to a PLANNED transport mission, activates its FlightPlan, and transmits an autonomous Matrix tasking order.",
+      "functionBacked": "luzonLifelineFunctions::assignAircraftToMission",
+      "parameters": ["missionId", "aircraftId"]
+    },
+    {
+      "apiName": "rerouteFlightPlan",
+      "rid": "ri.ontology.main.action-type.reroute-flight-plan",
+      "displayName": "Re-route Flight Plan",
+      "description": "Recomputes waypoints for weather avoidance, coastal low-level transit, or high-altitude ferry, updating distance, fuel burn, and emitting a FLIGHT_PLAN_AUTH C2 message.",
+      "functionBacked": "luzonLifelineFunctions::rerouteFlightPlan",
+      "parameters": ["flightPlanId", "routeType", "cruiseAltitudeFt"]
+    },
+    {
+      "apiName": "divertAircraft",
+      "rid": "ri.ontology.main.action-type.divert-aircraft",
+      "displayName": "Divert Airborne MV250",
+      "description": "Redirects an airborne MV250 to an alternate airfield/LZ, updates FlightPlan and TransportMission status, and dispatches a FLASH/IMMEDIATE DIVERT_ORDER C2 message.",
+      "functionBacked": "luzonLifelineFunctions::divertAircraft",
+      "parameters": ["aircraftId", "alternateAirfieldId", "reason"]
+    },
+    {
+      "apiName": "sendC2Message",
+      "rid": "ri.ontology.main.action-type.send-c2-message",
+      "displayName": "Transmit C2 Message",
+      "description": "Creates a new C2Message on SATCOM BLOS, Link-16, Matrix Autonomy, or VHF ATC channels.",
+      "functionBacked": "luzonLifelineFunctions::sendC2Message",
+      "parameters": ["messageType", "priority", "sender", "recipient", "channel", "body", "aircraftId", "missionId", "airfieldId"]
+    },
+    {
+      "apiName": "acknowledgeC2Message",
+      "rid": "ri.ontology.main.action-type.ack-c2-message",
+      "displayName": "Acknowledge C2 Message",
+      "description": "Marks a C2 alert or position report as acknowledged by the watch officer.",
+      "parameters": ["messageId", "acknowledgedBy"]
+    },
+    {
+      "apiName": "autoDispatchFleet",
+      "rid": "ri.ontology.main.action-type.auto-dispatch-fleet",
+      "displayName": "AIP Auto-Dispatch Ready Fleet",
+      "description": "Matches READY MV250s to unfulfilled Luzon CargoDemand and PLANNED missions optimizing payload-range envelope, hub supply stock, and disaster urgency.",
+      "functionBacked": "luzonLifelineFunctions::autoDispatchFleet",
+      "parameters": ["maxDispatches"]
+    }
+  ]
+}
