@@ -151,11 +151,21 @@ export class FoundryOntologyStore {
     };
 
     this.airfields = INITIAL_AIRFIELDS.map((a) => ({
+      $apiName: 'Airfield' as const,
+      $primaryKey: a.airfieldId,
       ...a,
       supportedDeliveryMethods: [...a.supportedDeliveryMethods],
     }));
-    this.weatherHazards = INITIAL_WEATHER_HAZARDS.map((w) => ({ ...w }));
-    this.cargoDemands = INITIAL_CARGO_DEMANDS.map((d) => ({ ...d }));
+    this.weatherHazards = INITIAL_WEATHER_HAZARDS.map((w) => ({
+      $apiName: 'WeatherHazard' as const,
+      $primaryKey: w.hazardId,
+      ...w,
+    }));
+    this.cargoDemands = INITIAL_CARGO_DEMANDS.map((d) => ({
+      $apiName: 'CargoDemand' as const,
+      $primaryKey: d.demandId,
+      ...d,
+    }));
     this.missions = [];
     this.flightPlans = [];
     this.c2Messages = [];
