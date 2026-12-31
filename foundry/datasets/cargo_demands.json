@@ -1,0 +1,122 @@
+[
+  {
+    "demandId": "DEM-001",
+    "airfieldId": "RPUR",
+    "cargoCategory": "MEDICAL_TRAUMA",
+    "requestedLbs": 6000,
+    "deliveredLbs": 1400,
+    "urgency": "CRITICAL",
+    "affectedPopulation": 42000,
+    "preferredDeliveryMethod": "VTOL_LAND_UNLOAD",
+    "status": "IN_PROGRESS",
+    "notes": "Aurora Provincial Hospital urgent trauma kits, IV fluids & blood cold-chain."
+  },
+  {
+    "demandId": "DEM-002",
+    "airfieldId": "LZ-CASIGURAN",
+    "cargoCategory": "CLEAN_WATER",
+    "requestedLbs": 8000,
+    "deliveredLbs": 800,
+    "urgency": "CRITICAL",
+    "affectedPopulation": 26500,
+    "preferredDeliveryMethod": "VTOL_LAND_UNLOAD",
+    "status": "OPEN",
+    "notes": "Water purification pods and potable bladders required."
+  },
+  {
+    "demandId": "DEM-003",
+    "airfieldId": "LZ-BONTOC",
+    "cargoCategory": "MEDICAL_TRAUMA",
+    "requestedLbs": 4500,
+    "deliveredLbs": 0,
+    "urgency": "CRITICAL",
+    "affectedPopulation": 18400,
+    "preferredDeliveryMethod": "SLING_LOAD_RELEASE",
+    "status": "OPEN",
+    "notes": "Mountain triage surgical trauma packs and insulin cold-chain."
+  },
+  {
+    "demandId": "DEM-004",
+    "airfieldId": "RPUT",
+    "cargoCategory": "CLEAN_WATER",
+    "requestedLbs": 12000,
+    "deliveredLbs": 2800,
+    "urgency": "CRITICAL",
+    "affectedPopulation": 95000,
+    "preferredDeliveryMethod": "VTOL_LAND_UNLOAD",
+    "status": "IN_PROGRESS",
+    "notes": "Evacuation centers across Tuguegarao need bulk water filtration JMICs."
+  },
+  {
+    "demandId": "DEM-005",
+    "airfieldId": "RPUB",
+    "cargoCategory": "GENERATOR_POWER",
+    "requestedLbs": 7500,
+    "deliveredLbs": 1500,
+    "urgency": "HIGH",
+    "affectedPopulation": 64000,
+    "preferredDeliveryMethod": "HOVER_POWER_SUPPORT",
+    "status": "IN_PROGRESS",
+    "notes": "Baguio General Hospital microgrid gensets + MV250 offboard power."
+  },
+  {
+    "demandId": "DEM-006",
+    "airfieldId": "RPUY",
+    "cargoCategory": "FOOD_MRE",
+    "requestedLbs": 10000,
+    "deliveredLbs": 3200,
+    "urgency": "HIGH",
+    "affectedPopulation": 71000,
+    "preferredDeliveryMethod": "CTOL_RUNWAY_UNLOAD",
+    "status": "IN_PROGRESS",
+    "notes": "72-hour food packs for displaced barangays along Magat River."
+  },
+  {
+    "demandId": "DEM-007",
+    "airfieldId": "RPUQ",
+    "cargoCategory": "SHELTER_TARPS",
+    "requestedLbs": 6500,
+    "deliveredLbs": 1200,
+    "urgency": "HIGH",
+    "affectedPopulation": 33000,
+    "preferredDeliveryMethod": "LOW_ALTITUDE_AIRDROP",
+    "status": "OPEN",
+    "notes": "Emergency roofing tarps and family tent kits for coastal evacuees."
+  },
+  {
+    "demandId": "DEM-008",
+    "airfieldId": "RPLI",
+    "cargoCategory": "COMMS_STARLINK",
+    "requestedLbs": 3600,
+    "deliveredLbs": 900,
+    "urgency": "STANDARD",
+    "affectedPopulation": 48000,
+    "preferredDeliveryMethod": "VTOL_LAND_UNLOAD",
+    "status": "IN_PROGRESS",
+    "notes": "Starlink terminal kits, VHF repeaters, and solar battery packs."
+  },
+  {
+    "demandId": "DEM-009",
+    "airfieldId": "RPLH",
+    "cargoCategory": "FOOD_MRE",
+    "requestedLbs": 8000,
+    "deliveredLbs": 1600,
+    "urgency": "STANDARD",
+    "affectedPopulation": 29000,
+    "preferredDeliveryMethod": "CTOL_RUNWAY_UNLOAD",
+    "status": "OPEN",
+    "notes": "Staging food & hygiene kits for Aparri coastal relief convoys."
+  },
+  {
+    "demandId": "DEM-010",
+    "airfieldId": "RPUR",
+    "cargoCategory": "FUEL_BLADDER",
+    "requestedLbs": 5400,
+    "deliveredLbs": 0,
+    "urgency": "HIGH",
+    "affectedPopulation": 42000,
+    "preferredDeliveryMethod": "SLING_LOAD_RELEASE",
+    "status": "OPEN",
+    "notes": "JP-8 / diesel bladders for hospital generators and rescue helicopters."
+  }
+]

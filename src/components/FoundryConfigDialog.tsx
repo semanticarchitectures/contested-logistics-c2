@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { Database, X } from 'lucide-react';
+import { Database, LogIn, X } from 'lucide-react';
 import type { FoundryConnectionConfig } from '../osdk/client';
 
 interface FoundryConfigDialogProps {
@@ -7,6 +7,7 @@ interface FoundryConfigDialogProps {
   config: FoundryConnectionConfig;
   onClose: () => void;
   onSave: (next: FoundryConnectionConfig) => void;
+  onSignInOAuth?: () => void;
 }
 
 export function FoundryConfigDialog({
@@ -14,6 +15,7 @@ export function FoundryConfigDialog({
   config,
   onClose,
   onSave,
+  onSignInOAuth,
 }: FoundryConfigDialogProps) {
   const dialogRef = useRef<HTMLDialogElement | null>(null);
   const [draft, setDraft] = useState<FoundryConnectionConfig>(config);
@@ -76,7 +78,7 @@ export function FoundryConfigDialog({
           </div>
 
           <div className="field">
-            <label htmlFor="fc-rid">Ontology RID</label>
+            <label htmlFor="fc-rid">Ontology RID or API Name</label>
             <input
               id="fc-rid"
               type="text"
@@ -95,7 +97,7 @@ export function FoundryConfigDialog({
                   id="fc-url"
                   type="url"
                   className="input mono"
-                  placeholder="https://your-org.palantirfoundry.com"
+                  placeholder="https://your-org.usw-3.palantirfoundry.com"
                   value={draft.foundryUrl}
                   onChange={(e) => setDraft((d) => ({ ...d, foundryUrl: e.target.value }))}
                   required
@@ -109,7 +111,7 @@ export function FoundryConfigDialog({
                     id="fc-cid"
                     type="text"
                     className="input mono"
-                    placeholder="Optional if using Bearer token"
+                    placeholder="Optional if using User Token"
                     value={draft.clientId}
                     onChange={(e) => setDraft((d) => ({ ...d, clientId: e.target.value }))}
                   />
@@ -127,16 +129,39 @@ export function FoundryConfigDialog({
               </div>
 
               <div className="field">
-                <label htmlFor="fc-tok">Static Bearer Token (Optional for dev/service testing)</label>
+                <label htmlFor="fc-tok">Static Developer User Token (Fastest Demo — No OAuth Redirect)</label>
                 <input
                   id="fc-tok"
                   type="password"
                   className="input mono"
-                  placeholder="Stored locally in browser session only"
+                  placeholder="Stored locally in browser only"
                   value={draft.bearerToken}
                   onChange={(e) => setDraft((d) => ({ ...d, bearerToken: e.target.value }))}
                 />
               </div>
+
+              <label style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontSize: 12, color: '#cbd5e1', cursor: 'pointer' }}>
+                <input
+                  type="checkbox"
+                  checked={draft.useViteProxy}
+                  onChange={(e) => setDraft((d) => ({ ...d, useViteProxy: e.target.checked }))}
+                />
+                Route requests through Vite local CORS proxy (requires VITE_FOUNDRY_USE_PROXY=true in .env)
+              </label>
+
+              {draft.clientId && !draft.bearerToken && onSignInOAuth && (
+                <button
+                  type="button"
+                  className="btn btn-purple"
+                  onClick={() => {
+                    onSave(draft);
+                    onSignInOAuth();
+                  }}
+                >
+                  <LogIn size={14} aria-hidden="true" />
+                  Sign in with Palantir Foundry OAuth
+                </button>
+              )}
             </>
           )}
         </div>

@@ -43,6 +43,9 @@ export function useFoundryTheater() {
   const [snapshot, setSnapshot] = useState<TheaterSnapshot | null>(null);
   const [connected, setConnected] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [authCallbackPending, setAuthCallbackPending] = useState<boolean>(
+    () => typeof window !== 'undefined' && window.location.pathname === '/auth/callback'
+  );
   const [toasts, setToasts] = useState<ToastNotice[]>([]);
 
   const osdk = useMemo(() => createLuzonOsdkClient(config), [config]);
@@ -93,7 +96,40 @@ export function useFoundryTheater() {
     }
   }, [osdk, config.mode, config.ontologyRid]);
 
+  // Complete Palantir Foundry OAuth redirect when landing on /auth/callback
   useEffect(() => {
+    if (!authCallbackPending) return;
+    if (!osdk.usesOAuth) {
+      window.history.replaceState({}, '', '/');
+      setAuthCallbackPending(false);
+      return;
+    }
+    osdk
+      .signIn()
+      .then(() => {
+        window.history.replaceState({}, '', '/');
+        setAuthCallbackPending(false);
+        notify('success', 'Signed in to Palantir Foundry via OAuth.');
+      })
+      .catch((err) => {
+        window.history.replaceState({}, '', '/');
+        setAuthCallbackPending(false);
+        setError(err instanceof Error ? err.message : String(err));
+      });
+  }, [authCallbackPending, osdk, notify]);
+
+  const signInWithFoundry = useCallback(async () => {
+    try {
+      await osdk.signIn();
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : String(err);
+      notify('error', msg);
+      setError(msg);
+    }
+  }, [osdk, notify]);
+
+  useEffect(() => {
+    if (authCallbackPending) return;
     if (config.mode === 'foundry') {
       refreshViaOsdk();
       const timer = window.setInterval(refreshViaOsdk, 5000);
@@ -145,7 +181,7 @@ export function useFoundryTheater() {
       cancelled = true;
       es.close();
     };
-  }, [config.mode, refreshViaOsdk]);
+  }, [config.mode, refreshViaOsdk, authCallbackPending]);
 
   const updateConnectionConfig = useCallback(
     (next: FoundryConnectionConfig) => {
@@ -310,7 +346,9 @@ export function useFoundryTheater() {
     snapshot,
     connected,
     error,
+    authCallbackPending,
     toasts,
+    signInWithFoundry,
     updateConnectionConfig,
     controlSimulation,
     actions: {

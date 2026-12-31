@@ -31,12 +31,15 @@ npm run dev
 
 Open **http://localhost:5173** in your browser.
 
-## Deploying to a Live Palantir Foundry Enrollment
+## Deploying to a Live Palantir Foundry Enrollment (`build.palantir.com`)
 
-1. **Backing Datasets**: Upload `foundry/datasets/*.csv` or deploy `foundry/transforms/seed_theater_datasets.py` in a Foundry Python Transforms Code Repository.
-2. **Ontology**: Import the 7 Object Types, 6 Link Types, and 7 Action Types defined in `foundry/ontology/ontology.json` in Foundry Ontology Manager.
-3. **Functions on Objects**: Deploy `foundry/functions/src/index.ts` in a Foundry TypeScript Functions repository to back the Ontology Actions.
-4. **Developer Console & OSDK**: Create an OSDK application matching `foundry/ontology/osdk-package.manifest.json`, then click **Foundry Local** in the top bar (or configure `.env` from `.env.example`) to switch to **Live Palantir Foundry Mode**.
+1. **Backing Datasets (7 CSVs):** Upload all 7 CSVs in `foundry/datasets/` (`airfields.csv`, `mv250_aircraft.csv`, `transport_missions.csv`, `flight_plans.csv`, `c2_messages.csv`, `weather_hazards.csv`, `cargo_demands.csv`) or deploy `foundry/transforms/seed_theater_datasets.py` in a Foundry Python Transforms Code Repository.
+2. **Ontology (UI or Palantir MCP):** Create the 7 Object Types, 6 Link Types, and 7 Action Types defined in `foundry/ontology/ontology.json` in Foundry Ontology Manager — or attach **Palantir MCP (PMCP)** from Foundry's **MCP Hub** so an AI agent can create them programmatically via `create_or_update_foundry_object_type`, `create_or_update_foundry_link_type`, and `create_or_update_foundry_action_type`.
+3. **Functions on Objects:** Deploy `foundry/functions/src/index.ts` in a Foundry TypeScript Functions repository to back the Ontology Actions (or start with no-code Ontology Manager edit Actions).
+4. **Developer Console, OAuth & CORS Proxy:**
+   - Create an OSDK application matching `foundry/ontology/osdk-package.manifest.json`, whitelist redirect URL `http://localhost:5173/auth/callback`, and grant `api:ontologies-read` + `api:ontologies-write`.
+   - Copy `.env.example` to `.env`, set `VITE_FOUNDRY_MODE=foundry`, `VITE_FOUNDRY_URL`, `VITE_FOUNDRY_ONTOLOGY_RID`, `VITE_FOUNDRY_CLIENT_ID` (or `VITE_FOUNDRY_BEARER_TOKEN`), and `VITE_FOUNDRY_USE_PROXY=true` to route `/api` & `/multipass/api` through Vite's dev proxy without CORS issues.
+   - Or click **Foundry Local** in the top bar to switch modes and sign in with Palantir Foundry OAuth directly in the UI.
 
 ## Verification
 

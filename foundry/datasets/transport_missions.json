@@ -10,10 +10,18 @@
     "flightPlanId": "FP-LL-001",
     "cargoCategory": "MEDICAL_TRAUMA",
     "cargoDescription": "Trauma surgical kits, IV fluids & blood cold-chain",
-    "cargoWeightLbs": 980,
+    "cargoWeightLbs": 960,
+    "cargoVolumeCuFt": 166,
     "jmicCount": 2,
     "deliveryMethod": "VTOL_LAND_UNLOAD",
-    "createdAt": "2026-12-24T02:06:00+00:00"
+    "requiresColdChain": true,
+    "requiresOffboardPower": false,
+    "requestedByUnit": "RPUR Relief EOC",
+    "createdAt": "2026-12-24T02:06:00+00:00",
+    "estimatedArrivalAt": "2026-12-24T02:45:00+00:00",
+    "completedAt": "",
+    "progressPct": 50,
+    "notes": "VTOL_LAND_UNLOAD authorized into RPUR."
   },
   {
     "missionId": "MSN-LL-002",
@@ -26,10 +34,18 @@
     "flightPlanId": "FP-LL-002",
     "cargoCategory": "CLEAN_WATER",
     "cargoDescription": "Portable RO water purifiers & potable bladders",
-    "cargoWeightLbs": 980,
+    "cargoWeightLbs": 960,
+    "cargoVolumeCuFt": 166,
     "jmicCount": 2,
     "deliveryMethod": "VTOL_LAND_UNLOAD",
-    "createdAt": "2026-12-24T02:02:00+00:00"
+    "requiresColdChain": false,
+    "requiresOffboardPower": false,
+    "requestedByUnit": "RPUY Relief EOC",
+    "createdAt": "2026-12-24T02:02:00+00:00",
+    "estimatedArrivalAt": "2026-12-24T02:45:00+00:00",
+    "completedAt": "",
+    "progressPct": 50,
+    "notes": "VTOL_LAND_UNLOAD authorized into RPUY."
   },
   {
     "missionId": "MSN-LL-003",
@@ -42,10 +58,18 @@
     "flightPlanId": "FP-LL-003",
     "cargoCategory": "FOOD_MRE",
     "cargoDescription": "72-hr humanitarian MRE ration JMIC pallets",
-    "cargoWeightLbs": 980,
+    "cargoWeightLbs": 960,
+    "cargoVolumeCuFt": 166,
     "jmicCount": 2,
     "deliveryMethod": "VTOL_LAND_UNLOAD",
-    "createdAt": "2026-12-24T01:58:00+00:00"
+    "requiresColdChain": false,
+    "requiresOffboardPower": false,
+    "requestedByUnit": "RPUT Relief EOC",
+    "createdAt": "2026-12-24T01:58:00+00:00",
+    "estimatedArrivalAt": "2026-12-24T02:45:00+00:00",
+    "completedAt": "",
+    "progressPct": 50,
+    "notes": "VTOL_LAND_UNLOAD authorized into RPUT."
   },
   {
     "missionId": "MSN-LL-004",
@@ -58,10 +82,18 @@
     "flightPlanId": "FP-LL-004",
     "cargoCategory": "GENERATOR_POWER",
     "cargoDescription": "Portable 20kW gensets & microgrid switchgear",
-    "cargoWeightLbs": 980,
+    "cargoWeightLbs": 960,
+    "cargoVolumeCuFt": 166,
     "jmicCount": 2,
     "deliveryMethod": "HOVER_POWER_SUPPORT",
-    "createdAt": "2026-12-24T01:54:00+00:00"
+    "requiresColdChain": false,
+    "requiresOffboardPower": true,
+    "requestedByUnit": "RPLH Relief EOC",
+    "createdAt": "2026-12-24T01:54:00+00:00",
+    "estimatedArrivalAt": "2026-12-24T02:45:00+00:00",
+    "completedAt": "",
+    "progressPct": 50,
+    "notes": "HOVER_POWER_SUPPORT authorized into RPLH."
   },
   {
     "missionId": "MSN-LL-005",
@@ -75,9 +107,17 @@
     "cargoCategory": "COMMS_STARLINK",
     "cargoDescription": "Starlink EOC terminals, VHF repeaters & solar packs",
     "cargoWeightLbs": 880,
+    "cargoVolumeCuFt": 92,
     "jmicCount": 1,
     "deliveryMethod": "VTOL_LAND_UNLOAD",
-    "createdAt": "2026-12-24T01:50:00+00:00"
+    "requiresColdChain": false,
+    "requiresOffboardPower": false,
+    "requestedByUnit": "RPUB Relief EOC",
+    "createdAt": "2026-12-24T01:50:00+00:00",
+    "estimatedArrivalAt": "2026-12-24T02:45:00+00:00",
+    "completedAt": "",
+    "progressPct": 50,
+    "notes": "VTOL_LAND_UNLOAD authorized into RPUB."
   },
   {
     "missionId": "MSN-LL-006",
@@ -91,9 +131,17 @@
     "cargoCategory": "SHELTER_TARPS",
     "cargoDescription": "Heavy-duty typhoon shelter kits & family tents",
     "cargoWeightLbs": 1600,
+    "cargoVolumeCuFt": 240,
     "jmicCount": 3,
     "deliveryMethod": "LOW_ALTITUDE_AIRDROP",
-    "createdAt": "2026-12-24T01:46:00+00:00"
+    "requiresColdChain": false,
+    "requiresOffboardPower": false,
+    "requestedByUnit": "RPLI Relief EOC",
+    "createdAt": "2026-12-24T01:46:00+00:00",
+    "estimatedArrivalAt": "2026-12-24T02:45:00+00:00",
+    "completedAt": "",
+    "progressPct": 50,
+    "notes": "LOW_ALTITUDE_AIRDROP authorized into RPLI."
   },
   {
     "missionId": "MSN-LL-007",
@@ -107,9 +155,17 @@
     "cargoCategory": "FUEL_BLADDER",
     "cargoDescription": "Collapsible JP-8 / diesel relief bladders",
     "cargoWeightLbs": 1500,
+    "cargoVolumeCuFt": 166,
     "jmicCount": 2,
     "deliveryMethod": "SLING_LOAD_RELEASE",
-    "createdAt": "2026-12-24T01:42:00+00:00"
+    "requiresColdChain": false,
+    "requiresOffboardPower": false,
+    "requestedByUnit": "RPUQ Relief EOC",
+    "createdAt": "2026-12-24T01:42:00+00:00",
+    "estimatedArrivalAt": "2026-12-24T02:45:00+00:00",
+    "completedAt": "",
+    "progressPct": 50,
+    "notes": "SLING_LOAD_RELEASE authorized into RPUQ."
   },
   {
     "missionId": "MSN-LL-008",
@@ -123,9 +179,17 @@
     "cargoCategory": "MEDICAL_TRAUMA",
     "cargoDescription": "Trauma surgical kits, IV fluids & blood cold-chain",
     "cargoWeightLbs": 1150,
+    "cargoVolumeCuFt": 166,
     "jmicCount": 2,
     "deliveryMethod": "VTOL_LAND_UNLOAD",
-    "createdAt": "2026-12-24T01:38:00+00:00"
+    "requiresColdChain": true,
+    "requiresOffboardPower": false,
+    "requestedByUnit": "LZ-CASIGURAN Relief EOC",
+    "createdAt": "2026-12-24T01:38:00+00:00",
+    "estimatedArrivalAt": "2026-12-24T02:45:00+00:00",
+    "completedAt": "",
+    "progressPct": 50,
+    "notes": "VTOL_LAND_UNLOAD authorized into LZ-CASIGURAN."
   },
   {
     "missionId": "MSN-LL-009",
@@ -139,9 +203,17 @@
     "cargoCategory": "CLEAN_WATER",
     "cargoDescription": "Portable RO water purifiers & potable bladders",
     "cargoWeightLbs": 1850,
+    "cargoVolumeCuFt": 240,
     "jmicCount": 3,
     "deliveryMethod": "VTOL_LAND_UNLOAD",
-    "createdAt": "2026-12-24T01:34:00+00:00"
+    "requiresColdChain": false,
+    "requiresOffboardPower": false,
+    "requestedByUnit": "LZ-BONTOC Relief EOC",
+    "createdAt": "2026-12-24T01:34:00+00:00",
+    "estimatedArrivalAt": "2026-12-24T02:45:00+00:00",
+    "completedAt": "",
+    "progressPct": 50,
+    "notes": "VTOL_LAND_UNLOAD authorized into LZ-BONTOC."
   },
   {
     "missionId": "MSN-LL-010",
@@ -154,10 +226,18 @@
     "flightPlanId": "FP-LL-010",
     "cargoCategory": "FOOD_MRE",
     "cargoDescription": "72-hr humanitarian MRE ration JMIC pallets",
-    "cargoWeightLbs": 980,
+    "cargoWeightLbs": 960,
+    "cargoVolumeCuFt": 166,
     "jmicCount": 2,
     "deliveryMethod": "VTOL_LAND_UNLOAD",
-    "createdAt": "2026-12-24T01:30:00+00:00"
+    "requiresColdChain": false,
+    "requiresOffboardPower": false,
+    "requestedByUnit": "RPUR Relief EOC",
+    "createdAt": "2026-12-24T01:30:00+00:00",
+    "estimatedArrivalAt": "2026-12-24T02:45:00+00:00",
+    "completedAt": "",
+    "progressPct": 50,
+    "notes": "VTOL_LAND_UNLOAD authorized into RPUR."
   },
   {
     "missionId": "MSN-LL-011",
@@ -170,10 +250,18 @@
     "flightPlanId": "FP-LL-011",
     "cargoCategory": "GENERATOR_POWER",
     "cargoDescription": "Portable 20kW gensets & microgrid switchgear",
-    "cargoWeightLbs": 980,
+    "cargoWeightLbs": 960,
+    "cargoVolumeCuFt": 166,
     "jmicCount": 2,
     "deliveryMethod": "HOVER_POWER_SUPPORT",
-    "createdAt": "2026-12-24T01:26:00+00:00"
+    "requiresColdChain": false,
+    "requiresOffboardPower": true,
+    "requestedByUnit": "RPUY Relief EOC",
+    "createdAt": "2026-12-24T01:26:00+00:00",
+    "estimatedArrivalAt": "2026-12-24T02:45:00+00:00",
+    "completedAt": "",
+    "progressPct": 50,
+    "notes": "HOVER_POWER_SUPPORT authorized into RPUY."
   },
   {
     "missionId": "MSN-LL-012",
@@ -187,9 +275,17 @@
     "cargoCategory": "COMMS_STARLINK",
     "cargoDescription": "Starlink EOC terminals, VHF repeaters & solar packs",
     "cargoWeightLbs": 880,
+    "cargoVolumeCuFt": 92,
     "jmicCount": 1,
     "deliveryMethod": "VTOL_LAND_UNLOAD",
-    "createdAt": "2026-12-24T01:22:00+00:00"
+    "requiresColdChain": false,
+    "requiresOffboardPower": false,
+    "requestedByUnit": "RPUT Relief EOC",
+    "createdAt": "2026-12-24T01:22:00+00:00",
+    "estimatedArrivalAt": "2026-12-24T02:45:00+00:00",
+    "completedAt": "",
+    "progressPct": 50,
+    "notes": "VTOL_LAND_UNLOAD authorized into RPUT."
   },
   {
     "missionId": "MSN-LL-013",
@@ -202,10 +298,18 @@
     "flightPlanId": "FP-LL-013",
     "cargoCategory": "SHELTER_TARPS",
     "cargoDescription": "Heavy-duty typhoon shelter kits & family tents",
-    "cargoWeightLbs": 980,
+    "cargoWeightLbs": 960,
+    "cargoVolumeCuFt": 166,
     "jmicCount": 2,
     "deliveryMethod": "LOW_ALTITUDE_AIRDROP",
-    "createdAt": "2026-12-24T01:18:00+00:00"
+    "requiresColdChain": false,
+    "requiresOffboardPower": false,
+    "requestedByUnit": "RPLH Relief EOC",
+    "createdAt": "2026-12-24T01:18:00+00:00",
+    "estimatedArrivalAt": "2026-12-24T02:45:00+00:00",
+    "completedAt": "",
+    "progressPct": 50,
+    "notes": "LOW_ALTITUDE_AIRDROP authorized into RPLH."
   },
   {
     "missionId": "MSN-LL-014",
@@ -218,10 +322,18 @@
     "flightPlanId": "FP-LL-014",
     "cargoCategory": "FUEL_BLADDER",
     "cargoDescription": "Collapsible JP-8 / diesel relief bladders",
-    "cargoWeightLbs": 980,
+    "cargoWeightLbs": 960,
+    "cargoVolumeCuFt": 166,
     "jmicCount": 2,
     "deliveryMethod": "SLING_LOAD_RELEASE",
-    "createdAt": "2026-12-24T01:14:00+00:00"
+    "requiresColdChain": false,
+    "requiresOffboardPower": false,
+    "requestedByUnit": "RPUB Relief EOC",
+    "createdAt": "2026-12-24T01:14:00+00:00",
+    "estimatedArrivalAt": "2026-12-24T02:45:00+00:00",
+    "completedAt": "",
+    "progressPct": 50,
+    "notes": "SLING_LOAD_RELEASE authorized into RPUB."
   },
   {
     "missionId": "MSN-LL-015",
@@ -235,9 +347,17 @@
     "cargoCategory": "MEDICAL_TRAUMA",
     "cargoDescription": "Trauma surgical kits, IV fluids & blood cold-chain",
     "cargoWeightLbs": 1150,
+    "cargoVolumeCuFt": 166,
     "jmicCount": 2,
     "deliveryMethod": "VTOL_LAND_UNLOAD",
-    "createdAt": "2026-12-24T01:10:00+00:00"
+    "requiresColdChain": true,
+    "requiresOffboardPower": false,
+    "requestedByUnit": "RPLI Relief EOC",
+    "createdAt": "2026-12-24T01:10:00+00:00",
+    "estimatedArrivalAt": "2026-12-24T02:45:00+00:00",
+    "completedAt": "",
+    "progressPct": 50,
+    "notes": "VTOL_LAND_UNLOAD authorized into RPLI."
   },
   {
     "missionId": "MSN-LL-016",
@@ -251,9 +371,17 @@
     "cargoCategory": "CLEAN_WATER",
     "cargoDescription": "Portable RO water purifiers & potable bladders",
     "cargoWeightLbs": 1850,
+    "cargoVolumeCuFt": 240,
     "jmicCount": 3,
     "deliveryMethod": "VTOL_LAND_UNLOAD",
-    "createdAt": "2026-12-24T01:06:00+00:00"
+    "requiresColdChain": false,
+    "requiresOffboardPower": false,
+    "requestedByUnit": "RPUQ Relief EOC",
+    "createdAt": "2026-12-24T01:06:00+00:00",
+    "estimatedArrivalAt": "2026-12-24T02:45:00+00:00",
+    "completedAt": "",
+    "progressPct": 50,
+    "notes": "VTOL_LAND_UNLOAD authorized into RPUQ."
   },
   {
     "missionId": "MSN-LL-017",
@@ -267,9 +395,17 @@
     "cargoCategory": "FOOD_MRE",
     "cargoDescription": "72-hr humanitarian MRE ration JMIC pallets",
     "cargoWeightLbs": 1900,
+    "cargoVolumeCuFt": 240,
     "jmicCount": 3,
     "deliveryMethod": "VTOL_LAND_UNLOAD",
-    "createdAt": "2026-12-24T01:02:00+00:00"
+    "requiresColdChain": false,
+    "requiresOffboardPower": false,
+    "requestedByUnit": "LZ-CASIGURAN Relief EOC",
+    "createdAt": "2026-12-24T01:02:00+00:00",
+    "estimatedArrivalAt": "2026-12-24T02:45:00+00:00",
+    "completedAt": "",
+    "progressPct": 50,
+    "notes": "VTOL_LAND_UNLOAD authorized into LZ-CASIGURAN."
   },
   {
     "missionId": "MSN-LL-018",
@@ -283,9 +419,17 @@
     "cargoCategory": "GENERATOR_POWER",
     "cargoDescription": "Portable 20kW gensets & microgrid switchgear",
     "cargoWeightLbs": 1450,
+    "cargoVolumeCuFt": 166,
     "jmicCount": 2,
     "deliveryMethod": "HOVER_POWER_SUPPORT",
-    "createdAt": "2026-12-24T00:58:00+00:00"
+    "requiresColdChain": false,
+    "requiresOffboardPower": true,
+    "requestedByUnit": "LZ-BONTOC Relief EOC",
+    "createdAt": "2026-12-24T00:58:00+00:00",
+    "estimatedArrivalAt": "2026-12-24T02:45:00+00:00",
+    "completedAt": "",
+    "progressPct": 50,
+    "notes": "HOVER_POWER_SUPPORT authorized into LZ-BONTOC."
   },
   {
     "missionId": "MSN-LL-019",
@@ -299,9 +443,17 @@
     "cargoCategory": "COMMS_STARLINK",
     "cargoDescription": "Starlink EOC terminals, VHF repeaters & solar packs",
     "cargoWeightLbs": 880,
+    "cargoVolumeCuFt": 92,
     "jmicCount": 1,
     "deliveryMethod": "VTOL_LAND_UNLOAD",
-    "createdAt": "2026-12-24T00:54:00+00:00"
+    "requiresColdChain": false,
+    "requiresOffboardPower": false,
+    "requestedByUnit": "RPUR Relief EOC",
+    "createdAt": "2026-12-24T00:54:00+00:00",
+    "estimatedArrivalAt": "2026-12-24T02:45:00+00:00",
+    "completedAt": "",
+    "progressPct": 50,
+    "notes": "VTOL_LAND_UNLOAD authorized into RPUR."
   },
   {
     "missionId": "MSN-LL-020",
@@ -314,10 +466,18 @@
     "flightPlanId": "FP-LL-020",
     "cargoCategory": "SHELTER_TARPS",
     "cargoDescription": "Heavy-duty typhoon shelter kits & family tents",
-    "cargoWeightLbs": 980,
+    "cargoWeightLbs": 960,
+    "cargoVolumeCuFt": 166,
     "jmicCount": 2,
     "deliveryMethod": "LOW_ALTITUDE_AIRDROP",
-    "createdAt": "2026-12-24T00:50:00+00:00"
+    "requiresColdChain": false,
+    "requiresOffboardPower": false,
+    "requestedByUnit": "RPUY Relief EOC",
+    "createdAt": "2026-12-24T00:50:00+00:00",
+    "estimatedArrivalAt": "2026-12-24T02:45:00+00:00",
+    "completedAt": "",
+    "progressPct": 50,
+    "notes": "LOW_ALTITUDE_AIRDROP authorized into RPUY."
   },
   {
     "missionId": "MSN-LL-021",
@@ -330,10 +490,18 @@
     "flightPlanId": "FP-LL-021",
     "cargoCategory": "FUEL_BLADDER",
     "cargoDescription": "Collapsible JP-8 / diesel relief bladders",
-    "cargoWeightLbs": 980,
+    "cargoWeightLbs": 960,
+    "cargoVolumeCuFt": 166,
     "jmicCount": 2,
     "deliveryMethod": "SLING_LOAD_RELEASE",
-    "createdAt": "2026-12-24T00:46:00+00:00"
+    "requiresColdChain": false,
+    "requiresOffboardPower": false,
+    "requestedByUnit": "RPUT Relief EOC",
+    "createdAt": "2026-12-24T00:46:00+00:00",
+    "estimatedArrivalAt": "2026-12-24T02:45:00+00:00",
+    "completedAt": "",
+    "progressPct": 50,
+    "notes": "SLING_LOAD_RELEASE authorized into RPUT."
   },
   {
     "missionId": "MSN-LL-022",
@@ -346,10 +514,18 @@
     "flightPlanId": "FP-LL-022",
     "cargoCategory": "MEDICAL_TRAUMA",
     "cargoDescription": "Trauma surgical kits, IV fluids & blood cold-chain",
-    "cargoWeightLbs": 980,
+    "cargoWeightLbs": 960,
+    "cargoVolumeCuFt": 166,
     "jmicCount": 2,
     "deliveryMethod": "VTOL_LAND_UNLOAD",
-    "createdAt": "2026-12-24T00:42:00+00:00"
+    "requiresColdChain": true,
+    "requiresOffboardPower": false,
+    "requestedByUnit": "RPLH Relief EOC",
+    "createdAt": "2026-12-24T00:42:00+00:00",
+    "estimatedArrivalAt": "2026-12-24T02:45:00+00:00",
+    "completedAt": "",
+    "progressPct": 50,
+    "notes": "VTOL_LAND_UNLOAD authorized into RPLH."
   },
   {
     "missionId": "MSN-LL-023",
@@ -362,10 +538,18 @@
     "flightPlanId": "FP-LL-023",
     "cargoCategory": "CLEAN_WATER",
     "cargoDescription": "Portable RO water purifiers & potable bladders",
-    "cargoWeightLbs": 980,
+    "cargoWeightLbs": 960,
+    "cargoVolumeCuFt": 166,
     "jmicCount": 2,
     "deliveryMethod": "VTOL_LAND_UNLOAD",
-    "createdAt": "2026-12-24T00:38:00+00:00"
+    "requiresColdChain": false,
+    "requiresOffboardPower": false,
+    "requestedByUnit": "RPUB Relief EOC",
+    "createdAt": "2026-12-24T00:38:00+00:00",
+    "estimatedArrivalAt": "2026-12-24T02:45:00+00:00",
+    "completedAt": "",
+    "progressPct": 50,
+    "notes": "VTOL_LAND_UNLOAD authorized into RPUB."
   },
   {
     "missionId": "MSN-LL-024",
@@ -379,9 +563,17 @@
     "cargoCategory": "FOOD_MRE",
     "cargoDescription": "72-hr humanitarian MRE ration JMIC pallets",
     "cargoWeightLbs": 1900,
+    "cargoVolumeCuFt": 240,
     "jmicCount": 3,
     "deliveryMethod": "CTOL_RUNWAY_UNLOAD",
-    "createdAt": "2026-12-24T00:34:00+00:00"
+    "requiresColdChain": false,
+    "requiresOffboardPower": false,
+    "requestedByUnit": "RPLI Relief EOC",
+    "createdAt": "2026-12-24T00:34:00+00:00",
+    "estimatedArrivalAt": "2026-12-24T02:45:00+00:00",
+    "completedAt": "",
+    "progressPct": 50,
+    "notes": "CTOL_RUNWAY_UNLOAD authorized into RPLI."
   },
   {
     "missionId": "MSN-LL-025",
@@ -395,9 +587,17 @@
     "cargoCategory": "GENERATOR_POWER",
     "cargoDescription": "Portable 20kW gensets & microgrid switchgear",
     "cargoWeightLbs": 1450,
+    "cargoVolumeCuFt": 166,
     "jmicCount": 2,
     "deliveryMethod": "HOVER_POWER_SUPPORT",
-    "createdAt": "2026-12-24T00:30:00+00:00"
+    "requiresColdChain": false,
+    "requiresOffboardPower": true,
+    "requestedByUnit": "RPUQ Relief EOC",
+    "createdAt": "2026-12-24T00:30:00+00:00",
+    "estimatedArrivalAt": "2026-12-24T02:45:00+00:00",
+    "completedAt": "",
+    "progressPct": 50,
+    "notes": "HOVER_POWER_SUPPORT authorized into RPUQ."
   },
   {
     "missionId": "MSN-LL-026",
@@ -411,9 +611,17 @@
     "cargoCategory": "COMMS_STARLINK",
     "cargoDescription": "Starlink EOC terminals, VHF repeaters & solar packs",
     "cargoWeightLbs": 880,
+    "cargoVolumeCuFt": 92,
     "jmicCount": 1,
     "deliveryMethod": "VTOL_LAND_UNLOAD",
-    "createdAt": "2026-12-24T00:26:00+00:00"
+    "requiresColdChain": false,
+    "requiresOffboardPower": false,
+    "requestedByUnit": "LZ-CASIGURAN Relief EOC",
+    "createdAt": "2026-12-24T00:26:00+00:00",
+    "estimatedArrivalAt": "2026-12-24T02:45:00+00:00",
+    "completedAt": "",
+    "progressPct": 50,
+    "notes": "VTOL_LAND_UNLOAD authorized into LZ-CASIGURAN."
   },
   {
     "missionId": "MSN-LL-027",
@@ -427,9 +635,17 @@
     "cargoCategory": "SHELTER_TARPS",
     "cargoDescription": "Heavy-duty typhoon shelter kits & family tents",
     "cargoWeightLbs": 1600,
+    "cargoVolumeCuFt": 240,
     "jmicCount": 3,
     "deliveryMethod": "LOW_ALTITUDE_AIRDROP",
-    "createdAt": "2026-12-24T00:22:00+00:00"
+    "requiresColdChain": false,
+    "requiresOffboardPower": false,
+    "requestedByUnit": "LZ-BONTOC Relief EOC",
+    "createdAt": "2026-12-24T00:22:00+00:00",
+    "estimatedArrivalAt": "2026-12-24T02:45:00+00:00",
+    "completedAt": "",
+    "progressPct": 50,
+    "notes": "LOW_ALTITUDE_AIRDROP authorized into LZ-BONTOC."
   },
   {
     "missionId": "MSN-LL-028",
@@ -442,10 +658,18 @@
     "flightPlanId": "FP-LL-028",
     "cargoCategory": "FUEL_BLADDER",
     "cargoDescription": "Collapsible JP-8 / diesel relief bladders",
-    "cargoWeightLbs": 980,
+    "cargoWeightLbs": 960,
+    "cargoVolumeCuFt": 166,
     "jmicCount": 2,
     "deliveryMethod": "SLING_LOAD_RELEASE",
-    "createdAt": "2026-12-24T00:18:00+00:00"
+    "requiresColdChain": false,
+    "requiresOffboardPower": false,
+    "requestedByUnit": "RPUR Relief EOC",
+    "createdAt": "2026-12-24T00:18:00+00:00",
+    "estimatedArrivalAt": "2026-12-24T02:45:00+00:00",
+    "completedAt": "",
+    "progressPct": 50,
+    "notes": "SLING_LOAD_RELEASE authorized into RPUR."
   },
   {
     "missionId": "MSN-LL-029",
@@ -458,10 +682,18 @@
     "flightPlanId": "FP-LL-029",
     "cargoCategory": "MEDICAL_TRAUMA",
     "cargoDescription": "Trauma surgical kits, IV fluids & blood cold-chain",
-    "cargoWeightLbs": 980,
+    "cargoWeightLbs": 960,
+    "cargoVolumeCuFt": 166,
     "jmicCount": 2,
     "deliveryMethod": "VTOL_LAND_UNLOAD",
-    "createdAt": "2026-12-24T00:14:00+00:00"
+    "requiresColdChain": true,
+    "requiresOffboardPower": false,
+    "requestedByUnit": "RPUY Relief EOC",
+    "createdAt": "2026-12-24T00:14:00+00:00",
+    "estimatedArrivalAt": "",
+    "completedAt": "",
+    "progressPct": 0,
+    "notes": "VTOL_LAND_UNLOAD authorized into RPUY."
   },
   {
     "missionId": "MSN-LL-030",
@@ -474,10 +706,18 @@
     "flightPlanId": "FP-LL-030",
     "cargoCategory": "CLEAN_WATER",
     "cargoDescription": "Portable RO water purifiers & potable bladders",
-    "cargoWeightLbs": 980,
+    "cargoWeightLbs": 960,
+    "cargoVolumeCuFt": 166,
     "jmicCount": 2,
     "deliveryMethod": "VTOL_LAND_UNLOAD",
-    "createdAt": "2026-12-24T00:10:00+00:00"
+    "requiresColdChain": false,
+    "requiresOffboardPower": false,
+    "requestedByUnit": "RPUT Relief EOC",
+    "createdAt": "2026-12-24T00:10:00+00:00",
+    "estimatedArrivalAt": "",
+    "completedAt": "",
+    "progressPct": 0,
+    "notes": "VTOL_LAND_UNLOAD authorized into RPUT."
   },
   {
     "missionId": "MSN-LL-031",
@@ -490,10 +730,18 @@
     "flightPlanId": "FP-LL-031",
     "cargoCategory": "FOOD_MRE",
     "cargoDescription": "72-hr humanitarian MRE ration JMIC pallets",
-    "cargoWeightLbs": 980,
+    "cargoWeightLbs": 960,
+    "cargoVolumeCuFt": 166,
     "jmicCount": 2,
     "deliveryMethod": "CTOL_RUNWAY_UNLOAD",
-    "createdAt": "2026-12-24T00:06:00+00:00"
+    "requiresColdChain": false,
+    "requiresOffboardPower": false,
+    "requestedByUnit": "RPLH Relief EOC",
+    "createdAt": "2026-12-24T00:06:00+00:00",
+    "estimatedArrivalAt": "",
+    "completedAt": "",
+    "progressPct": 0,
+    "notes": "CTOL_RUNWAY_UNLOAD authorized into RPLH."
   },
   {
     "missionId": "MSN-LL-032",
@@ -506,10 +754,18 @@
     "flightPlanId": "FP-LL-032",
     "cargoCategory": "GENERATOR_POWER",
     "cargoDescription": "Portable 20kW gensets & microgrid switchgear",
-    "cargoWeightLbs": 980,
+    "cargoWeightLbs": 960,
+    "cargoVolumeCuFt": 166,
     "jmicCount": 2,
     "deliveryMethod": "HOVER_POWER_SUPPORT",
-    "createdAt": "2026-12-24T00:02:00+00:00"
+    "requiresColdChain": false,
+    "requiresOffboardPower": true,
+    "requestedByUnit": "RPUB Relief EOC",
+    "createdAt": "2026-12-24T00:02:00+00:00",
+    "estimatedArrivalAt": "",
+    "completedAt": "",
+    "progressPct": 0,
+    "notes": "HOVER_POWER_SUPPORT authorized into RPUB."
   },
   {
     "missionId": "MSN-LL-033",
@@ -523,9 +779,17 @@
     "cargoCategory": "COMMS_STARLINK",
     "cargoDescription": "Starlink EOC terminals, VHF repeaters & solar packs",
     "cargoWeightLbs": 880,
+    "cargoVolumeCuFt": 92,
     "jmicCount": 1,
     "deliveryMethod": "VTOL_LAND_UNLOAD",
-    "createdAt": "2026-12-23T23:58:00+00:00"
+    "requiresColdChain": false,
+    "requiresOffboardPower": false,
+    "requestedByUnit": "RPLI Relief EOC",
+    "createdAt": "2026-12-23T23:58:00+00:00",
+    "estimatedArrivalAt": "",
+    "completedAt": "",
+    "progressPct": 0,
+    "notes": "VTOL_LAND_UNLOAD authorized into RPLI."
   },
   {
     "missionId": "MSN-LL-034",
@@ -539,8 +803,16 @@
     "cargoCategory": "SHELTER_TARPS",
     "cargoDescription": "Heavy-duty typhoon shelter kits & family tents",
     "cargoWeightLbs": 1600,
+    "cargoVolumeCuFt": 240,
     "jmicCount": 3,
     "deliveryMethod": "LOW_ALTITUDE_AIRDROP",
-    "createdAt": "2026-12-23T23:54:00+00:00"
+    "requiresColdChain": false,
+    "requiresOffboardPower": false,
+    "requestedByUnit": "RPUQ Relief EOC",
+    "createdAt": "2026-12-23T23:54:00+00:00",
+    "estimatedArrivalAt": "",
+    "completedAt": "",
+    "progressPct": 0,
+    "notes": "LOW_ALTITUDE_AIRDROP authorized into RPUQ."
   }
 ]

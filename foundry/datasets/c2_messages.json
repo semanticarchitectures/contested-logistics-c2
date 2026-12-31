@@ -10,8 +10,9 @@
     "aircraftId": "MV250-01",
     "missionId": "MSN-LL-001",
     "airfieldId": "RPUR",
-    "body": "MSN-LL-001 RPVM->RPUR (980 lbs MEDICAL_TRAUMA via VTOL_LAND_UNLOAD).",
-    "acknowledged": false
+    "body": "MSN-LL-001 RPVM->RPUR (960 lbs MEDICAL_TRAUMA via VTOL_LAND_UNLOAD).",
+    "acknowledged": false,
+    "acknowledgedBy": ""
   },
   {
     "messageId": "C2-0002",
@@ -24,8 +25,9 @@
     "aircraftId": "MV250-02",
     "missionId": "MSN-LL-002",
     "airfieldId": "RPUY",
-    "body": "MSN-LL-002 RPVI->RPUY (980 lbs CLEAN_WATER via VTOL_LAND_UNLOAD).",
-    "acknowledged": false
+    "body": "MSN-LL-002 RPVI->RPUY (960 lbs CLEAN_WATER via VTOL_LAND_UNLOAD).",
+    "acknowledged": false,
+    "acknowledgedBy": ""
   },
   {
     "messageId": "C2-0003",
@@ -38,8 +40,9 @@
     "aircraftId": "MV250-03",
     "missionId": "MSN-LL-003",
     "airfieldId": "RPUT",
-    "body": "MSN-LL-003 RPLK->RPUT (980 lbs FOOD_MRE via VTOL_LAND_UNLOAD).",
-    "acknowledged": false
+    "body": "MSN-LL-003 RPLK->RPUT (960 lbs FOOD_MRE via VTOL_LAND_UNLOAD).",
+    "acknowledged": false,
+    "acknowledgedBy": ""
   },
   {
     "messageId": "C2-0004",
@@ -52,8 +55,9 @@
     "aircraftId": "MV250-04",
     "missionId": "MSN-LL-004",
     "airfieldId": "RPLH",
-    "body": "MSN-LL-004 RPVA->RPLH (980 lbs GENERATOR_POWER via HOVER_POWER_SUPPORT).",
-    "acknowledged": false
+    "body": "MSN-LL-004 RPVA->RPLH (960 lbs GENERATOR_POWER via HOVER_POWER_SUPPORT).",
+    "acknowledged": false,
+    "acknowledgedBy": ""
   },
   {
     "messageId": "C2-0005",
@@ -67,7 +71,8 @@
     "missionId": "MSN-LL-005",
     "airfieldId": "RPUB",
     "body": "MSN-LL-005 RPVP->RPUB (880 lbs COMMS_STARLINK via VTOL_LAND_UNLOAD).",
-    "acknowledged": true
+    "acknowledged": true,
+    "acknowledgedBy": "WATCH-OFFICER-1"
   },
   {
     "messageId": "C2-0006",
@@ -81,7 +86,8 @@
     "missionId": "MSN-LL-006",
     "airfieldId": "RPLI",
     "body": "MSN-LL-006 RPLC->RPLI (1600 lbs SHELTER_TARPS via LOW_ALTITUDE_AIRDROP).",
-    "acknowledged": true
+    "acknowledged": true,
+    "acknowledgedBy": "WATCH-OFFICER-1"
   },
   {
     "messageId": "C2-0007",
@@ -95,7 +101,8 @@
     "missionId": "MSN-LL-007",
     "airfieldId": "RPUQ",
     "body": "MSN-LL-007 RPLB->RPUQ (1500 lbs FUEL_BLADDER via SLING_LOAD_RELEASE).",
-    "acknowledged": true
+    "acknowledged": true,
+    "acknowledgedBy": "WATCH-OFFICER-1"
   },
   {
     "messageId": "C2-0008",
@@ -109,7 +116,8 @@
     "missionId": "MSN-LL-008",
     "airfieldId": "LZ-CASIGURAN",
     "body": "MSN-LL-008 RPLL->LZ-CASIGURAN (1150 lbs MEDICAL_TRAUMA via VTOL_LAND_UNLOAD).",
-    "acknowledged": true
+    "acknowledged": true,
+    "acknowledgedBy": "WATCH-OFFICER-1"
   },
   {
     "messageId": "C2-0009",
@@ -123,7 +131,8 @@
     "missionId": "MSN-LL-009",
     "airfieldId": "LZ-BONTOC",
     "body": "MSN-LL-009 RPUF->LZ-BONTOC (1850 lbs CLEAN_WATER via VTOL_LAND_UNLOAD).",
-    "acknowledged": true
+    "acknowledged": true,
+    "acknowledgedBy": "WATCH-OFFICER-1"
   },
   {
     "messageId": "C2-0010",
@@ -136,8 +145,9 @@
     "aircraftId": "MV250-10",
     "missionId": "MSN-LL-010",
     "airfieldId": "RPUR",
-    "body": "MSN-LL-010 RPVM->RPUR (980 lbs FOOD_MRE via VTOL_LAND_UNLOAD).",
-    "acknowledged": true
+    "body": "MSN-LL-010 RPVM->RPUR (960 lbs FOOD_MRE via VTOL_LAND_UNLOAD).",
+    "acknowledged": true,
+    "acknowledgedBy": "WATCH-OFFICER-1"
   },
   {
     "messageId": "C2-0011",
@@ -150,8 +160,9 @@
     "aircraftId": "MV250-11",
     "missionId": "MSN-LL-011",
     "airfieldId": "RPUY",
-    "body": "MSN-LL-011 RPVI->RPUY (980 lbs GENERATOR_POWER via HOVER_POWER_SUPPORT).",
-    "acknowledged": true
+    "body": "MSN-LL-011 RPVI->RPUY (960 lbs GENERATOR_POWER via HOVER_POWER_SUPPORT).",
+    "acknowledged": true,
+    "acknowledgedBy": "WATCH-OFFICER-1"
   },
   {
     "messageId": "C2-0012",
@@ -165,6 +176,7 @@
     "missionId": "MSN-LL-012",
     "airfieldId": "RPUT",
     "body": "MSN-LL-012 RPLK->RPUT (880 lbs COMMS_STARLINK via VTOL_LAND_UNLOAD).",
-    "acknowledged": true
+    "acknowledged": true,
+    "acknowledgedBy": "WATCH-OFFICER-1"
   }
 ]

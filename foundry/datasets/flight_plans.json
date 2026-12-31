@@ -6,12 +6,18 @@
     "originAirfieldId": "RPVM",
     "destinationAirfieldId": "RPUR",
     "routeType": "WEATHER_AVOIDANCE_CORRIDOR",
+    "waypointsJson": "[{\"seq\": 1, \"name\": \"RPVM PAD\", \"lat\": 10.3072, \"lon\": 123.9789, \"altitudeFt\": 31, \"speedKts\": 0, \"action\": \"TAKEOFF_VTOL\"}, {\"seq\": 2, \"name\": \"TOC-RPVM\", \"lat\": 11.1206, \"lon\": 123.6071, \"altitudeFt\": 11000, \"speedKts\": 175, \"action\": \"CLIMB\"}, {\"seq\": 3, \"name\": \"ENROUTE-MID\", \"lat\": 13.0184, \"lon\": 122.7395, \"altitudeFt\": 11000, \"speedKts\": 175, \"action\": \"CRUISE\"}, {\"seq\": 4, \"name\": \"TOD-RPUR\", \"lat\": 15.0248, \"lon\": 121.8223, \"altitudeFt\": 1525, \"speedKts\": 115, \"action\": \"DESCENT\"}, {\"seq\": 5, \"name\": \"RPUR LZ\", \"lat\": 15.7297, \"lon\": 121.5, \"altitudeFt\": 25, \"speedKts\": 0, \"action\": \"LAND_VTOL\"}]",
     "totalDistanceNm": 356.4,
     "estimatedFlightTimeMin": 130,
-    "cruiseAltitudeFt": 8500,
+    "cruiseAltitudeFt": 11000,
     "cruiseSpeedKts": 175,
+    "estimatedFuelBurnLbs": 352,
+    "fuelReserveLbs": 748,
     "rangeEnvelopeStatus": "WITHIN_INTRA_THEATER_750NM",
-    "approvalStatus": "ACTIVE"
+    "weatherHazardRisk": "MODERATE",
+    "approvalStatus": "ACTIVE",
+    "approvedBy": "JTF-LUZON-AOC",
+    "updatedAt": "2026-12-24T02:10:00+00:00"
   },
   {
     "flightPlanId": "FP-LL-002",
@@ -20,12 +26,18 @@
     "originAirfieldId": "RPVI",
     "destinationAirfieldId": "RPUY",
     "routeType": "DIRECT_VTOL",
+    "waypointsJson": "[{\"seq\": 1, \"name\": \"RPVI PAD\", \"lat\": 10.8328, \"lon\": 122.4933, \"altitudeFt\": 170, \"speedKts\": 0, \"action\": \"TAKEOFF_VTOL\"}, {\"seq\": 2, \"name\": \"TOC-RPVI\", \"lat\": 11.7474, \"lon\": 122.3823, \"altitudeFt\": 8500, \"speedKts\": 175, \"action\": \"CLIMB\"}, {\"seq\": 3, \"name\": \"ENROUTE-MID\", \"lat\": 13.8814, \"lon\": 122.1232, \"altitudeFt\": 8500, \"speedKts\": 175, \"action\": \"CRUISE\"}, {\"seq\": 4, \"name\": \"TOD-RPUY\", \"lat\": 16.1374, \"lon\": 121.8493, \"altitudeFt\": 1700, \"speedKts\": 115, \"action\": \"DESCENT\"}, {\"seq\": 5, \"name\": \"RPUY LZ\", \"lat\": 16.93, \"lon\": 121.7531, \"altitudeFt\": 200, \"speedKts\": 0, \"action\": \"LAND_VTOL\"}]",
     "totalDistanceNm": 368.6,
     "estimatedFlightTimeMin": 134,
     "cruiseAltitudeFt": 8500,
     "cruiseSpeedKts": 175,
+    "estimatedFuelBurnLbs": 362,
+    "fuelReserveLbs": 738,
     "rangeEnvelopeStatus": "WITHIN_INTRA_THEATER_750NM",
-    "approvalStatus": "ACTIVE"
+    "weatherHazardRisk": "LOW",
+    "approvalStatus": "ACTIVE",
+    "approvedBy": "JTF-LUZON-AOC",
+    "updatedAt": "2026-12-24T02:10:00+00:00"
   },
   {
     "flightPlanId": "FP-LL-003",
@@ -34,12 +46,18 @@
     "originAirfieldId": "RPLK",
     "destinationAirfieldId": "RPUT",
     "routeType": "DIRECT_VTOL",
+    "waypointsJson": "[{\"seq\": 1, \"name\": \"RPLK PAD\", \"lat\": 13.1122, \"lon\": 123.6772, \"altitudeFt\": 164, \"speedKts\": 0, \"action\": \"TAKEOFF_VTOL\"}, {\"seq\": 2, \"name\": \"TOC-RPLK\", \"lat\": 13.7911, \"lon\": 123.3852, \"altitudeFt\": 8500, \"speedKts\": 175, \"action\": \"CLIMB\"}, {\"seq\": 3, \"name\": \"ENROUTE-MID\", \"lat\": 15.3753, \"lon\": 122.7039, \"altitudeFt\": 8500, \"speedKts\": 175, \"action\": \"CRUISE\"}, {\"seq\": 4, \"name\": \"TOD-RPUT\", \"lat\": 17.0499, \"lon\": 121.9837, \"altitudeFt\": 1570, \"speedKts\": 115, \"action\": \"DESCENT\"}, {\"seq\": 5, \"name\": \"RPUT LZ\", \"lat\": 17.6383, \"lon\": 121.7306, \"altitudeFt\": 70, \"speedKts\": 0, \"action\": \"LAND_VTOL\"}]",
     "totalDistanceNm": 294.2,
     "estimatedFlightTimeMin": 109,
     "cruiseAltitudeFt": 8500,
     "cruiseSpeedKts": 175,
+    "estimatedFuelBurnLbs": 300,
+    "fuelReserveLbs": 800,
     "rangeEnvelopeStatus": "WITHIN_INTRA_THEATER_750NM",
-    "approvalStatus": "ACTIVE"
+    "weatherHazardRisk": "LOW",
+    "approvalStatus": "ACTIVE",
+    "approvedBy": "JTF-LUZON-AOC",
+    "updatedAt": "2026-12-24T02:10:00+00:00"
   },
   {
     "flightPlanId": "FP-LL-004",
@@ -48,12 +66,18 @@
     "originAirfieldId": "RPVA",
     "destinationAirfieldId": "RPLH",
     "routeType": "DIRECT_VTOL",
+    "waypointsJson": "[{\"seq\": 1, \"name\": \"RPVA PAD\", \"lat\": 11.2275, \"lon\": 125.0278, \"altitudeFt\": 10, \"speedKts\": 0, \"action\": \"TAKEOFF_VTOL\"}, {\"seq\": 2, \"name\": \"TOC-RPVA\", \"lat\": 12.2705, \"lon\": 124.5354, \"altitudeFt\": 8500, \"speedKts\": 175, \"action\": \"CLIMB\"}, {\"seq\": 3, \"name\": \"ENROUTE-MID\", \"lat\": 14.7043, \"lon\": 123.3864, \"altitudeFt\": 8500, \"speedKts\": 175, \"action\": \"CRUISE\"}, {\"seq\": 4, \"name\": \"TOD-RPLH\", \"lat\": 17.2771, \"lon\": 122.1718, \"altitudeFt\": 1696, \"speedKts\": 115, \"action\": \"DESCENT\"}, {\"seq\": 5, \"name\": \"RPLH LZ\", \"lat\": 18.1811, \"lon\": 121.745, \"altitudeFt\": 196, \"speedKts\": 0, \"action\": \"LAND_VTOL\"}]",
     "totalDistanceNm": 458.9,
     "estimatedFlightTimeMin": 165,
     "cruiseAltitudeFt": 8500,
     "cruiseSpeedKts": 175,
+    "estimatedFuelBurnLbs": 437,
+    "fuelReserveLbs": 663,
     "rangeEnvelopeStatus": "WITHIN_INTRA_THEATER_750NM",
-    "approvalStatus": "ACTIVE"
+    "weatherHazardRisk": "LOW",
+    "approvalStatus": "ACTIVE",
+    "approvedBy": "JTF-LUZON-AOC",
+    "updatedAt": "2026-12-24T02:10:00+00:00"
   },
   {
     "flightPlanId": "FP-LL-005",
@@ -62,12 +86,18 @@
     "originAirfieldId": "RPVP",
     "destinationAirfieldId": "RPUB",
     "routeType": "WEATHER_AVOIDANCE_CORRIDOR",
+    "waypointsJson": "[{\"seq\": 1, \"name\": \"RPVP PAD\", \"lat\": 9.7419, \"lon\": 118.7589, \"altitudeFt\": 71, \"speedKts\": 0, \"action\": \"TAKEOFF_VTOL\"}, {\"seq\": 2, \"name\": \"TOC-RPVP\", \"lat\": 10.7369, \"lon\": 119.038, \"altitudeFt\": 11000, \"speedKts\": 175, \"action\": \"CLIMB\"}, {\"seq\": 3, \"name\": \"ENROUTE-MID\", \"lat\": 13.0585, \"lon\": 119.6891, \"altitudeFt\": 11000, \"speedKts\": 175, \"action\": \"CRUISE\"}, {\"seq\": 4, \"name\": \"TOD-RPUB\", \"lat\": 15.5127, \"lon\": 120.3775, \"altitudeFt\": 5751, \"speedKts\": 115, \"action\": \"DESCENT\"}, {\"seq\": 5, \"name\": \"RPUB LZ\", \"lat\": 16.375, \"lon\": 120.6194, \"altitudeFt\": 4251, \"speedKts\": 0, \"action\": \"LAND_VTOL\"}]",
     "totalDistanceNm": 412.8,
     "estimatedFlightTimeMin": 150,
     "cruiseAltitudeFt": 11000,
     "cruiseSpeedKts": 175,
+    "estimatedFuelBurnLbs": 395,
+    "fuelReserveLbs": 705,
     "rangeEnvelopeStatus": "WITHIN_INTRA_THEATER_750NM",
-    "approvalStatus": "ACTIVE"
+    "weatherHazardRisk": "MODERATE",
+    "approvalStatus": "ACTIVE",
+    "approvedBy": "JTF-LUZON-AOC",
+    "updatedAt": "2026-12-24T02:10:00+00:00"
   },
   {
     "flightPlanId": "FP-LL-006",
@@ -76,12 +106,18 @@
     "originAirfieldId": "RPLC",
     "destinationAirfieldId": "RPLI",
     "routeType": "DIRECT_VTOL",
+    "waypointsJson": "[{\"seq\": 1, \"name\": \"RPLC PAD\", \"lat\": 15.1858, \"lon\": 120.5597, \"altitudeFt\": 484, \"speedKts\": 0, \"action\": \"TAKEOFF_VTOL\"}, {\"seq\": 2, \"name\": \"TOC-RPLC\", \"lat\": 15.6346, \"lon\": 120.5555, \"altitudeFt\": 8500, \"speedKts\": 175, \"action\": \"CLIMB\"}, {\"seq\": 3, \"name\": \"ENROUTE-MID\", \"lat\": 16.682, \"lon\": 120.5458, \"altitudeFt\": 8500, \"speedKts\": 175, \"action\": \"CRUISE\"}, {\"seq\": 4, \"name\": \"TOD-RPLI\", \"lat\": 17.7891, \"lon\": 120.5355, \"altitudeFt\": 1525, \"speedKts\": 115, \"action\": \"AIRDROP_IP\"}, {\"seq\": 5, \"name\": \"RPLI LZ\", \"lat\": 18.1781, \"lon\": 120.5319, \"altitudeFt\": 25, \"speedKts\": 0, \"action\": \"LAND_VTOL\"}]",
     "totalDistanceNm": 179.7,
     "estimatedFlightTimeMin": 70,
     "cruiseAltitudeFt": 8500,
     "cruiseSpeedKts": 175,
+    "estimatedFuelBurnLbs": 219,
+    "fuelReserveLbs": 881,
     "rangeEnvelopeStatus": "WITHIN_TACTICAL_250NM",
-    "approvalStatus": "ACTIVE"
+    "weatherHazardRisk": "LOW",
+    "approvalStatus": "ACTIVE",
+    "approvedBy": "JTF-LUZON-AOC",
+    "updatedAt": "2026-12-24T02:10:00+00:00"
   },
   {
     "flightPlanId": "FP-LL-007",
@@ -90,12 +126,18 @@
     "originAirfieldId": "RPLB",
     "destinationAirfieldId": "RPUQ",
     "routeType": "DIRECT_VTOL",
+    "waypointsJson": "[{\"seq\": 1, \"name\": \"RPLB PAD\", \"lat\": 14.7942, \"lon\": 120.2708, \"altitudeFt\": 64, \"speedKts\": 0, \"action\": \"TAKEOFF_VTOL\"}, {\"seq\": 2, \"name\": \"TOC-RPLB\", \"lat\": 15.2083, \"lon\": 120.2836, \"altitudeFt\": 8500, \"speedKts\": 175, \"action\": \"CLIMB\"}, {\"seq\": 3, \"name\": \"ENROUTE-MID\", \"lat\": 16.1745, \"lon\": 120.3134, \"altitudeFt\": 8500, \"speedKts\": 175, \"action\": \"CRUISE\"}, {\"seq\": 4, \"name\": \"TOD-RPUQ\", \"lat\": 17.1958, \"lon\": 120.345, \"altitudeFt\": 1530, \"speedKts\": 115, \"action\": \"DESCENT\"}, {\"seq\": 5, \"name\": \"RPUQ LZ\", \"lat\": 17.5547, \"lon\": 120.3561, \"altitudeFt\": 30, \"speedKts\": 0, \"action\": \"LAND_VTOL\"}]",
     "totalDistanceNm": 165.8,
     "estimatedFlightTimeMin": 65,
     "cruiseAltitudeFt": 8500,
     "cruiseSpeedKts": 175,
+    "estimatedFuelBurnLbs": 205,
+    "fuelReserveLbs": 895,
     "rangeEnvelopeStatus": "WITHIN_TACTICAL_250NM",
-    "approvalStatus": "ACTIVE"
+    "weatherHazardRisk": "LOW",
+    "approvalStatus": "ACTIVE",
+    "approvedBy": "JTF-LUZON-AOC",
+    "updatedAt": "2026-12-24T02:10:00+00:00"
   },
   {
     "flightPlanId": "FP-LL-008",
@@ -104,12 +146,18 @@
     "originAirfieldId": "RPLL",
     "destinationAirfieldId": "LZ-CASIGURAN",
     "routeType": "DIRECT_VTOL",
+    "waypointsJson": "[{\"seq\": 1, \"name\": \"RPLL PAD\", \"lat\": 14.5086, \"lon\": 121.0194, \"altitudeFt\": 75, \"speedKts\": 0, \"action\": \"TAKEOFF_VTOL\"}, {\"seq\": 2, \"name\": \"TOC-RPLL\", \"lat\": 14.7748, \"lon\": 121.1849, \"altitudeFt\": 8500, \"speedKts\": 175, \"action\": \"CLIMB\"}, {\"seq\": 3, \"name\": \"ENROUTE-MID\", \"lat\": 15.3959, \"lon\": 121.5712, \"altitudeFt\": 8500, \"speedKts\": 175, \"action\": \"CRUISE\"}, {\"seq\": 4, \"name\": \"TOD-LZ-CASIGURAN\", \"lat\": 16.0526, \"lon\": 121.9795, \"altitudeFt\": 1540, \"speedKts\": 115, \"action\": \"DESCENT\"}, {\"seq\": 5, \"name\": \"LZ-CASIGURAN LZ\", \"lat\": 16.2833, \"lon\": 122.123, \"altitudeFt\": 40, \"speedKts\": 0, \"action\": \"LAND_VTOL\"}]",
     "totalDistanceNm": 124.2,
     "estimatedFlightTimeMin": 51,
     "cruiseAltitudeFt": 8500,
     "cruiseSpeedKts": 175,
+    "estimatedFuelBurnLbs": 162,
+    "fuelReserveLbs": 938,
     "rangeEnvelopeStatus": "WITHIN_TACTICAL_250NM",
-    "approvalStatus": "ACTIVE"
+    "weatherHazardRisk": "LOW",
+    "approvalStatus": "ACTIVE",
+    "approvedBy": "JTF-LUZON-AOC",
+    "updatedAt": "2026-12-24T02:10:00+00:00"
   },
   {
     "flightPlanId": "FP-LL-009",
@@ -118,12 +166,18 @@
     "originAirfieldId": "RPUF",
     "destinationAirfieldId": "LZ-BONTOC",
     "routeType": "WEATHER_AVOIDANCE_CORRIDOR",
+    "waypointsJson": "[{\"seq\": 1, \"name\": \"RPUF PAD\", \"lat\": 14.9833, \"lon\": 120.4833, \"altitudeFt\": 151, \"speedKts\": 0, \"action\": \"TAKEOFF_VTOL\"}, {\"seq\": 2, \"name\": \"TOC-RPUF\", \"lat\": 15.2992, \"lon\": 120.5573, \"altitudeFt\": 11000, \"speedKts\": 175, \"action\": \"CLIMB\"}, {\"seq\": 3, \"name\": \"ENROUTE-MID\", \"lat\": 16.0363, \"lon\": 120.7301, \"altitudeFt\": 11000, \"speedKts\": 175, \"action\": \"CRUISE\"}, {\"seq\": 4, \"name\": \"TOD-LZ-BONTOC\", \"lat\": 16.8156, \"lon\": 120.9127, \"altitudeFt\": 4450, \"speedKts\": 115, \"action\": \"DESCENT\"}, {\"seq\": 5, \"name\": \"LZ-BONTOC LZ\", \"lat\": 17.0894, \"lon\": 120.9769, \"altitudeFt\": 2950, \"speedKts\": 0, \"action\": \"LAND_VTOL\"}]",
     "totalDistanceNm": 129.6,
     "estimatedFlightTimeMin": 52,
     "cruiseAltitudeFt": 11000,
     "cruiseSpeedKts": 175,
+    "estimatedFuelBurnLbs": 178,
+    "fuelReserveLbs": 922,
     "rangeEnvelopeStatus": "WITHIN_TACTICAL_250NM",
-    "approvalStatus": "ACTIVE"
+    "weatherHazardRisk": "MODERATE",
+    "approvalStatus": "ACTIVE",
+    "approvedBy": "JTF-LUZON-AOC",
+    "updatedAt": "2026-12-24T02:10:00+00:00"
   },
   {
     "flightPlanId": "FP-LL-010",
@@ -132,12 +186,18 @@
     "originAirfieldId": "RPVM",
     "destinationAirfieldId": "RPUR",
     "routeType": "WEATHER_AVOIDANCE_CORRIDOR",
+    "waypointsJson": "[{\"seq\": 1, \"name\": \"RPVM PAD\", \"lat\": 10.3072, \"lon\": 123.9789, \"altitudeFt\": 31, \"speedKts\": 0, \"action\": \"TAKEOFF_VTOL\"}, {\"seq\": 2, \"name\": \"TOC-RPVM\", \"lat\": 11.1206, \"lon\": 123.6071, \"altitudeFt\": 11000, \"speedKts\": 175, \"action\": \"CLIMB\"}, {\"seq\": 3, \"name\": \"ENROUTE-MID\", \"lat\": 13.0184, \"lon\": 122.7395, \"altitudeFt\": 11000, \"speedKts\": 175, \"action\": \"CRUISE\"}, {\"seq\": 4, \"name\": \"TOD-RPUR\", \"lat\": 15.0248, \"lon\": 121.8223, \"altitudeFt\": 1525, \"speedKts\": 115, \"action\": \"DESCENT\"}, {\"seq\": 5, \"name\": \"RPUR LZ\", \"lat\": 15.7297, \"lon\": 121.5, \"altitudeFt\": 25, \"speedKts\": 0, \"action\": \"LAND_VTOL\"}]",
     "totalDistanceNm": 356.4,
     "estimatedFlightTimeMin": 130,
-    "cruiseAltitudeFt": 8500,
+    "cruiseAltitudeFt": 11000,
     "cruiseSpeedKts": 175,
+    "estimatedFuelBurnLbs": 352,
+    "fuelReserveLbs": 748,
     "rangeEnvelopeStatus": "WITHIN_INTRA_THEATER_750NM",
-    "approvalStatus": "ACTIVE"
+    "weatherHazardRisk": "MODERATE",
+    "approvalStatus": "ACTIVE",
+    "approvedBy": "JTF-LUZON-AOC",
+    "updatedAt": "2026-12-24T02:10:00+00:00"
   },
   {
     "flightPlanId": "FP-LL-011",
@@ -146,12 +206,18 @@
     "originAirfieldId": "RPVI",
     "destinationAirfieldId": "RPUY",
     "routeType": "DIRECT_VTOL",
+    "waypointsJson": "[{\"seq\": 1, \"name\": \"RPVI PAD\", \"lat\": 10.8328, \"lon\": 122.4933, \"altitudeFt\": 170, \"speedKts\": 0, \"action\": \"TAKEOFF_VTOL\"}, {\"seq\": 2, \"name\": \"TOC-RPVI\", \"lat\": 11.7474, \"lon\": 122.3823, \"altitudeFt\": 8500, \"speedKts\": 175, \"action\": \"CLIMB\"}, {\"seq\": 3, \"name\": \"ENROUTE-MID\", \"lat\": 13.8814, \"lon\": 122.1232, \"altitudeFt\": 8500, \"speedKts\": 175, \"action\": \"CRUISE\"}, {\"seq\": 4, \"name\": \"TOD-RPUY\", \"lat\": 16.1374, \"lon\": 121.8493, \"altitudeFt\": 1700, \"speedKts\": 115, \"action\": \"DESCENT\"}, {\"seq\": 5, \"name\": \"RPUY LZ\", \"lat\": 16.93, \"lon\": 121.7531, \"altitudeFt\": 200, \"speedKts\": 0, \"action\": \"LAND_VTOL\"}]",
     "totalDistanceNm": 368.6,
     "estimatedFlightTimeMin": 134,
     "cruiseAltitudeFt": 8500,
     "cruiseSpeedKts": 175,
+    "estimatedFuelBurnLbs": 362,
+    "fuelReserveLbs": 738,
     "rangeEnvelopeStatus": "WITHIN_INTRA_THEATER_750NM",
-    "approvalStatus": "ACTIVE"
+    "weatherHazardRisk": "LOW",
+    "approvalStatus": "ACTIVE",
+    "approvedBy": "JTF-LUZON-AOC",
+    "updatedAt": "2026-12-24T02:10:00+00:00"
   },
   {
     "flightPlanId": "FP-LL-012",
@@ -160,12 +226,18 @@
     "originAirfieldId": "RPLK",
     "destinationAirfieldId": "RPUT",
     "routeType": "DIRECT_VTOL",
+    "waypointsJson": "[{\"seq\": 1, \"name\": \"RPLK PAD\", \"lat\": 13.1122, \"lon\": 123.6772, \"altitudeFt\": 164, \"speedKts\": 0, \"action\": \"TAKEOFF_VTOL\"}, {\"seq\": 2, \"name\": \"TOC-RPLK\", \"lat\": 13.7911, \"lon\": 123.3852, \"altitudeFt\": 8500, \"speedKts\": 175, \"action\": \"CLIMB\"}, {\"seq\": 3, \"name\": \"ENROUTE-MID\", \"lat\": 15.3753, \"lon\": 122.7039, \"altitudeFt\": 8500, \"speedKts\": 175, \"action\": \"CRUISE\"}, {\"seq\": 4, \"name\": \"TOD-RPUT\", \"lat\": 17.0499, \"lon\": 121.9837, \"altitudeFt\": 1570, \"speedKts\": 115, \"action\": \"DESCENT\"}, {\"seq\": 5, \"name\": \"RPUT LZ\", \"lat\": 17.6383, \"lon\": 121.7306, \"altitudeFt\": 70, \"speedKts\": 0, \"action\": \"LAND_VTOL\"}]",
     "totalDistanceNm": 294.2,
     "estimatedFlightTimeMin": 109,
     "cruiseAltitudeFt": 8500,
     "cruiseSpeedKts": 175,
+    "estimatedFuelBurnLbs": 298,
+    "fuelReserveLbs": 802,
     "rangeEnvelopeStatus": "WITHIN_INTRA_THEATER_750NM",
-    "approvalStatus": "ACTIVE"
+    "weatherHazardRisk": "LOW",
+    "approvalStatus": "ACTIVE",
+    "approvedBy": "JTF-LUZON-AOC",
+    "updatedAt": "2026-12-24T02:10:00+00:00"
   },
   {
     "flightPlanId": "FP-LL-013",
@@ -174,12 +246,18 @@
     "originAirfieldId": "RPVA",
     "destinationAirfieldId": "RPLH",
     "routeType": "DIRECT_VTOL",
+    "waypointsJson": "[{\"seq\": 1, \"name\": \"RPVA PAD\", \"lat\": 11.2275, \"lon\": 125.0278, \"altitudeFt\": 10, \"speedKts\": 0, \"action\": \"TAKEOFF_VTOL\"}, {\"seq\": 2, \"name\": \"TOC-RPVA\", \"lat\": 12.2705, \"lon\": 124.5354, \"altitudeFt\": 8500, \"speedKts\": 175, \"action\": \"CLIMB\"}, {\"seq\": 3, \"name\": \"ENROUTE-MID\", \"lat\": 14.7043, \"lon\": 123.3864, \"altitudeFt\": 8500, \"speedKts\": 175, \"action\": \"CRUISE\"}, {\"seq\": 4, \"name\": \"TOD-RPLH\", \"lat\": 17.2771, \"lon\": 122.1718, \"altitudeFt\": 1696, \"speedKts\": 115, \"action\": \"AIRDROP_IP\"}, {\"seq\": 5, \"name\": \"RPLH LZ\", \"lat\": 18.1811, \"lon\": 121.745, \"altitudeFt\": 196, \"speedKts\": 0, \"action\": \"LAND_VTOL\"}]",
     "totalDistanceNm": 458.9,
     "estimatedFlightTimeMin": 165,
     "cruiseAltitudeFt": 8500,
     "cruiseSpeedKts": 175,
+    "estimatedFuelBurnLbs": 437,
+    "fuelReserveLbs": 663,
     "rangeEnvelopeStatus": "WITHIN_INTRA_THEATER_750NM",
-    "approvalStatus": "ACTIVE"
+    "weatherHazardRisk": "LOW",
+    "approvalStatus": "ACTIVE",
+    "approvedBy": "JTF-LUZON-AOC",
+    "updatedAt": "2026-12-24T02:10:00+00:00"
   },
   {
     "flightPlanId": "FP-LL-014",
@@ -188,12 +266,18 @@
     "originAirfieldId": "RPVP",
     "destinationAirfieldId": "RPUB",
     "routeType": "WEATHER_AVOIDANCE_CORRIDOR",
+    "waypointsJson": "[{\"seq\": 1, \"name\": \"RPVP PAD\", \"lat\": 9.7419, \"lon\": 118.7589, \"altitudeFt\": 71, \"speedKts\": 0, \"action\": \"TAKEOFF_VTOL\"}, {\"seq\": 2, \"name\": \"TOC-RPVP\", \"lat\": 10.7369, \"lon\": 119.038, \"altitudeFt\": 11000, \"speedKts\": 175, \"action\": \"CLIMB\"}, {\"seq\": 3, \"name\": \"ENROUTE-MID\", \"lat\": 13.0585, \"lon\": 119.6891, \"altitudeFt\": 11000, \"speedKts\": 175, \"action\": \"CRUISE\"}, {\"seq\": 4, \"name\": \"TOD-RPUB\", \"lat\": 15.5127, \"lon\": 120.3775, \"altitudeFt\": 5751, \"speedKts\": 115, \"action\": \"DESCENT\"}, {\"seq\": 5, \"name\": \"RPUB LZ\", \"lat\": 16.375, \"lon\": 120.6194, \"altitudeFt\": 4251, \"speedKts\": 0, \"action\": \"LAND_VTOL\"}]",
     "totalDistanceNm": 412.8,
     "estimatedFlightTimeMin": 150,
     "cruiseAltitudeFt": 11000,
     "cruiseSpeedKts": 175,
+    "estimatedFuelBurnLbs": 399,
+    "fuelReserveLbs": 701,
     "rangeEnvelopeStatus": "WITHIN_INTRA_THEATER_750NM",
-    "approvalStatus": "ACTIVE"
+    "weatherHazardRisk": "MODERATE",
+    "approvalStatus": "ACTIVE",
+    "approvedBy": "JTF-LUZON-AOC",
+    "updatedAt": "2026-12-24T02:10:00+00:00"
   },
   {
     "flightPlanId": "FP-LL-015",
@@ -202,12 +286,18 @@
     "originAirfieldId": "RPLC",
     "destinationAirfieldId": "RPLI",
     "routeType": "DIRECT_VTOL",
+    "waypointsJson": "[{\"seq\": 1, \"name\": \"RPLC PAD\", \"lat\": 15.1858, \"lon\": 120.5597, \"altitudeFt\": 484, \"speedKts\": 0, \"action\": \"TAKEOFF_VTOL\"}, {\"seq\": 2, \"name\": \"TOC-RPLC\", \"lat\": 15.6346, \"lon\": 120.5555, \"altitudeFt\": 8500, \"speedKts\": 175, \"action\": \"CLIMB\"}, {\"seq\": 3, \"name\": \"ENROUTE-MID\", \"lat\": 16.682, \"lon\": 120.5458, \"altitudeFt\": 8500, \"speedKts\": 175, \"action\": \"CRUISE\"}, {\"seq\": 4, \"name\": \"TOD-RPLI\", \"lat\": 17.7891, \"lon\": 120.5355, \"altitudeFt\": 1525, \"speedKts\": 115, \"action\": \"DESCENT\"}, {\"seq\": 5, \"name\": \"RPLI LZ\", \"lat\": 18.1781, \"lon\": 120.5319, \"altitudeFt\": 25, \"speedKts\": 0, \"action\": \"LAND_VTOL\"}]",
     "totalDistanceNm": 179.7,
     "estimatedFlightTimeMin": 70,
     "cruiseAltitudeFt": 8500,
     "cruiseSpeedKts": 175,
+    "estimatedFuelBurnLbs": 209,
+    "fuelReserveLbs": 891,
     "rangeEnvelopeStatus": "WITHIN_TACTICAL_250NM",
-    "approvalStatus": "ACTIVE"
+    "weatherHazardRisk": "LOW",
+    "approvalStatus": "ACTIVE",
+    "approvedBy": "JTF-LUZON-AOC",
+    "updatedAt": "2026-12-24T02:10:00+00:00"
   },
   {
     "flightPlanId": "FP-LL-016",
@@ -216,12 +306,18 @@
     "originAirfieldId": "RPLB",
     "destinationAirfieldId": "RPUQ",
     "routeType": "DIRECT_VTOL",
+    "waypointsJson": "[{\"seq\": 1, \"name\": \"RPLB PAD\", \"lat\": 14.7942, \"lon\": 120.2708, \"altitudeFt\": 64, \"speedKts\": 0, \"action\": \"TAKEOFF_VTOL\"}, {\"seq\": 2, \"name\": \"TOC-RPLB\", \"lat\": 15.2083, \"lon\": 120.2836, \"altitudeFt\": 8500, \"speedKts\": 175, \"action\": \"CLIMB\"}, {\"seq\": 3, \"name\": \"ENROUTE-MID\", \"lat\": 16.1745, \"lon\": 120.3134, \"altitudeFt\": 8500, \"speedKts\": 175, \"action\": \"CRUISE\"}, {\"seq\": 4, \"name\": \"TOD-RPUQ\", \"lat\": 17.1958, \"lon\": 120.345, \"altitudeFt\": 1530, \"speedKts\": 115, \"action\": \"DESCENT\"}, {\"seq\": 5, \"name\": \"RPUQ LZ\", \"lat\": 17.5547, \"lon\": 120.3561, \"altitudeFt\": 30, \"speedKts\": 0, \"action\": \"LAND_VTOL\"}]",
     "totalDistanceNm": 165.8,
     "estimatedFlightTimeMin": 65,
     "cruiseAltitudeFt": 8500,
     "cruiseSpeedKts": 175,
+    "estimatedFuelBurnLbs": 212,
+    "fuelReserveLbs": 888,
     "rangeEnvelopeStatus": "WITHIN_TACTICAL_250NM",
-    "approvalStatus": "ACTIVE"
+    "weatherHazardRisk": "LOW",
+    "approvalStatus": "ACTIVE",
+    "approvedBy": "JTF-LUZON-AOC",
+    "updatedAt": "2026-12-24T02:10:00+00:00"
   },
   {
     "flightPlanId": "FP-LL-017",
@@ -230,12 +326,18 @@
     "originAirfieldId": "RPLL",
     "destinationAirfieldId": "LZ-CASIGURAN",
     "routeType": "DIRECT_VTOL",
+    "waypointsJson": "[{\"seq\": 1, \"name\": \"RPLL PAD\", \"lat\": 14.5086, \"lon\": 121.0194, \"altitudeFt\": 75, \"speedKts\": 0, \"action\": \"TAKEOFF_VTOL\"}, {\"seq\": 2, \"name\": \"TOC-RPLL\", \"lat\": 14.7748, \"lon\": 121.1849, \"altitudeFt\": 8500, \"speedKts\": 175, \"action\": \"CLIMB\"}, {\"seq\": 3, \"name\": \"ENROUTE-MID\", \"lat\": 15.3959, \"lon\": 121.5712, \"altitudeFt\": 8500, \"speedKts\": 175, \"action\": \"CRUISE\"}, {\"seq\": 4, \"name\": \"TOD-LZ-CASIGURAN\", \"lat\": 16.0526, \"lon\": 121.9795, \"altitudeFt\": 1540, \"speedKts\": 115, \"action\": \"DESCENT\"}, {\"seq\": 5, \"name\": \"LZ-CASIGURAN LZ\", \"lat\": 16.2833, \"lon\": 122.123, \"altitudeFt\": 40, \"speedKts\": 0, \"action\": \"LAND_VTOL\"}]",
     "totalDistanceNm": 124.2,
     "estimatedFlightTimeMin": 51,
     "cruiseAltitudeFt": 8500,
     "cruiseSpeedKts": 175,
+    "estimatedFuelBurnLbs": 173,
+    "fuelReserveLbs": 927,
     "rangeEnvelopeStatus": "WITHIN_TACTICAL_250NM",
-    "approvalStatus": "ACTIVE"
+    "weatherHazardRisk": "LOW",
+    "approvalStatus": "ACTIVE",
+    "approvedBy": "JTF-LUZON-AOC",
+    "updatedAt": "2026-12-24T02:10:00+00:00"
   },
   {
     "flightPlanId": "FP-LL-018",
@@ -244,12 +346,18 @@
     "originAirfieldId": "RPUF",
     "destinationAirfieldId": "LZ-BONTOC",
     "routeType": "WEATHER_AVOIDANCE_CORRIDOR",
+    "waypointsJson": "[{\"seq\": 1, \"name\": \"RPUF PAD\", \"lat\": 14.9833, \"lon\": 120.4833, \"altitudeFt\": 151, \"speedKts\": 0, \"action\": \"TAKEOFF_VTOL\"}, {\"seq\": 2, \"name\": \"TOC-RPUF\", \"lat\": 15.2992, \"lon\": 120.5573, \"altitudeFt\": 11000, \"speedKts\": 175, \"action\": \"CLIMB\"}, {\"seq\": 3, \"name\": \"ENROUTE-MID\", \"lat\": 16.0363, \"lon\": 120.7301, \"altitudeFt\": 11000, \"speedKts\": 175, \"action\": \"CRUISE\"}, {\"seq\": 4, \"name\": \"TOD-LZ-BONTOC\", \"lat\": 16.8156, \"lon\": 120.9127, \"altitudeFt\": 4450, \"speedKts\": 115, \"action\": \"DESCENT\"}, {\"seq\": 5, \"name\": \"LZ-BONTOC LZ\", \"lat\": 17.0894, \"lon\": 120.9769, \"altitudeFt\": 2950, \"speedKts\": 0, \"action\": \"LAND_VTOL\"}]",
     "totalDistanceNm": 129.6,
     "estimatedFlightTimeMin": 52,
     "cruiseAltitudeFt": 11000,
     "cruiseSpeedKts": 175,
+    "estimatedFuelBurnLbs": 171,
+    "fuelReserveLbs": 929,
     "rangeEnvelopeStatus": "WITHIN_TACTICAL_250NM",
-    "approvalStatus": "ACTIVE"
+    "weatherHazardRisk": "MODERATE",
+    "approvalStatus": "ACTIVE",
+    "approvedBy": "JTF-LUZON-AOC",
+    "updatedAt": "2026-12-24T02:10:00+00:00"
   },
   {
     "flightPlanId": "FP-LL-019",
@@ -258,12 +366,18 @@
     "originAirfieldId": "RPVM",
     "destinationAirfieldId": "RPUR",
     "routeType": "WEATHER_AVOIDANCE_CORRIDOR",
+    "waypointsJson": "[{\"seq\": 1, \"name\": \"RPVM PAD\", \"lat\": 10.3072, \"lon\": 123.9789, \"altitudeFt\": 31, \"speedKts\": 0, \"action\": \"TAKEOFF_VTOL\"}, {\"seq\": 2, \"name\": \"TOC-RPVM\", \"lat\": 11.1206, \"lon\": 123.6071, \"altitudeFt\": 11000, \"speedKts\": 175, \"action\": \"CLIMB\"}, {\"seq\": 3, \"name\": \"ENROUTE-MID\", \"lat\": 13.0184, \"lon\": 122.7395, \"altitudeFt\": 11000, \"speedKts\": 175, \"action\": \"CRUISE\"}, {\"seq\": 4, \"name\": \"TOD-RPUR\", \"lat\": 15.0248, \"lon\": 121.8223, \"altitudeFt\": 1525, \"speedKts\": 115, \"action\": \"DESCENT\"}, {\"seq\": 5, \"name\": \"RPUR LZ\", \"lat\": 15.7297, \"lon\": 121.5, \"altitudeFt\": 25, \"speedKts\": 0, \"action\": \"LAND_VTOL\"}]",
     "totalDistanceNm": 356.4,
     "estimatedFlightTimeMin": 130,
-    "cruiseAltitudeFt": 8500,
+    "cruiseAltitudeFt": 11000,
     "cruiseSpeedKts": 175,
+    "estimatedFuelBurnLbs": 349,
+    "fuelReserveLbs": 751,
     "rangeEnvelopeStatus": "WITHIN_INTRA_THEATER_750NM",
-    "approvalStatus": "ACTIVE"
+    "weatherHazardRisk": "MODERATE",
+    "approvalStatus": "ACTIVE",
+    "approvedBy": "JTF-LUZON-AOC",
+    "updatedAt": "2026-12-24T02:10:00+00:00"
   },
   {
     "flightPlanId": "FP-LL-020",
@@ -272,12 +386,18 @@
     "originAirfieldId": "RPVI",
     "destinationAirfieldId": "RPUY",
     "routeType": "DIRECT_VTOL",
+    "waypointsJson": "[{\"seq\": 1, \"name\": \"RPVI PAD\", \"lat\": 10.8328, \"lon\": 122.4933, \"altitudeFt\": 170, \"speedKts\": 0, \"action\": \"TAKEOFF_VTOL\"}, {\"seq\": 2, \"name\": \"TOC-RPVI\", \"lat\": 11.7474, \"lon\": 122.3823, \"altitudeFt\": 8500, \"speedKts\": 175, \"action\": \"CLIMB\"}, {\"seq\": 3, \"name\": \"ENROUTE-MID\", \"lat\": 13.8814, \"lon\": 122.1232, \"altitudeFt\": 8500, \"speedKts\": 175, \"action\": \"CRUISE\"}, {\"seq\": 4, \"name\": \"TOD-RPUY\", \"lat\": 16.1374, \"lon\": 121.8493, \"altitudeFt\": 1700, \"speedKts\": 115, \"action\": \"AIRDROP_IP\"}, {\"seq\": 5, \"name\": \"RPUY LZ\", \"lat\": 16.93, \"lon\": 121.7531, \"altitudeFt\": 200, \"speedKts\": 0, \"action\": \"LAND_VTOL\"}]",
     "totalDistanceNm": 368.6,
     "estimatedFlightTimeMin": 134,
     "cruiseAltitudeFt": 8500,
     "cruiseSpeedKts": 175,
+    "estimatedFuelBurnLbs": 362,
+    "fuelReserveLbs": 738,
     "rangeEnvelopeStatus": "WITHIN_INTRA_THEATER_750NM",
-    "approvalStatus": "ACTIVE"
+    "weatherHazardRisk": "LOW",
+    "approvalStatus": "ACTIVE",
+    "approvedBy": "JTF-LUZON-AOC",
+    "updatedAt": "2026-12-24T02:10:00+00:00"
   },
   {
     "flightPlanId": "FP-LL-021",
@@ -286,12 +406,18 @@
     "originAirfieldId": "RPLK",
     "destinationAirfieldId": "RPUT",
     "routeType": "DIRECT_VTOL",
+    "waypointsJson": "[{\"seq\": 1, \"name\": \"RPLK PAD\", \"lat\": 13.1122, \"lon\": 123.6772, \"altitudeFt\": 164, \"speedKts\": 0, \"action\": \"TAKEOFF_VTOL\"}, {\"seq\": 2, \"name\": \"TOC-RPLK\", \"lat\": 13.7911, \"lon\": 123.3852, \"altitudeFt\": 8500, \"speedKts\": 175, \"action\": \"CLIMB\"}, {\"seq\": 3, \"name\": \"ENROUTE-MID\", \"lat\": 15.3753, \"lon\": 122.7039, \"altitudeFt\": 8500, \"speedKts\": 175, \"action\": \"CRUISE\"}, {\"seq\": 4, \"name\": \"TOD-RPUT\", \"lat\": 17.0499, \"lon\": 121.9837, \"altitudeFt\": 1570, \"speedKts\": 115, \"action\": \"DESCENT\"}, {\"seq\": 5, \"name\": \"RPUT LZ\", \"lat\": 17.6383, \"lon\": 121.7306, \"altitudeFt\": 70, \"speedKts\": 0, \"action\": \"LAND_VTOL\"}]",
     "totalDistanceNm": 294.2,
     "estimatedFlightTimeMin": 109,
     "cruiseAltitudeFt": 8500,
     "cruiseSpeedKts": 175,
+    "estimatedFuelBurnLbs": 300,
+    "fuelReserveLbs": 800,
     "rangeEnvelopeStatus": "WITHIN_INTRA_THEATER_750NM",
-    "approvalStatus": "ACTIVE"
+    "weatherHazardRisk": "LOW",
+    "approvalStatus": "ACTIVE",
+    "approvedBy": "JTF-LUZON-AOC",
+    "updatedAt": "2026-12-24T02:10:00+00:00"
   },
   {
     "flightPlanId": "FP-LL-022",
@@ -300,12 +426,18 @@
     "originAirfieldId": "RPVA",
     "destinationAirfieldId": "RPLH",
     "routeType": "DIRECT_VTOL",
+    "waypointsJson": "[{\"seq\": 1, \"name\": \"RPVA PAD\", \"lat\": 11.2275, \"lon\": 125.0278, \"altitudeFt\": 10, \"speedKts\": 0, \"action\": \"TAKEOFF_VTOL\"}, {\"seq\": 2, \"name\": \"TOC-RPVA\", \"lat\": 12.2705, \"lon\": 124.5354, \"altitudeFt\": 8500, \"speedKts\": 175, \"action\": \"CLIMB\"}, {\"seq\": 3, \"name\": \"ENROUTE-MID\", \"lat\": 14.7043, \"lon\": 123.3864, \"altitudeFt\": 8500, \"speedKts\": 175, \"action\": \"CRUISE\"}, {\"seq\": 4, \"name\": \"TOD-RPLH\", \"lat\": 17.2771, \"lon\": 122.1718, \"altitudeFt\": 1696, \"speedKts\": 115, \"action\": \"DESCENT\"}, {\"seq\": 5, \"name\": \"RPLH LZ\", \"lat\": 18.1811, \"lon\": 121.745, \"altitudeFt\": 196, \"speedKts\": 0, \"action\": \"LAND_VTOL\"}]",
     "totalDistanceNm": 458.9,
     "estimatedFlightTimeMin": 165,
     "cruiseAltitudeFt": 8500,
     "cruiseSpeedKts": 175,
+    "estimatedFuelBurnLbs": 437,
+    "fuelReserveLbs": 663,
     "rangeEnvelopeStatus": "WITHIN_INTRA_THEATER_750NM",
-    "approvalStatus": "ACTIVE"
+    "weatherHazardRisk": "LOW",
+    "approvalStatus": "ACTIVE",
+    "approvedBy": "JTF-LUZON-AOC",
+    "updatedAt": "2026-12-24T02:10:00+00:00"
   },
   {
     "flightPlanId": "FP-LL-023",
@@ -314,12 +446,18 @@
     "originAirfieldId": "RPVP",
     "destinationAirfieldId": "RPUB",
     "routeType": "WEATHER_AVOIDANCE_CORRIDOR",
+    "waypointsJson": "[{\"seq\": 1, \"name\": \"RPVP PAD\", \"lat\": 9.7419, \"lon\": 118.7589, \"altitudeFt\": 71, \"speedKts\": 0, \"action\": \"TAKEOFF_VTOL\"}, {\"seq\": 2, \"name\": \"TOC-RPVP\", \"lat\": 10.7369, \"lon\": 119.038, \"altitudeFt\": 11000, \"speedKts\": 175, \"action\": \"CLIMB\"}, {\"seq\": 3, \"name\": \"ENROUTE-MID\", \"lat\": 13.0585, \"lon\": 119.6891, \"altitudeFt\": 11000, \"speedKts\": 175, \"action\": \"CRUISE\"}, {\"seq\": 4, \"name\": \"TOD-RPUB\", \"lat\": 15.5127, \"lon\": 120.3775, \"altitudeFt\": 5751, \"speedKts\": 115, \"action\": \"DESCENT\"}, {\"seq\": 5, \"name\": \"RPUB LZ\", \"lat\": 16.375, \"lon\": 120.6194, \"altitudeFt\": 4251, \"speedKts\": 0, \"action\": \"LAND_VTOL\"}]",
     "totalDistanceNm": 412.8,
     "estimatedFlightTimeMin": 150,
     "cruiseAltitudeFt": 11000,
     "cruiseSpeedKts": 175,
+    "estimatedFuelBurnLbs": 399,
+    "fuelReserveLbs": 701,
     "rangeEnvelopeStatus": "WITHIN_INTRA_THEATER_750NM",
-    "approvalStatus": "ACTIVE"
+    "weatherHazardRisk": "MODERATE",
+    "approvalStatus": "ACTIVE",
+    "approvedBy": "JTF-LUZON-AOC",
+    "updatedAt": "2026-12-24T02:10:00+00:00"
   },
   {
     "flightPlanId": "FP-LL-024",
@@ -328,12 +466,18 @@
     "originAirfieldId": "RPLC",
     "destinationAirfieldId": "RPLI",
     "routeType": "DIRECT_VTOL",
+    "waypointsJson": "[{\"seq\": 1, \"name\": \"RPLC PAD\", \"lat\": 15.1858, \"lon\": 120.5597, \"altitudeFt\": 484, \"speedKts\": 0, \"action\": \"TAKEOFF_VTOL\"}, {\"seq\": 2, \"name\": \"TOC-RPLC\", \"lat\": 15.6346, \"lon\": 120.5555, \"altitudeFt\": 8500, \"speedKts\": 175, \"action\": \"CLIMB\"}, {\"seq\": 3, \"name\": \"ENROUTE-MID\", \"lat\": 16.682, \"lon\": 120.5458, \"altitudeFt\": 8500, \"speedKts\": 175, \"action\": \"CRUISE\"}, {\"seq\": 4, \"name\": \"TOD-RPLI\", \"lat\": 17.7891, \"lon\": 120.5355, \"altitudeFt\": 1525, \"speedKts\": 115, \"action\": \"DESCENT\"}, {\"seq\": 5, \"name\": \"RPLI LZ\", \"lat\": 18.1781, \"lon\": 120.5319, \"altitudeFt\": 25, \"speedKts\": 0, \"action\": \"LAND_CTOL\"}]",
     "totalDistanceNm": 179.7,
     "estimatedFlightTimeMin": 70,
     "cruiseAltitudeFt": 8500,
     "cruiseSpeedKts": 175,
+    "estimatedFuelBurnLbs": 226,
+    "fuelReserveLbs": 874,
     "rangeEnvelopeStatus": "WITHIN_TACTICAL_250NM",
-    "approvalStatus": "ACTIVE"
+    "weatherHazardRisk": "LOW",
+    "approvalStatus": "ACTIVE",
+    "approvedBy": "JTF-LUZON-AOC",
+    "updatedAt": "2026-12-24T02:10:00+00:00"
   },
   {
     "flightPlanId": "FP-LL-025",
@@ -342,12 +486,18 @@
     "originAirfieldId": "RPLB",
     "destinationAirfieldId": "RPUQ",
     "routeType": "DIRECT_VTOL",
+    "waypointsJson": "[{\"seq\": 1, \"name\": \"RPLB PAD\", \"lat\": 14.7942, \"lon\": 120.2708, \"altitudeFt\": 64, \"speedKts\": 0, \"action\": \"TAKEOFF_VTOL\"}, {\"seq\": 2, \"name\": \"TOC-RPLB\", \"lat\": 15.2083, \"lon\": 120.2836, \"altitudeFt\": 8500, \"speedKts\": 175, \"action\": \"CLIMB\"}, {\"seq\": 3, \"name\": \"ENROUTE-MID\", \"lat\": 16.1745, \"lon\": 120.3134, \"altitudeFt\": 8500, \"speedKts\": 175, \"action\": \"CRUISE\"}, {\"seq\": 4, \"name\": \"TOD-RPUQ\", \"lat\": 17.1958, \"lon\": 120.345, \"altitudeFt\": 1530, \"speedKts\": 115, \"action\": \"DESCENT\"}, {\"seq\": 5, \"name\": \"RPUQ LZ\", \"lat\": 17.5547, \"lon\": 120.3561, \"altitudeFt\": 30, \"speedKts\": 0, \"action\": \"LAND_VTOL\"}]",
     "totalDistanceNm": 165.8,
     "estimatedFlightTimeMin": 65,
     "cruiseAltitudeFt": 8500,
     "cruiseSpeedKts": 175,
+    "estimatedFuelBurnLbs": 204,
+    "fuelReserveLbs": 896,
     "rangeEnvelopeStatus": "WITHIN_TACTICAL_250NM",
-    "approvalStatus": "ACTIVE"
+    "weatherHazardRisk": "LOW",
+    "approvalStatus": "ACTIVE",
+    "approvedBy": "JTF-LUZON-AOC",
+    "updatedAt": "2026-12-24T02:10:00+00:00"
   },
   {
     "flightPlanId": "FP-LL-026",
@@ -356,12 +506,18 @@
     "originAirfieldId": "RPLL",
     "destinationAirfieldId": "LZ-CASIGURAN",
     "routeType": "DIRECT_VTOL",
+    "waypointsJson": "[{\"seq\": 1, \"name\": \"RPLL PAD\", \"lat\": 14.5086, \"lon\": 121.0194, \"altitudeFt\": 75, \"speedKts\": 0, \"action\": \"TAKEOFF_VTOL\"}, {\"seq\": 2, \"name\": \"TOC-RPLL\", \"lat\": 14.7748, \"lon\": 121.1849, \"altitudeFt\": 8500, \"speedKts\": 175, \"action\": \"CLIMB\"}, {\"seq\": 3, \"name\": \"ENROUTE-MID\", \"lat\": 15.3959, \"lon\": 121.5712, \"altitudeFt\": 8500, \"speedKts\": 175, \"action\": \"CRUISE\"}, {\"seq\": 4, \"name\": \"TOD-LZ-CASIGURAN\", \"lat\": 16.0526, \"lon\": 121.9795, \"altitudeFt\": 1540, \"speedKts\": 115, \"action\": \"DESCENT\"}, {\"seq\": 5, \"name\": \"LZ-CASIGURAN LZ\", \"lat\": 16.2833, \"lon\": 122.123, \"altitudeFt\": 40, \"speedKts\": 0, \"action\": \"LAND_VTOL\"}]",
     "totalDistanceNm": 124.2,
     "estimatedFlightTimeMin": 51,
     "cruiseAltitudeFt": 8500,
     "cruiseSpeedKts": 175,
+    "estimatedFuelBurnLbs": 158,
+    "fuelReserveLbs": 942,
     "rangeEnvelopeStatus": "WITHIN_TACTICAL_250NM",
-    "approvalStatus": "ACTIVE"
+    "weatherHazardRisk": "LOW",
+    "approvalStatus": "ACTIVE",
+    "approvedBy": "JTF-LUZON-AOC",
+    "updatedAt": "2026-12-24T02:10:00+00:00"
   },
   {
     "flightPlanId": "FP-LL-027",
@@ -370,12 +526,18 @@
     "originAirfieldId": "RPUF",
     "destinationAirfieldId": "LZ-BONTOC",
     "routeType": "WEATHER_AVOIDANCE_CORRIDOR",
+    "waypointsJson": "[{\"seq\": 1, \"name\": \"RPUF PAD\", \"lat\": 14.9833, \"lon\": 120.4833, \"altitudeFt\": 151, \"speedKts\": 0, \"action\": \"TAKEOFF_VTOL\"}, {\"seq\": 2, \"name\": \"TOC-RPUF\", \"lat\": 15.2992, \"lon\": 120.5573, \"altitudeFt\": 11000, \"speedKts\": 175, \"action\": \"CLIMB\"}, {\"seq\": 3, \"name\": \"ENROUTE-MID\", \"lat\": 16.0363, \"lon\": 120.7301, \"altitudeFt\": 11000, \"speedKts\": 175, \"action\": \"CRUISE\"}, {\"seq\": 4, \"name\": \"TOD-LZ-BONTOC\", \"lat\": 16.8156, \"lon\": 120.9127, \"altitudeFt\": 4450, \"speedKts\": 115, \"action\": \"AIRDROP_IP\"}, {\"seq\": 5, \"name\": \"LZ-BONTOC LZ\", \"lat\": 17.0894, \"lon\": 120.9769, \"altitudeFt\": 2950, \"speedKts\": 0, \"action\": \"LAND_VTOL\"}]",
     "totalDistanceNm": 129.6,
     "estimatedFlightTimeMin": 52,
     "cruiseAltitudeFt": 11000,
     "cruiseSpeedKts": 175,
+    "estimatedFuelBurnLbs": 174,
+    "fuelReserveLbs": 926,
     "rangeEnvelopeStatus": "WITHIN_TACTICAL_250NM",
-    "approvalStatus": "ACTIVE"
+    "weatherHazardRisk": "MODERATE",
+    "approvalStatus": "ACTIVE",
+    "approvedBy": "JTF-LUZON-AOC",
+    "updatedAt": "2026-12-24T02:10:00+00:00"
   },
   {
     "flightPlanId": "FP-LL-028",
@@ -384,12 +546,18 @@
     "originAirfieldId": "RPVM",
     "destinationAirfieldId": "RPUR",
     "routeType": "WEATHER_AVOIDANCE_CORRIDOR",
+    "waypointsJson": "[{\"seq\": 1, \"name\": \"RPVM PAD\", \"lat\": 10.3072, \"lon\": 123.9789, \"altitudeFt\": 31, \"speedKts\": 0, \"action\": \"TAKEOFF_VTOL\"}, {\"seq\": 2, \"name\": \"TOC-RPVM\", \"lat\": 11.1206, \"lon\": 123.6071, \"altitudeFt\": 11000, \"speedKts\": 175, \"action\": \"CLIMB\"}, {\"seq\": 3, \"name\": \"ENROUTE-MID\", \"lat\": 13.0184, \"lon\": 122.7395, \"altitudeFt\": 11000, \"speedKts\": 175, \"action\": \"CRUISE\"}, {\"seq\": 4, \"name\": \"TOD-RPUR\", \"lat\": 15.0248, \"lon\": 121.8223, \"altitudeFt\": 1525, \"speedKts\": 115, \"action\": \"DESCENT\"}, {\"seq\": 5, \"name\": \"RPUR LZ\", \"lat\": 15.7297, \"lon\": 121.5, \"altitudeFt\": 25, \"speedKts\": 0, \"action\": \"LAND_VTOL\"}]",
     "totalDistanceNm": 356.4,
     "estimatedFlightTimeMin": 130,
-    "cruiseAltitudeFt": 8500,
+    "cruiseAltitudeFt": 11000,
     "cruiseSpeedKts": 175,
+    "estimatedFuelBurnLbs": 352,
+    "fuelReserveLbs": 748,
     "rangeEnvelopeStatus": "WITHIN_INTRA_THEATER_750NM",
-    "approvalStatus": "ACTIVE"
+    "weatherHazardRisk": "MODERATE",
+    "approvalStatus": "ACTIVE",
+    "approvedBy": "JTF-LUZON-AOC",
+    "updatedAt": "2026-12-24T02:10:00+00:00"
   },
   {
     "flightPlanId": "FP-LL-029",
@@ -398,12 +566,18 @@
     "originAirfieldId": "RPVI",
     "destinationAirfieldId": "RPUY",
     "routeType": "DIRECT_VTOL",
+    "waypointsJson": "[{\"seq\": 1, \"name\": \"RPVI PAD\", \"lat\": 10.8328, \"lon\": 122.4933, \"altitudeFt\": 170, \"speedKts\": 0, \"action\": \"TAKEOFF_VTOL\"}, {\"seq\": 2, \"name\": \"TOC-RPVI\", \"lat\": 11.7474, \"lon\": 122.3823, \"altitudeFt\": 8500, \"speedKts\": 175, \"action\": \"CLIMB\"}, {\"seq\": 3, \"name\": \"ENROUTE-MID\", \"lat\": 13.8814, \"lon\": 122.1232, \"altitudeFt\": 8500, \"speedKts\": 175, \"action\": \"CRUISE\"}, {\"seq\": 4, \"name\": \"TOD-RPUY\", \"lat\": 16.1374, \"lon\": 121.8493, \"altitudeFt\": 1700, \"speedKts\": 115, \"action\": \"DESCENT\"}, {\"seq\": 5, \"name\": \"RPUY LZ\", \"lat\": 16.93, \"lon\": 121.7531, \"altitudeFt\": 200, \"speedKts\": 0, \"action\": \"LAND_VTOL\"}]",
     "totalDistanceNm": 368.6,
     "estimatedFlightTimeMin": 134,
     "cruiseAltitudeFt": 8500,
     "cruiseSpeedKts": 175,
+    "estimatedFuelBurnLbs": 362,
+    "fuelReserveLbs": 738,
     "rangeEnvelopeStatus": "WITHIN_INTRA_THEATER_750NM",
-    "approvalStatus": "VALIDATED"
+    "weatherHazardRisk": "LOW",
+    "approvalStatus": "VALIDATED",
+    "approvedBy": "JTF-LUZON-AOC",
+    "updatedAt": "2026-12-24T02:10:00+00:00"
   },
   {
     "flightPlanId": "FP-LL-030",
@@ -412,12 +586,18 @@
     "originAirfieldId": "RPLK",
     "destinationAirfieldId": "RPUT",
     "routeType": "DIRECT_VTOL",
+    "waypointsJson": "[{\"seq\": 1, \"name\": \"RPLK PAD\", \"lat\": 13.1122, \"lon\": 123.6772, \"altitudeFt\": 164, \"speedKts\": 0, \"action\": \"TAKEOFF_VTOL\"}, {\"seq\": 2, \"name\": \"TOC-RPLK\", \"lat\": 13.7911, \"lon\": 123.3852, \"altitudeFt\": 8500, \"speedKts\": 175, \"action\": \"CLIMB\"}, {\"seq\": 3, \"name\": \"ENROUTE-MID\", \"lat\": 15.3753, \"lon\": 122.7039, \"altitudeFt\": 8500, \"speedKts\": 175, \"action\": \"CRUISE\"}, {\"seq\": 4, \"name\": \"TOD-RPUT\", \"lat\": 17.0499, \"lon\": 121.9837, \"altitudeFt\": 1570, \"speedKts\": 115, \"action\": \"DESCENT\"}, {\"seq\": 5, \"name\": \"RPUT LZ\", \"lat\": 17.6383, \"lon\": 121.7306, \"altitudeFt\": 70, \"speedKts\": 0, \"action\": \"LAND_VTOL\"}]",
     "totalDistanceNm": 294.2,
     "estimatedFlightTimeMin": 109,
     "cruiseAltitudeFt": 8500,
     "cruiseSpeedKts": 175,
+    "estimatedFuelBurnLbs": 300,
+    "fuelReserveLbs": 800,
     "rangeEnvelopeStatus": "WITHIN_INTRA_THEATER_750NM",
-    "approvalStatus": "VALIDATED"
+    "weatherHazardRisk": "LOW",
+    "approvalStatus": "VALIDATED",
+    "approvedBy": "JTF-LUZON-AOC",
+    "updatedAt": "2026-12-24T02:10:00+00:00"
   },
   {
     "flightPlanId": "FP-LL-031",
@@ -426,12 +606,18 @@
     "originAirfieldId": "RPVA",
     "destinationAirfieldId": "RPLH",
     "routeType": "DIRECT_VTOL",
+    "waypointsJson": "[{\"seq\": 1, \"name\": \"RPVA PAD\", \"lat\": 11.2275, \"lon\": 125.0278, \"altitudeFt\": 10, \"speedKts\": 0, \"action\": \"TAKEOFF_VTOL\"}, {\"seq\": 2, \"name\": \"TOC-RPVA\", \"lat\": 12.2705, \"lon\": 124.5354, \"altitudeFt\": 8500, \"speedKts\": 175, \"action\": \"CLIMB\"}, {\"seq\": 3, \"name\": \"ENROUTE-MID\", \"lat\": 14.7043, \"lon\": 123.3864, \"altitudeFt\": 8500, \"speedKts\": 175, \"action\": \"CRUISE\"}, {\"seq\": 4, \"name\": \"TOD-RPLH\", \"lat\": 17.2771, \"lon\": 122.1718, \"altitudeFt\": 1696, \"speedKts\": 115, \"action\": \"DESCENT\"}, {\"seq\": 5, \"name\": \"RPLH LZ\", \"lat\": 18.1811, \"lon\": 121.745, \"altitudeFt\": 196, \"speedKts\": 0, \"action\": \"LAND_CTOL\"}]",
     "totalDistanceNm": 458.9,
     "estimatedFlightTimeMin": 165,
     "cruiseAltitudeFt": 8500,
     "cruiseSpeedKts": 175,
+    "estimatedFuelBurnLbs": 437,
+    "fuelReserveLbs": 663,
     "rangeEnvelopeStatus": "WITHIN_INTRA_THEATER_750NM",
-    "approvalStatus": "VALIDATED"
+    "weatherHazardRisk": "LOW",
+    "approvalStatus": "VALIDATED",
+    "approvedBy": "JTF-LUZON-AOC",
+    "updatedAt": "2026-12-24T02:10:00+00:00"
   },
   {
     "flightPlanId": "FP-LL-032",
@@ -440,12 +626,18 @@
     "originAirfieldId": "RPVP",
     "destinationAirfieldId": "RPUB",
     "routeType": "WEATHER_AVOIDANCE_CORRIDOR",
+    "waypointsJson": "[{\"seq\": 1, \"name\": \"RPVP PAD\", \"lat\": 9.7419, \"lon\": 118.7589, \"altitudeFt\": 71, \"speedKts\": 0, \"action\": \"TAKEOFF_VTOL\"}, {\"seq\": 2, \"name\": \"TOC-RPVP\", \"lat\": 10.7369, \"lon\": 119.038, \"altitudeFt\": 11000, \"speedKts\": 175, \"action\": \"CLIMB\"}, {\"seq\": 3, \"name\": \"ENROUTE-MID\", \"lat\": 13.0585, \"lon\": 119.6891, \"altitudeFt\": 11000, \"speedKts\": 175, \"action\": \"CRUISE\"}, {\"seq\": 4, \"name\": \"TOD-RPUB\", \"lat\": 15.5127, \"lon\": 120.3775, \"altitudeFt\": 5751, \"speedKts\": 115, \"action\": \"DESCENT\"}, {\"seq\": 5, \"name\": \"RPUB LZ\", \"lat\": 16.375, \"lon\": 120.6194, \"altitudeFt\": 4251, \"speedKts\": 0, \"action\": \"LAND_VTOL\"}]",
     "totalDistanceNm": 412.8,
     "estimatedFlightTimeMin": 150,
     "cruiseAltitudeFt": 11000,
     "cruiseSpeedKts": 175,
+    "estimatedFuelBurnLbs": 399,
+    "fuelReserveLbs": 701,
     "rangeEnvelopeStatus": "WITHIN_INTRA_THEATER_750NM",
-    "approvalStatus": "VALIDATED"
+    "weatherHazardRisk": "MODERATE",
+    "approvalStatus": "VALIDATED",
+    "approvedBy": "JTF-LUZON-AOC",
+    "updatedAt": "2026-12-24T02:10:00+00:00"
   },
   {
     "flightPlanId": "FP-LL-033",
@@ -454,12 +646,18 @@
     "originAirfieldId": "RPLC",
     "destinationAirfieldId": "RPLI",
     "routeType": "DIRECT_VTOL",
+    "waypointsJson": "[{\"seq\": 1, \"name\": \"RPLC PAD\", \"lat\": 15.1858, \"lon\": 120.5597, \"altitudeFt\": 484, \"speedKts\": 0, \"action\": \"TAKEOFF_VTOL\"}, {\"seq\": 2, \"name\": \"TOC-RPLC\", \"lat\": 15.6346, \"lon\": 120.5555, \"altitudeFt\": 8500, \"speedKts\": 175, \"action\": \"CLIMB\"}, {\"seq\": 3, \"name\": \"ENROUTE-MID\", \"lat\": 16.682, \"lon\": 120.5458, \"altitudeFt\": 8500, \"speedKts\": 175, \"action\": \"CRUISE\"}, {\"seq\": 4, \"name\": \"TOD-RPLI\", \"lat\": 17.7891, \"lon\": 120.5355, \"altitudeFt\": 1525, \"speedKts\": 115, \"action\": \"DESCENT\"}, {\"seq\": 5, \"name\": \"RPLI LZ\", \"lat\": 18.1781, \"lon\": 120.5319, \"altitudeFt\": 25, \"speedKts\": 0, \"action\": \"LAND_VTOL\"}]",
     "totalDistanceNm": 179.7,
     "estimatedFlightTimeMin": 70,
     "cruiseAltitudeFt": 8500,
     "cruiseSpeedKts": 175,
+    "estimatedFuelBurnLbs": 204,
+    "fuelReserveLbs": 896,
     "rangeEnvelopeStatus": "WITHIN_TACTICAL_250NM",
-    "approvalStatus": "VALIDATED"
+    "weatherHazardRisk": "LOW",
+    "approvalStatus": "VALIDATED",
+    "approvedBy": "JTF-LUZON-AOC",
+    "updatedAt": "2026-12-24T02:10:00+00:00"
   },
   {
     "flightPlanId": "FP-LL-034",
@@ -468,11 +666,17 @@
     "originAirfieldId": "RPLB",
     "destinationAirfieldId": "RPUQ",
     "routeType": "DIRECT_VTOL",
+    "waypointsJson": "[{\"seq\": 1, \"name\": \"RPLB PAD\", \"lat\": 14.7942, \"lon\": 120.2708, \"altitudeFt\": 64, \"speedKts\": 0, \"action\": \"TAKEOFF_VTOL\"}, {\"seq\": 2, \"name\": \"TOC-RPLB\", \"lat\": 15.2083, \"lon\": 120.2836, \"altitudeFt\": 8500, \"speedKts\": 175, \"action\": \"CLIMB\"}, {\"seq\": 3, \"name\": \"ENROUTE-MID\", \"lat\": 16.1745, \"lon\": 120.3134, \"altitudeFt\": 8500, \"speedKts\": 175, \"action\": \"CRUISE\"}, {\"seq\": 4, \"name\": \"TOD-RPUQ\", \"lat\": 17.1958, \"lon\": 120.345, \"altitudeFt\": 1530, \"speedKts\": 115, \"action\": \"AIRDROP_IP\"}, {\"seq\": 5, \"name\": \"RPUQ LZ\", \"lat\": 17.5547, \"lon\": 120.3561, \"altitudeFt\": 30, \"speedKts\": 0, \"action\": \"LAND_VTOL\"}]",
     "totalDistanceNm": 165.8,
     "estimatedFlightTimeMin": 65,
     "cruiseAltitudeFt": 8500,
     "cruiseSpeedKts": 175,
+    "estimatedFuelBurnLbs": 207,
+    "fuelReserveLbs": 893,
     "rangeEnvelopeStatus": "WITHIN_TACTICAL_250NM",
-    "approvalStatus": "VALIDATED"
+    "weatherHazardRisk": "LOW",
+    "approvalStatus": "VALIDATED",
+    "approvedBy": "JTF-LUZON-AOC",
+    "updatedAt": "2026-12-24T02:10:00+00:00"
   }
 ]

@@ -12,6 +12,8 @@ import {
   computeMv250MaxRangeNm,
   validateTransportMissionInput,
 } from '../foundry/functions/src/index';
+import { normalizeFoundryObject } from '../src/osdk/client';
+import type { Airfield, FlightPlan } from '../shared/types';
 
 describe('BETA Technologies MV250 Performance Envelope & Foundry Functions', () => {
   it('enforces the official payload-range curve (250nm @ 2000lb, 750nm @ 1000lb, 1300nm @ 0lb)', () => {
@@ -318,5 +320,28 @@ describe('Palantir Foundry Ontology Store, OSDK v2 Queries & All 7 Actions', () 
     expect(store.simulation.tickCount).toBe(0);
     expect(store.aircraft).toHaveLength(50);
     expect(store.missions.filter((m) => m.status === 'IN_TRANSIT').length).toBe(28);
+  });
+
+  it('normalizes live Palantir Foundry REST object payloads (waypointsJson, stringified arrays, empty FKs)', () => {
+    const rawFp = {
+      flightPlanId: 'FP-LL-001',
+      missionId: 'MSN-LL-001',
+      aircraftId: '',
+      waypointsJson: JSON.stringify([
+        { seq: 1, name: 'RPVM PAD', lat: 10.3072, lon: 123.9789, altitudeFt: 31, speedKts: 0, action: 'TAKEOFF_VTOL' },
+        { seq: 2, name: 'RPUR LZ', lat: 15.7297, lon: 121.5, altitudeFt: 25, speedKts: 0, action: 'LAND_VTOL' },
+      ]),
+    };
+    const fp = normalizeFoundryObject<FlightPlan>('FlightPlan', rawFp);
+    expect(fp.aircraftId).toBeNull();
+    expect(fp.waypoints).toHaveLength(2);
+    expect(fp.waypoints[1].name).toBe('RPUR LZ');
+
+    const rawAf = {
+      airfieldId: 'RPUR',
+      supportedDeliveryMethods: '["VTOL_LAND_UNLOAD","SLING_LOAD_RELEASE"]',
+    };
+    const af = normalizeFoundryObject<Airfield>('Airfield', rawAf);
+    expect(af.supportedDeliveryMethods).toEqual(['VTOL_LAND_UNLOAD', 'SLING_LOAD_RELEASE']);
   });
 });

@@ -1,0 +1,54 @@
+[
+  {
+    "hazardId": "WX-AMIHAN-CORE",
+    "name": "Typhoon Amihan Remnant Eye-Wall Cell",
+    "hazardType": "TYPHOON_REMNANT",
+    "severity": "EXTREME",
+    "centerLat": 16.95,
+    "centerLon": 119.85,
+    "radiusNm": 38.0,
+    "maxWindKts": 58,
+    "ceilingFt": 600,
+    "advisoryText": "Exiting Lingayen Gulf / South China Sea. Severe convective shear and 55+ kt gusts.",
+    "active": true
+  },
+  {
+    "hazardId": "WX-SIERRA-MADRE",
+    "name": "Sierra Madre Orographic Turbulence Cell",
+    "hazardType": "SEVERE_TURBULENCE",
+    "severity": "HIGH",
+    "centerLat": 16.35,
+    "centerLon": 121.85,
+    "radiusNm": 26.0,
+    "maxWindKts": 42,
+    "ceilingFt": 1100,
+    "advisoryText": "Strong easterly moisture feeder band slamming Sierra Madre ridge.",
+    "active": true
+  },
+  {
+    "hazardId": "WX-CORDILLERA-OBSC",
+    "name": "Cordillera Ridge Cloud Obscuration",
+    "hazardType": "MOUNTAIN_OBSCURATION",
+    "severity": "HIGH",
+    "centerLat": 16.72,
+    "centerLon": 120.85,
+    "radiusNm": 22.0,
+    "maxWindKts": 34,
+    "ceilingFt": 900,
+    "advisoryText": "Low IMC ceilings over Baguio-Bontoc ridge; MATRIX terrain-following radar required.",
+    "active": true
+  },
+  {
+    "hazardId": "WX-CAGAYAN-FLOOD",
+    "name": "Cagayan Basin Monsoon Squall Line",
+    "hazardType": "FLOOD_ZONE",
+    "severity": "MODERATE",
+    "centerLat": 17.42,
+    "centerLon": 121.62,
+    "radiusNm": 24.0,
+    "maxWindKts": 29,
+    "ceilingFt": 1800,
+    "advisoryText": "Persistent heavy rain cells over flooded Cagayan River valley.",
+    "active": true
+  }
+]

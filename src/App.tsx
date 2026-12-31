@@ -18,10 +18,13 @@ import { FoundryConfigDialog } from './components/FoundryConfigDialog';
 export function App() {
   const {
     config,
+    osdk,
     snapshot,
     connected,
     error,
+    authCallbackPending,
     toasts,
+    signInWithFoundry,
     updateConnectionConfig,
     controlSimulation,
     actions,
@@ -112,21 +115,38 @@ export function App() {
         <main className="main-pane">
           {!snapshot ? (
             <div style={{ display: 'grid', placeItems: 'center', height: '100%', padding: 24 }}>
-              <div className="panel-card" style={{ maxWidth: 460, textAlign: 'center', padding: 24 }}>
+              <div className="panel-card" style={{ maxWidth: 480, textAlign: 'center', padding: 24 }}>
                 <h1 style={{ fontSize: 16, margin: '0 0 8px' }}>
-                  {error ? 'Foundry OSDK Connection Error' : 'Connecting to Palantir Foundry Ontology...'}
+                  {authCallbackPending
+                    ? 'Completing Palantir Foundry OAuth Sign-In...'
+                    : error
+                    ? 'Foundry OSDK Connection Error'
+                    : 'Connecting to Palantir Foundry Ontology...'}
                 </h1>
                 <p style={{ fontSize: 12.5, color: '#9ab0c9', margin: '0 0 14px' }}>
-                  {error || `Loading 50 BETA MV250 UAVs and Luzon theater Ontology (${config.ontologyRid})`}
+                  {authCallbackPending
+                    ? 'Exchanging authorization code with Palantir Multipass...'
+                    : error || `Loading 50 BETA MV250 UAVs and Luzon theater Ontology (${config.ontologyRid})`}
                 </p>
-                {error && (
-                  <button
-                    type="button"
-                    className="btn btn-primary"
-                    onClick={() => setFoundryConfigOpen(true)}
-                  >
-                    Configure Foundry Connection
-                  </button>
+                {error && !authCallbackPending && (
+                  <div style={{ display: 'flex', justifyContent: 'center', gap: 8, flexWrap: 'wrap' }}>
+                    {config.mode === 'foundry' && osdk.usesOAuth && (
+                      <button
+                        type="button"
+                        className="btn btn-purple"
+                        onClick={signInWithFoundry}
+                      >
+                        Sign in with Palantir Foundry
+                      </button>
+                    )}
+                    <button
+                      type="button"
+                      className="btn btn-primary"
+                      onClick={() => setFoundryConfigOpen(true)}
+                    >
+                      Configure Foundry Connection
+                    </button>
+                  </div>
                 )}
               </div>
             </div>
@@ -302,6 +322,7 @@ export function App() {
         config={config}
         onClose={() => setFoundryConfigOpen(false)}
         onSave={updateConnectionConfig}
+        onSignInOAuth={signInWithFoundry}
       />
 
       {toasts.length > 0 && (
