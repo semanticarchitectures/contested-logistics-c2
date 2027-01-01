@@ -4,7 +4,7 @@
 - Status: Requirements approved (Kevin, 2027-01-01). Amended with the design approval the same
   day: NCU-S cruise, R2.4 and R5.2
 - Written against commit `ab6f037`
-- Umbrella: [AKS ADR 0017](https://github.com/semanticarchitectures/acquisition-knowledge-system/blob/claude/peaceful-mayer-yb43s1/docs/adr/0017-contested-logistics-c2-joins-aks.md) (Proposed)
+- Umbrella: [AKS ADR 0017](https://github.com/semanticarchitectures/acquisition-knowledge-system/blob/main/docs/adr/0017-contested-logistics-c2-joins-aks.md) (Accepted)
 
 ## Introduction
 
