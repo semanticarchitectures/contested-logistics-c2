@@ -22,13 +22,13 @@
 
 ## 3. Rename to notional classes
 
-- [ ] 3.1 Rename the aircraft type, IDs, autonomy and channel values, and range statuses as the design
+- [x] 3.1 Rename the aircraft type, IDs, autonomy and channel values, and range statuses as the design
       table lists, across server, shared, UI and tests. All aircraft are NCU-M at this step.
       _Requirements: R1.1, R1.2, R2.2_
-- [ ] 3.2 Update the ontology, SDK manifest, Foundry functions, seed script and datasets together. Generate
+- [x] 3.2 Update the ontology, SDK manifest, Foundry functions, seed script and datasets together. Generate
       the class copies and add the drift test. _Requirements: R2.1, R7.2_
-- [ ] 3.3 Rewrite the README and add the test for old product names. _Requirements: R1.1, R1.4_
-- [ ] 3.4 Record in the README that only `CargoUas` is created in Foundry. The old type was never created in
+- [x] 3.3 Rewrite the README and add the test for old product names. _Requirements: R1.1, R1.4_
+- [x] 3.4 Record in the README that only `CargoUas` is created in Foundry. The old type was never created in
       the enrollment (Kevin, 2027-01-01), so there is nothing to migrate.
       _Requirements: R7.3_
 

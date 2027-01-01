@@ -1,12 +1,12 @@
 import {
-  MV250_SPECS,
+  NCU_M_SPECS,
   bearingDeg,
   haversineDistanceNm,
-} from '../shared/mv250Specs';
+} from '../shared/routing';
 import type { FoundryOntologyStore } from './ontologyStore';
 
 /**
- * Real-time 50-Aircraft BETA Technologies MV250 Physics & Mission Lifecycle Simulator
+ * Real-time 50-Aircraft NCU-M Physics & Mission Lifecycle Simulator
  */
 export class TheaterSimulationEngine {
   constructor(private readonly store: FoundryOntologyStore) {}
@@ -43,10 +43,10 @@ export class TheaterSimulationEngine {
             ac.payloadLbs = mission.cargoWeightLbs;
             ac.cabinVolumeUsedCuFt = mission.cargoVolumeCuFt;
             ac.jmicLoaded = mission.jmicCount;
-            ac.fuelLbs = MV250_SPECS.maxFuelLbs;
+            ac.fuelLbs = NCU_M_SPECS.maxFuelLbs;
             ac.batterySocPct = 98;
             ac.status = 'IN_FLIGHT';
-            ac.autonomyMode = 'MATRIX_AUTONOMOUS';
+            ac.autonomyMode = 'AUTONOMOUS';
             ac.currentAirfieldId = null;
             ac.altitudeFt = fp.cruiseAltitudeFt;
             ac.groundSpeedKts = fp.cruiseSpeedKts;
@@ -64,7 +64,7 @@ export class TheaterSimulationEngine {
       // 2. Ground Unloading / Delivery phase
       if (ac.status === 'UNLOADING') {
         if (ac.offboardPowerActive) {
-          // MV250-33 exporting power stays on pad unless manually tasked
+          // NCU-M-33 exporting power stays on pad unless manually tasked
           ac.fuelLbs = Math.max(200, ac.fuelLbs - (dtSec / 3600) * 55);
           continue;
         }
@@ -111,9 +111,9 @@ export class TheaterSimulationEngine {
             this.store.pushC2Message({
               messageType: 'DELIVERY_CONFIRM',
               priority: mission.priority === 'FLASH' ? 'IMMEDIATE' : 'ROUTINE',
-              sender: `${ac.callsign} (MATRIX)`,
+              sender: `${ac.callsign} (AUTONOMY)`,
               recipient: 'JTF-LUZON-C2 (CLARK)',
-              channel: 'MATRIX_AUTONOMY',
+              channel: 'AUTONOMY_LINK',
               aircraftId: ac.aircraftId,
               missionId: mission.missionId,
               airfieldId: mission.deliveryAirfieldId,
@@ -136,10 +136,10 @@ export class TheaterSimulationEngine {
 
       // 3. Refueling phase
       if (ac.status === 'REFUELING') {
-        ac.fuelLbs = Math.min(MV250_SPECS.maxFuelLbs, ac.fuelLbs + dtSec * 12);
+        ac.fuelLbs = Math.min(NCU_M_SPECS.maxFuelLbs, ac.fuelLbs + dtSec * 12);
         ac.batterySocPct = Math.min(100, Number((ac.batterySocPct + dtSec * 0.4).toFixed(1)));
-        if (ac.fuelLbs >= MV250_SPECS.maxFuelLbs - 5) {
-          ac.fuelLbs = MV250_SPECS.maxFuelLbs;
+        if (ac.fuelLbs >= NCU_M_SPECS.maxFuelLbs - 5) {
+          ac.fuelLbs = NCU_M_SPECS.maxFuelLbs;
           ac.status = 'READY';
           ac.simPhaseTimerSec = 0;
         }
@@ -168,16 +168,16 @@ export class TheaterSimulationEngine {
 
         if (targetLat === null || targetLon === null) continue;
 
-        const speedKts = ac.status === 'EMERGENCY' ? 125 : ac.groundSpeedKts || MV250_SPECS.cruiseSpeedKts;
+        const speedKts = ac.status === 'EMERGENCY' ? 125 : ac.groundSpeedKts || NCU_M_SPECS.cruiseSpeedKts;
         const stepNm = (speedKts / 3600) * dtSec;
         const distNm = haversineDistanceNm(ac.latitude, ac.longitude, targetLat, targetLon);
         ac.headingDeg = bearingDeg(ac.latitude, ac.longitude, targetLat, targetLon);
 
-        // Fuel & turbogenerator burn
-        const payloadFactor = 1 + (ac.payloadLbs / MV250_SPECS.maxPayloadLbs) * 0.34;
-        const burn = (dtSec / 3600) * MV250_SPECS.baseFuelBurnLbsPerHr * payloadFactor;
+        // Fuel burn
+        const payloadFactor = 1 + (ac.payloadLbs / NCU_M_SPECS.maxPayloadLbs) * 0.34;
+        const burn = (dtSec / 3600) * NCU_M_SPECS.baseFuelBurnLbsPerHr * payloadFactor;
         ac.fuelLbs = Math.max(95, Number((ac.fuelLbs - burn).toFixed(1)));
-        ac.turbogeneratorHours = Number((ac.turbogeneratorHours + dtSec / 3600).toFixed(2));
+        ac.engineHours = Number((ac.engineHours + dtSec / 3600).toFixed(2));
 
         if (distNm <= Math.max(stepNm, 1.5)) {
           // Arrived at target waypoint or airfield

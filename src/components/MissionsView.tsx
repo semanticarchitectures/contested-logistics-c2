@@ -95,7 +95,7 @@ export function MissionsView({
               <th>Route (Pickup → Delivery)</th>
               <th>Cargo Manifest</th>
               <th>Delivery Method</th>
-              <th>Assigned MV250</th>
+              <th>Assigned NCU-M</th>
               <th>Progress</th>
             </tr>
           </thead>

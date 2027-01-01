@@ -8,7 +8,7 @@ export type AircraftStatus =
   | 'EMERGENCY';
 
 export type AutonomyMode =
-  | 'MATRIX_AUTONOMOUS'
+  | 'AUTONOMOUS'
   | 'SUPERVISED_BLOS'
   | 'REMOTE_OVERRIDE'
   | 'GROUND_IDLE';
@@ -68,9 +68,8 @@ export type RouteType =
   | 'HIGH_ALTITUDE_FERRY';
 
 export type RangeEnvelopeStatus =
-  | 'WITHIN_TACTICAL_250NM'
-  | 'WITHIN_INTRA_THEATER_750NM'
-  | 'FERRY_PROFILE_1300NM'
+  | 'WITHIN_RANGE'
+  | 'NEAR_LIMIT'
   | 'EXCEEDS_ENVELOPE';
 
 export type WaypointAction =
@@ -93,10 +92,13 @@ export interface Waypoint {
   action: WaypointAction;
 }
 
-export interface Mv250Aircraft {
-  $apiName?: 'Mv250Aircraft';
+export type VehicleClass = 'NCU-S' | 'NCU-M' | 'NCU-L';
+
+export interface CargoUas {
+  $apiName?: 'CargoUas';
   $primaryKey?: string;
   aircraftId: string;
+  vehicleClass: VehicleClass;
   callsign: string;
   serialNumber: string;
   squadron: string;
@@ -119,7 +121,7 @@ export interface Mv250Aircraft {
   maxPayloadLbs: number;
   cabinVolumeUsedCuFt: number;
   jmicLoaded: number;
-  turbogeneratorHours: number;
+  engineHours: number;
   offboardPowerActive: boolean;
   healthScorePct: number;
   sortiesCompleted: number;
@@ -224,7 +226,7 @@ export type C2MessageType =
 export type C2Channel =
   | 'SATCOM_BLOS'
   | 'LINK_16'
-  | 'MATRIX_AUTONOMY'
+  | 'AUTONOMY_LINK'
   | 'VHF_ATC';
 
 export interface C2Message {
@@ -294,7 +296,7 @@ export interface TheaterSnapshot {
   ontologyRid: string;
   mode: 'emulator' | 'foundry';
   simulation: SimulationState;
-  aircraft: Mv250Aircraft[];
+  aircraft: CargoUas[];
   airfields: Airfield[];
   missions: TransportMission[];
   flightPlans: FlightPlan[];

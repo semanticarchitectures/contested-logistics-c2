@@ -10,7 +10,7 @@ import {
   X,
   Zap,
 } from 'lucide-react';
-import { maxRangeForPayloadNm } from '@shared/mv250Specs';
+import { maxRangeForPayloadNm } from '@shared/routing';
 import type {
   RouteType,
   TheaterSnapshot,
@@ -68,18 +68,18 @@ export function ObjectInspector({
     const fuelPct = Math.round((ac.fuelLbs / ac.maxFuelLbs) * 100);
 
     return (
-      <aside className="inspector-pane" aria-label="Foundry Object View: MV250 Aircraft">
+      <aside className="inspector-pane" aria-label="Foundry Object View: NCU-M Aircraft">
         <div className="inspector-header">
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 3 }}>
-              <span className="badge badge-purple">Mv250Aircraft</span>
+              <span className="badge badge-purple">CargoUas</span>
               <span className={`badge ${statusBadgeClass(ac.status)}`}>{ac.status}</span>
             </div>
             <div style={{ fontSize: 15, fontWeight: 700 }}>
               {ac.callsign} <span className="mono" style={{ color: '#9ab0c9', fontSize: 12 }}>({ac.aircraftId})</span>
             </div>
             <div style={{ fontSize: 11, color: '#9ab0c9' }}>
-              BETA MV250 · {ac.squadron} · {ac.autonomyFirmware}
+              {ac.vehicleClass} · {ac.squadron} · {ac.autonomyFirmware}
             </div>
           </div>
           <button type="button" className="btn btn-sm btn-icon" aria-label="Close inspector" onClick={onClose}>
@@ -122,7 +122,7 @@ export function ObjectInspector({
           </div>
 
           <div className="panel-card">
-            <h2 className="panel-card-title">Live Matrix Autonomy Telemetry</h2>
+            <h2 className="panel-card-title">Live Autonomy Telemetry</h2>
             <div className="prop-grid">
               <div className="prop-item">
                 <span className="prop-label">Position</span>
@@ -150,11 +150,11 @@ export function ObjectInspector({
           </div>
 
           <div className="panel-card">
-            <h2 className="panel-card-title">Hybrid-Electric Propulsion & Payload Envelope</h2>
+            <h2 className="panel-card-title">Fuel, Battery & Payload Envelope</h2>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 9 }}>
               <div>
                 <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 11, marginBottom: 3 }}>
-                  <span>JP-8 Fuel (GE 1.3 MW Turbogenerator)</span>
+                  <span>JP-8 Fuel</span>
                   <span className="mono">{Math.round(ac.fuelLbs)} / {ac.maxFuelLbs} lb ({fuelPct}%)</span>
                 </div>
                 <div className="progress-track">
@@ -196,7 +196,7 @@ export function ObjectInspector({
               {ac.offboardPowerActive && (
                 <div className="badge badge-amber" style={{ justifyContent: 'center', padding: '5px 8px' }}>
                   <Zap size={13} aria-hidden="true" />
-                  EXPORTING 1.0 MW OFFBOARD GROUND POWER
+                  EXPORTING OFFBOARD GROUND POWER
                 </div>
               )}
             </div>
@@ -447,7 +447,7 @@ export function ObjectInspector({
 
           {stationed.length > 0 && (
             <div className="panel-card">
-              <h2 className="panel-card-title">MV250s Currently On Pad ({stationed.length})</h2>
+              <h2 className="panel-card-title">NCU-M aircraft Currently On Pad ({stationed.length})</h2>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 5 }}>
                 {stationed.map((a) => (
                   <button
@@ -540,7 +540,7 @@ export function ObjectInspector({
 
           {msn.status === 'PLANNED' && readyUavs.length > 0 && (
             <div className="panel-card">
-              <h2 className="panel-card-title">Foundry Action: Assign Ready MV250</h2>
+              <h2 className="panel-card-title">Foundry Action: Assign Ready NCU-M</h2>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
                 {readyUavs.slice(0, 4).map((uav) => (
                   <button
@@ -629,7 +629,7 @@ export function ObjectInspector({
 
       <div className="inspector-body">
         <div className="panel-card">
-          <h2 className="panel-card-title">Route & MV250 Envelope Validation</h2>
+          <h2 className="panel-card-title">Route & NCU-M Envelope Validation</h2>
           <div className="prop-grid">
             <div className="prop-item">
               <span className="prop-label">Distance / ETE</span>

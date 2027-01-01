@@ -20,7 +20,7 @@ import {
   C2MessageType,
   CargoDemandType,
   FlightPlanType,
-  Mv250AircraftType,
+  CargoUasType,
   TransportMissionType,
   WeatherHazardType,
   acknowledgeC2MessageAction,
@@ -61,7 +61,7 @@ export function useFoundryTheater() {
   const refreshViaOsdk = useCallback(async () => {
     try {
       const [ac, af, msn, fp, c2, wx, dem] = await Promise.all([
-        osdk(Mv250AircraftType).fetchPage({ $pageSize: 100 }),
+        osdk(CargoUasType).fetchPage({ $pageSize: 100 }),
         osdk(AirfieldType).fetchPage({ $pageSize: 100 }),
         osdk(TransportMissionType).fetchPage({ $pageSize: 200 }),
         osdk(FlightPlanType).fetchPage({ $pageSize: 200 }),
@@ -239,7 +239,7 @@ export function useFoundryTheater() {
         const res = await osdk(assignAircraftToMissionAction).applyAction(params, {
           $returnEdits: true,
         });
-        notify('success', `Assigned ${params.aircraftId} to ${params.missionId} — Matrix FlightPlan active.`);
+        notify('success', `Assigned ${params.aircraftId} to ${params.missionId} — Autonomy FlightPlan active.`);
         if (config.mode === 'foundry') await refreshViaOsdk();
         return res;
       } catch (err) {
@@ -327,8 +327,8 @@ export function useFoundryTheater() {
         notify(
           'success',
           out?.dispatchedCount
-            ? `AIP Auto-Dispatch tasked ${out.dispatchedCount} READY MV250 UAVs to high-priority Luzon demands.`
-            : 'No eligible READY MV250 aircraft available for auto-dispatch.'
+            ? `AIP Auto-Dispatch tasked ${out.dispatchedCount} READY NCU-M aircraft to high-priority Luzon demands.`
+            : 'No eligible READY NCU-M aircraft available for auto-dispatch.'
         );
         if (config.mode === 'foundry') await refreshViaOsdk();
         return res;

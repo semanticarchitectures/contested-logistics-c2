@@ -15,12 +15,12 @@ export function OntologyExplorerView({
 }: OntologyExplorerViewProps) {
   const objectTypes = [
     {
-      apiName: 'Mv250Aircraft',
-      rid: 'ri.ontology.main.object-type.mv250-aircraft',
-      dataset: '/LuzonLifeline/datasets/mv250_aircraft',
+      apiName: 'CargoUas',
+      rid: 'ri.ontology.main.object-type.cargo-uas',
+      dataset: '/LuzonLifeline/datasets/cargo_uas',
       count: snapshot.aircraft.length,
       pk: 'aircraftId',
-      desc: '50 BETA Technologies MV250 hybrid-electric VTOL cargo UAVs with live Matrix telemetry, fuel/battery SOC, and JMIC payload state.',
+      desc: '50 notional medium cargo UAS (NCU-M) with live telemetry, fuel/battery SOC, and JMIC payload state.',
     },
     {
       apiName: 'Airfield',
@@ -44,7 +44,7 @@ export function OntologyExplorerView({
       dataset: '/LuzonLifeline/datasets/flight_plans',
       count: snapshot.flightPlans.length,
       pk: 'flightPlanId',
-      desc: 'Ordered 4D waypoint routes validated against the MV250 payload-range curve (250nm/750nm/1300nm) and typhoon weather hazards.',
+      desc: 'Ordered 4D waypoint routes validated against the NCU-M payload-range curve and typhoon weather hazards.',
     },
     {
       apiName: 'C2Message',
@@ -52,7 +52,7 @@ export function OntologyExplorerView({
       dataset: '/LuzonLifeline/datasets/c2_messages',
       count: snapshot.c2Messages.length,
       pk: 'messageId',
-      desc: 'Auditable SATCOM BLOS, Link-16, Matrix Autonomy, and VHF ATC command traffic linked to aircraft, missions, and airfields.',
+      desc: 'Auditable SATCOM BLOS, Link-16, Autonomy Link, and VHF ATC command traffic linked to aircraft, missions, and airfields.',
     },
     {
       apiName: 'WeatherHazard',
@@ -73,13 +73,13 @@ export function OntologyExplorerView({
   ];
 
   const actionTypes = [
-    { apiName: 'createTransportMission', desc: 'Validates MV250 payload-range & runway rules; writes TransportMission + FlightPlan + C2Message.' },
-    { apiName: 'assignAircraftToMission', desc: 'Assigns a READY MV250 to a PLANNED mission, activates FlightPlan & sends TASKING_ORDER.' },
+    { apiName: 'createTransportMission', desc: 'Validates NCU-M payload-range & runway rules; writes TransportMission + FlightPlan + C2Message.' },
+    { apiName: 'assignAircraftToMission', desc: 'Assigns a READY NCU-M to a PLANNED mission, activates FlightPlan & sends TASKING_ORDER.' },
     { apiName: 'rerouteFlightPlan', desc: 'Recomputes waypoints for Weather Avoidance / Coastal / High-Alt corridors & logs FLIGHT_PLAN_AUTH.' },
-    { apiName: 'divertAircraft', desc: 'Redirects an airborne MV250 to an alternate airfield/LZ & emits FLASH DIVERT_ORDER.' },
-    { apiName: 'sendC2Message', desc: 'Appends an auditable C2Message object across SATCOM BLOS / Link-16 / Matrix channels.' },
+    { apiName: 'divertAircraft', desc: 'Redirects an airborne NCU-M to an alternate airfield/LZ & emits FLASH DIVERT_ORDER.' },
+    { apiName: 'sendC2Message', desc: 'Appends an auditable C2Message object across SATCOM BLOS / Link-16 / Autonomy Link channels.' },
     { apiName: 'acknowledgeC2Message', desc: 'Marks an alert or sitrep acknowledged by the watch officer.' },
-    { apiName: 'autoDispatchFleet', desc: 'Foundry AIP optimization Function matching READY MV250s to unmet Luzon CargoDemand.' },
+    { apiName: 'autoDispatchFleet', desc: 'Foundry AIP optimization Function matching READY NCU-M aircraft to unmet Luzon CargoDemand.' },
   ];
 
   return (
@@ -164,10 +164,10 @@ export function OntologyExplorerView({
             }}
           >{`import { createClient } from "@osdk/client";
 import { createPublicOauthClient } from "@osdk/oauth";
-import { Mv250Aircraft, createTransportMission } from "@luzon-lifeline/sdk";
+import { CargoUas, createTransportMission } from "@luzon-lifeline/sdk";
 
-// Query live 50-aircraft MV250 Object Set
-const page = await client(Mv250Aircraft).fetchPage({
+// Query live 50-aircraft NCU-M Object Set
+const page = await client(CargoUas).fetchPage({
   $pageSize: 50,
   $where: { status: "IN_FLIGHT" },
   $orderBy: { fuelLbs: "asc" },

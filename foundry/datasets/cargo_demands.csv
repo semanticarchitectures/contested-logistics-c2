@@ -3,7 +3,7 @@ DEM-001,RPUR,MEDICAL_TRAUMA,6000,1400,CRITICAL,42000,VTOL_LAND_UNLOAD,IN_PROGRES
 DEM-002,LZ-CASIGURAN,CLEAN_WATER,8000,800,CRITICAL,26500,VTOL_LAND_UNLOAD,OPEN,Water purification pods and potable bladders required.
 DEM-003,LZ-BONTOC,MEDICAL_TRAUMA,4500,0,CRITICAL,18400,SLING_LOAD_RELEASE,OPEN,Mountain triage surgical trauma packs and insulin cold-chain.
 DEM-004,RPUT,CLEAN_WATER,12000,2800,CRITICAL,95000,VTOL_LAND_UNLOAD,IN_PROGRESS,Evacuation centers across Tuguegarao need bulk water filtration JMICs.
-DEM-005,RPUB,GENERATOR_POWER,7500,1500,HIGH,64000,HOVER_POWER_SUPPORT,IN_PROGRESS,Baguio General Hospital microgrid gensets + MV250 offboard power.
+DEM-005,RPUB,GENERATOR_POWER,7500,1500,HIGH,64000,HOVER_POWER_SUPPORT,IN_PROGRESS,Baguio General Hospital microgrid gensets + NCU-M offboard power.
 DEM-006,RPUY,FOOD_MRE,10000,3200,HIGH,71000,CTOL_RUNWAY_UNLOAD,IN_PROGRESS,72-hour food packs for displaced barangays along Magat River.
 DEM-007,RPUQ,SHELTER_TARPS,6500,1200,HIGH,33000,LOW_ALTITUDE_AIRDROP,OPEN,Emergency roofing tarps and family tent kits for coastal evacuees.
 DEM-008,RPLI,COMMS_STARLINK,3600,900,STANDARD,48000,VTOL_LAND_UNLOAD,IN_PROGRESS,"Starlink terminal kits, VHF repeaters, and solar battery packs."

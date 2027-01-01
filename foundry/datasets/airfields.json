@@ -101,7 +101,7 @@
     "visibilityNm": 8.0,
     "ceilingFt": 6500,
     "supportedDeliveryMethods": "[\"VTOL_LAND_UNLOAD\", \"CTOL_RUNWAY_UNLOAD\"]",
-    "notes": "Forward Southern Luzon logistics node enabling 250nm full-payload MV250 runs."
+    "notes": "Forward Southern Luzon logistics node enabling 250nm full-payload NCU-M runs."
   },
   {
     "airfieldId": "RPVA",
@@ -153,7 +153,7 @@
     "visibilityNm": 7.0,
     "ceilingFt": 4800,
     "supportedDeliveryMethods": "[\"VTOL_LAND_UNLOAD\", \"CTOL_RUNWAY_UNLOAD\"]",
-    "notes": "JTF-Luzon Forward C2 Center and primary MV250 maintenance hub."
+    "notes": "JTF-Luzon Forward C2 Center and primary NCU-M maintenance hub."
   },
   {
     "airfieldId": "RPUF",
@@ -439,7 +439,7 @@
     "visibilityNm": 3.0,
     "ceilingFt": 1200,
     "supportedDeliveryMethods": "[\"VTOL_LAND_UNLOAD\", \"LOW_ALTITUDE_AIRDROP\", \"SLING_LOAD_RELEASE\", \"HOVER_POWER_SUPPORT\"]",
-    "notes": "Isolated coastal pocket; municipal plaza cleared as austere MV250 VTOL LZ."
+    "notes": "Isolated coastal pocket; municipal plaza cleared as austere NCU-M VTOL LZ."
   },
   {
     "airfieldId": "LZ-BONTOC",

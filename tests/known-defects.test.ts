@@ -38,7 +38,7 @@ function stepUntil(done: () => boolean, maxSteps = 20_000) {
 
 describe('known defects: delivery accounting', () => {
   it.fails('R6.1 does not count diverted cargo as delivered', () => {
-    const ac = isolate('MV250-01');
+    const ac = isolate('NCU-M-01');
     const msn = mission(ac.assignedMissionId);
     const before = store.simulation.totalCargoDeliveredLbs;
     store.applyAction('divertAircraft', {
@@ -77,7 +77,7 @@ describe('known defects: delivery accounting', () => {
 
 describe('known defects: fuel', () => {
   it.fails('R3.2 lets fuel reach zero', () => {
-    const ac = isolate('MV250-01');
+    const ac = isolate('NCU-M-01');
     ac.fuelLbs = 1;
     sim.step(600);
     expect(ac.fuelLbs).toBe(0);
@@ -131,7 +131,7 @@ describe('known defects: action checks', () => {
   });
 
   it.fails('R2.3 refuses a reroute that is longer than the range at this payload', () => {
-    const ac = aircraft('MV250-01');
+    const ac = aircraft('NCU-M-01');
     const msn = mission(ac.assignedMissionId);
     const fp = store.flightPlans.find((f) => f.flightPlanId === ac.activeFlightPlanId)!;
     msn.cargoWeightLbs = 2000; // 250 nm limit
@@ -146,7 +146,7 @@ describe('known defects: action checks', () => {
   });
 
   it.fails('R2.3 refuses a divert the aircraft does not have the fuel to fly', () => {
-    const ac = aircraft('MV250-01');
+    const ac = aircraft('NCU-M-01');
     ac.fuelLbs = 1;
     expect(() =>
       store.applyAction('divertAircraft', {

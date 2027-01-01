@@ -1,5 +1,5 @@
 import fleetData from './fleetClasses.json';
-import type { Airfield, DeliveryMethod } from './types';
+import type { Airfield, DeliveryMethod, VehicleClass } from './types';
 
 /**
  * Performance model for the notional cargo fleet (spec: notional-cargo-fleet, design "Fuel and range
@@ -9,7 +9,7 @@ import type { Airfield, DeliveryMethod } from './types';
  * vary with speed or altitude.
  */
 
-export type VehicleClass = 'NCU-S' | 'NCU-M' | 'NCU-L';
+export type { VehicleClass };
 
 /** Smallest first: callers rely on this order to pick the smallest feasible class. */
 export const VEHICLE_CLASSES: readonly VehicleClass[] = ['NCU-S', 'NCU-M', 'NCU-L'];

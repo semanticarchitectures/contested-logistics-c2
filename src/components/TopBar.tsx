@@ -69,7 +69,7 @@ export function TopBar({
         <div>
           <div className="brand-title">Operation Luzon Lifeline</div>
           <div className="brand-sub">
-            Palantir Foundry OSDK v2 · 50× BETA MV250 Cargo UAV C2
+            Palantir Foundry OSDK v2 · 50× NCU-M Cargo UAS C2
           </div>
         </div>
       </div>

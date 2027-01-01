@@ -1,10 +1,10 @@
 import {
-  MV250_SPECS,
+  NCU_M_SPECS,
   bearingDeg,
   buildFlightPlanRoute,
   evaluateRangeEnvelope,
   haversineDistanceNm,
-} from '../shared/mv250Specs';
+} from '../shared/routing';
 import {
   INITIAL_AIRFIELDS,
   INITIAL_CARGO_DEMANDS,
@@ -23,7 +23,7 @@ import type {
   DivertAircraftParams,
   FlightPlan,
   MissionPriority,
-  Mv250Aircraft,
+  CargoUas,
   RerouteFlightPlanParams,
   RouteType,
   SendC2MessageParams,
@@ -75,7 +75,7 @@ const INITIAL_ACTIVE_MISSIONS: SeedMissionTemplate[] = [
   { pickup: 'RPLK', delivery: 'RPUY', category: 'SHELTER_TARPS', description: 'Typhoon-grade shelter tarps & rope kits', weightLbs: 1500, jmic: 3, method: 'CTOL_RUNWAY_UNLOAD', priority: 'PRIORITY', routeType: 'WEATHER_AVOIDANCE_CORRIDOR', progress: 0.25, unit: 'Cauayan Relief Airhead' },
   { pickup: 'RPLK', delivery: 'RPUT', category: 'CLEAN_WATER', description: 'Emergency RO water pods for Cagayan evacuees', weightLbs: 1200, jmic: 2, method: 'VTOL_LAND_UNLOAD', priority: 'IMMEDIATE', routeType: 'WEATHER_AVOIDANCE_CORRIDOR', progress: 0.39, unit: 'Tuguegarao Flood EOC' },
   // Central Luzon Staging Hubs (Clark / Basa / Subic / Villamor) -> Northern Luzon Disaster Sites (Full 1,600-2,000 lb tactical payload!)
-  { pickup: 'RPLC', delivery: 'RPUR', category: 'GENERATOR_POWER', description: '20kW portable gensets + MV250 offboard power link', weightLbs: 1800, jmic: 2, method: 'HOVER_POWER_SUPPORT', priority: 'FLASH', routeType: 'WEATHER_AVOIDANCE_CORRIDOR', progress: 0.74, offboardPower: true, unit: 'Baler Hospital Microgrid' },
+  { pickup: 'RPLC', delivery: 'RPUR', category: 'GENERATOR_POWER', description: '20kW portable gensets + NCU-M offboard power link', weightLbs: 1800, jmic: 2, method: 'HOVER_POWER_SUPPORT', priority: 'FLASH', routeType: 'WEATHER_AVOIDANCE_CORRIDOR', progress: 0.74, offboardPower: true, unit: 'Baler Hospital Microgrid' },
   { pickup: 'RPLC', delivery: 'RPUB', category: 'MEDICAL_TRAUMA', description: 'High-altitude triage packs & oxygen concentrators', weightLbs: 1920, jmic: 3, method: 'VTOL_LAND_UNLOAD', priority: 'FLASH', routeType: 'WEATHER_AVOIDANCE_CORRIDOR', progress: 0.36, coldChain: true, unit: 'Cordillera Medical Task Force' },
   { pickup: 'RPLC', delivery: 'LZ-BONTOC', category: 'MEDICAL_TRAUMA', description: 'Sling-rigged surgical trauma & cold-chain pod', weightLbs: 1450, jmic: 2, method: 'SLING_LOAD_RELEASE', priority: 'FLASH', routeType: 'WEATHER_AVOIDANCE_CORRIDOR', progress: 0.64, coldChain: true, unit: 'Bontoc Triage LZ Bravo' },
   { pickup: 'RPLC', delivery: 'RPUT', category: 'CLEAN_WATER', description: '3x JMIC potable water & hygiene kits', weightLbs: 1980, jmic: 3, method: 'VTOL_LAND_UNLOAD', priority: 'IMMEDIATE', routeType: 'DIRECT_VTOL', progress: 0.51, unit: 'Tuguegarao Flood EOC' },
@@ -103,7 +103,7 @@ const INITIAL_PLANNED_MISSIONS: Array<Omit<SeedMissionTemplate, 'progress'>> = [
 ];
 
 export type OntologyObjectTypeName =
-  | 'Mv250Aircraft'
+  | 'CargoUas'
   | 'Airfield'
   | 'TransportMission'
   | 'FlightPlan'
@@ -112,7 +112,7 @@ export type OntologyObjectTypeName =
   | 'CargoDemand';
 
 export class FoundryOntologyStore {
-  public aircraft: Mv250Aircraft[] = [];
+  public aircraft: CargoUas[] = [];
   public airfields: Airfield[] = [];
   public missions: TransportMission[] = [];
   public flightPlans: FlightPlan[] = [];
@@ -173,14 +173,14 @@ export class FoundryOntologyStore {
 
     const afById = new Map(this.airfields.map((a) => [a.airfieldId, a]));
 
-    // Build all 50 BETA Technologies MV250 UAVs
+    // Build all 50 NCU-M aircraft
     for (let i = 1; i <= 50; i++) {
       const sq = SQUADRONS[(i - 1) % SQUADRONS.length];
       const home = afById.get(sq.homeAirfieldId)!;
-      const aircraftId = `MV250-${String(i).padStart(2, '0')}`;
+      const aircraftId = `NCU-M-${String(i).padStart(2, '0')}`;
       const callsign = `LIFELINE-${String(i).padStart(2, '0')}`;
 
-      let status: Mv250Aircraft['status'] = 'READY';
+      let status: CargoUas['status'] = 'READY';
       if (i <= 28) status = 'IN_FLIGHT';
       else if (i <= 32) status = 'LOADING';
       else if (i === 33) status = 'UNLOADING';
@@ -191,19 +191,20 @@ export class FoundryOntologyStore {
 
       const baseAirfield =
         i === 33
-          ? afById.get('RPUR')! // Providing offboard 1MW ground power at Baler Ground Zero!
+          ? afById.get('RPUR')! // Providing offboard ground power at Baler
           : home;
 
       this.aircraft.push({
-        $apiName: 'Mv250Aircraft',
+        $apiName: 'CargoUas',
         $primaryKey: aircraftId,
         aircraftId,
         callsign,
-        serialNumber: `BETA-MV250-26-${1000 + i}`,
+        vehicleClass: 'NCU-M',
+        serialNumber: `NCU-M-SN-26-${1000 + i}`,
         squadron: sq.name,
         status,
-        autonomyMode: status === 'IN_FLIGHT' ? 'MATRIX_AUTONOMOUS' : 'GROUND_IDLE',
-        autonomyFirmware: 'MATRIX-v4.8.2-BLOS',
+        autonomyMode: status === 'IN_FLIGHT' ? 'AUTONOMOUS' : 'GROUND_IDLE',
+        autonomyFirmware: 'AUTONOMY-v4.8.2-BLOS',
         homeAirfieldId: home.airfieldId,
         currentAirfieldId: status === 'IN_FLIGHT' ? null : baseAirfield.airfieldId,
         assignedMissionId: null,
@@ -211,17 +212,17 @@ export class FoundryOntologyStore {
         latitude: baseAirfield.latitude,
         longitude: baseAirfield.longitude,
         altitudeFt: status === 'IN_FLIGHT' ? 8500 : baseAirfield.elevationFt,
-        groundSpeedKts: status === 'IN_FLIGHT' ? MV250_SPECS.cruiseSpeedKts : 0,
+        groundSpeedKts: status === 'IN_FLIGHT' ? NCU_M_SPECS.cruiseSpeedKts : 0,
         headingDeg: 0,
         fuelLbs: status === 'REFUELING' ? 420 : Math.round(760 + ((i * 37) % 310)),
-        maxFuelLbs: MV250_SPECS.maxFuelLbs,
+        maxFuelLbs: NCU_M_SPECS.maxFuelLbs,
         batterySocPct: Number((78 + ((i * 11) % 21)).toFixed(1)),
         payloadLbs: 0,
-        maxPayloadLbs: MV250_SPECS.maxPayloadLbs,
+        maxPayloadLbs: NCU_M_SPECS.maxPayloadLbs,
         cabinVolumeUsedCuFt: 0,
         jmicLoaded: 0,
-        turbogeneratorHours: Number((145.2 + i * 11.4).toFixed(1)),
-        offboardPowerActive: i === 33, // MV250-33 exporting 1MW ground power at Baler!
+        engineHours: Number((145.2 + i * 11.4).toFixed(1)),
+        offboardPowerActive: i === 33, // NCU-M-33 exporting ground power at Baler
         healthScorePct: status === 'MAINTENANCE' ? 76 + (i % 6) : 94 + (i % 7),
         sortiesCompleted: 1 + (i % 6),
         totalCargoDeliveredLbs: (1 + (i % 6)) * 1450,
@@ -232,7 +233,7 @@ export class FoundryOntologyStore {
       });
     }
 
-    // Bind first 28 MV250s to active in-flight missions across the Luzon & Southern Philippines theater
+    // Bind first 28 NCU-M aircraft to active in-flight missions across the Luzon & Southern Philippines theater
     INITIAL_ACTIVE_MISSIONS.forEach((tpl, idx) => {
       const ac = this.aircraft[idx];
       const origin = afById.get(tpl.pickup)!;
@@ -320,11 +321,11 @@ export class FoundryOntologyStore {
       ac.waypointIndex = pos.nextWpIndex;
       ac.fuelLbs = Math.max(
         260,
-        Math.round(MV250_SPECS.maxFuelLbs - route.estimatedFuelBurnLbs * tpl.progress)
+        Math.round(NCU_M_SPECS.maxFuelLbs - route.estimatedFuelBurnLbs * tpl.progress)
       );
 
-      // Flag MV250-15 (Bontoc mountain sling-load) with a realistic weather/caution alert for live C2 demo
-      if (ac.aircraftId === 'MV250-15') {
+      // Flag NCU-M-15 (Bontoc mountain sling-load) with a realistic weather/caution alert for live C2 demo
+      if (ac.aircraftId === 'NCU-M-15') {
         ac.status = 'EMERGENCY';
         ac.autonomyMode = 'SUPERVISED_BLOS';
       }
@@ -395,7 +396,7 @@ export class FoundryOntologyStore {
         estimatedArrivalAt: null,
         completedAt: null,
         progressPct: 0,
-        notes: 'Validated against MV250 envelope; awaiting aircraft assignment.',
+        notes: 'Validated against NCU-M envelope; awaiting aircraft assignment.',
       });
     });
 
@@ -406,10 +407,10 @@ export class FoundryOntologyStore {
         timestamp: new Date(baseMs - 1 * 60_000).toISOString(),
         messageType: 'WEATHER_ADVISORY',
         priority: 'FLASH',
-        sender: 'LIFELINE-15 (MATRIX)',
+        sender: 'LIFELINE-15 (AUTONOMY)',
         recipient: 'JTF-LUZON-C2 (CLARK)',
         channel: 'SATCOM_BLOS',
-        aircraftId: 'MV250-15',
+        aircraftId: 'NCU-M-15',
         missionId: 'MSN-LL-015',
         airfieldId: 'LZ-BONTOC',
         body: 'CAUTION: Severe downdraft & 36 kt gusting shear over Cordillera Ridge en route LZ-BONTOC with 1,450 lb surgical sling pod. Requesting supervisor authorization to hold, re-route, or divert to Baguio/Clark.',
@@ -423,10 +424,10 @@ export class FoundryOntologyStore {
         sender: 'BALER GROUND ZERO EOC',
         recipient: 'JTF-LUZON-C2 (CLARK)',
         channel: 'SATCOM_BLOS',
-        aircraftId: 'MV250-33',
+        aircraftId: 'NCU-M-33',
         missionId: null,
         airfieldId: 'RPUR',
-        body: 'LIFELINE-33 on VTOL Pad 1 exporting 420 kW offboard power via GE 1.3MW turbogenerator to Aurora Provincial Hospital triage wing. Runway 05/23 remains obstructed—VTOL pads 1-4 clear.',
+        body: 'LIFELINE-33 on VTOL Pad 1 exporting 420 kW offboard power from its onboard generator to Aurora Provincial Hospital triage wing. Runway 05/23 remains obstructed—VTOL pads 1-4 clear.',
         acknowledged: false,
         acknowledgedBy: null,
       },
@@ -451,21 +452,21 @@ export class FoundryOntologyStore {
         sender: 'JTF-LUZON-C2 (CLARK)',
         recipient: 'LIFELINE-01',
         channel: 'SATCOM_BLOS',
-        aircraftId: 'MV250-01',
+        aircraftId: 'NCU-M-01',
         missionId: 'MSN-LL-001',
         airfieldId: 'RPUR',
         body: 'Execute intra-theater cold-chain blood plasma delivery RPVM (Mactan-Cebu) -> RPUR (Baler). 960 lbs / 2 JMIC, VTOL pad landing authorized.',
         acknowledged: true,
-        acknowledgedBy: 'MATRIX-AUTO-ACK',
+        acknowledgedBy: 'AUTO-ACK',
       },
       {
         timestamp: new Date(baseMs - 11 * 60_000).toISOString(),
         messageType: 'POSITION_REPORT',
         priority: 'ROUTINE',
-        sender: 'LIFELINE-09 (MATRIX)',
+        sender: 'LIFELINE-09 (AUTONOMY)',
         recipient: 'JTF-LUZON-C2 (CLARK)',
-        channel: 'MATRIX_AUTONOMY',
-        aircraftId: 'MV250-09',
+        channel: 'AUTONOMY_LINK',
+        aircraftId: 'NCU-M-09',
         missionId: 'MSN-LL-009',
         airfieldId: 'RPUR',
         body: 'Passing WP3 ENROUTE-MID FL085 GS 175 kts, JP-8 845 lbs, Battery 91%. Carrying 1,850 lbs potable water from Bicol (RPLK) -> Baler (RPUR).',
@@ -476,10 +477,10 @@ export class FoundryOntologyStore {
         timestamp: new Date(baseMs - 15 * 60_000).toISOString(),
         messageType: 'DELIVERY_CONFIRM',
         priority: 'PRIORITY',
-        sender: 'LIFELINE-33 (MATRIX)',
+        sender: 'LIFELINE-33 (AUTONOMY)',
         recipient: 'JTF-LUZON-C2 (CLARK)',
         channel: 'SATCOM_BLOS',
-        aircraftId: 'MV250-33',
+        aircraftId: 'NCU-M-33',
         missionId: null,
         airfieldId: 'RPUR',
         body: 'Delivered 1,800 lbs trauma medical & water JMICs at RPUR Pad 1. Transitioned to HOVER_POWER_SUPPORT / ground export mode per Aurora EOC request.',
@@ -493,10 +494,10 @@ export class FoundryOntologyStore {
         sender: 'DET-ALPHA MX (CLARK)',
         recipient: 'JTF-LUZON-C2 (CLARK)',
         channel: 'VHF_ATC',
-        aircraftId: 'MV250-48',
+        aircraftId: 'NCU-M-48',
         missionId: null,
         airfieldId: 'RPLC',
-        body: 'MV250-48 & MV250-49 undergoing scheduled 250-hr lift-prop inverter & turbogenerator borescope inspection. Est RTS +4 hrs.',
+        body: 'NCU-M-48 & NCU-M-49 undergoing scheduled 250-hr lift system & engine borescope inspection. Est RTS +4 hrs.',
         acknowledged: true,
         acknowledgedBy: 'MX-CHIEF',
       },
@@ -510,7 +511,7 @@ export class FoundryOntologyStore {
         aircraftId: null,
         missionId: null,
         airfieldId: 'RPLC',
-        body: 'Humanitarian UAV Corridor LUZON-NORTH (FL045-FL160) cleared for 50x BETA MV250 autonomous operations. Southern supply bridge RPVM/RPVI/RPLK -> RPLC active.',
+        body: 'Humanitarian UAV Corridor LUZON-NORTH (FL045-FL160) cleared for 50x NCU-M autonomous operations. Southern supply bridge RPVM/RPVI/RPLK -> RPLC active.',
         acknowledged: true,
         acknowledgedBy: 'JTF-AOC',
       },
@@ -611,7 +612,7 @@ export class FoundryOntologyStore {
 
   public getCollection(objectType: OntologyObjectTypeName): Array<Record<string, unknown>> {
     switch (objectType) {
-      case 'Mv250Aircraft':
+      case 'CargoUas':
         return this.aircraft as unknown as Array<Record<string, unknown>>;
       case 'Airfield':
         return this.airfields as unknown as Array<Record<string, unknown>>;
@@ -749,13 +750,13 @@ export class FoundryOntologyStore {
     if (pickup.airfieldId === delivery.airfieldId) {
       throw new Error('Pickup and delivery airfields must be distinct.');
     }
-    if (params.cargoWeightLbs <= 0 || params.cargoWeightLbs > MV250_SPECS.maxPayloadLbs) {
+    if (params.cargoWeightLbs <= 0 || params.cargoWeightLbs > NCU_M_SPECS.maxPayloadLbs) {
       throw new Error(
-        `Cargo weight (${params.cargoWeightLbs} lbs) must be between 1 and ${MV250_SPECS.maxPayloadLbs} lbs for BETA MV250.`
+        `Cargo weight (${params.cargoWeightLbs} lbs) must be between 1 and ${NCU_M_SPECS.maxPayloadLbs} lbs for NCU-M.`
       );
     }
-    if (params.jmicCount < 0 || params.jmicCount > MV250_SPECS.maxJmicContainers) {
-      throw new Error(`JMIC count (${params.jmicCount}) exceeds MV250 cabin limit (3 JMICs).`);
+    if (params.jmicCount < 0 || params.jmicCount > NCU_M_SPECS.maxJmicContainers) {
+      throw new Error(`JMIC count (${params.jmicCount}) exceeds NCU-M cabin limit (3 JMICs).`);
     }
     if (
       params.deliveryMethod === 'CTOL_RUNWAY_UNLOAD' &&
@@ -779,7 +780,7 @@ export class FoundryOntologyStore {
     const env = evaluateRangeEnvelope(route.totalDistanceNm, params.cargoWeightLbs);
     if (!env.feasible) {
       throw new Error(
-        `Mission exceeds BETA MV250 payload-range envelope: ${route.totalDistanceNm} nm route requires <= ${Math.round(env.maxAllowedNm)} nm max range at ${params.cargoWeightLbs} lbs payload. Reduce payload or stage via Clark/Bicol.`
+        `Mission exceeds NCU-M payload-range envelope: ${route.totalDistanceNm} nm route requires <= ${Math.round(env.maxAllowedNm)} nm max range at ${params.cargoWeightLbs} lbs payload. Reduce payload or stage via Clark/Bicol.`
       );
     }
 
@@ -865,11 +866,11 @@ export class FoundryOntologyStore {
     mission: TransportMission,
     fp: FlightPlan,
     aircraftId: string
-  ): Mv250Aircraft {
+  ): CargoUas {
     const ac = this.aircraft.find((a) => a.aircraftId === aircraftId);
     if (!ac) throw new Error(`Aircraft ${aircraftId} not found.`);
     if (ac.status !== 'READY') {
-      throw new Error(`Aircraft ${aircraftId} is currently ${ac.status}; select a READY MV250.`);
+      throw new Error(`Aircraft ${aircraftId} is currently ${ac.status}; select a READY NCU-M.`);
     }
 
     const pickup = this.airfields.find((a) => a.airfieldId === mission.pickupAirfieldId)!;
@@ -893,10 +894,10 @@ export class FoundryOntologyStore {
     } else {
       mission.status = 'EN_ROUTE_PICKUP';
       ac.status = 'IN_FLIGHT';
-      ac.autonomyMode = 'MATRIX_AUTONOMOUS';
+      ac.autonomyMode = 'AUTONOMOUS';
       ac.currentAirfieldId = null;
       ac.altitudeFt = 7500;
-      ac.groundSpeedKts = MV250_SPECS.cruiseSpeedKts;
+      ac.groundSpeedKts = NCU_M_SPECS.cruiseSpeedKts;
       ac.headingDeg = bearingDeg(ac.latitude, ac.longitude, pickup.latitude, pickup.longitude);
       ac.activeLeg = 'TO_PICKUP';
       ac.waypointIndex = 0;
@@ -917,7 +918,7 @@ export class FoundryOntologyStore {
       aircraftId: ac.aircraftId,
       missionId: mission.missionId,
       airfieldId: mission.deliveryAirfieldId,
-      body: `ASSIGNED ${mission.missionCode}: ${mission.pickupAirfieldId} -> ${mission.deliveryAirfieldId} | ${mission.cargoWeightLbs} lbs ${mission.cargoCategory} (${mission.jmicCount} JMIC) via ${mission.deliveryMethod}. Matrix FlightPlan ${fp.flightPlanId} uploaded.`,
+      body: `ASSIGNED ${mission.missionCode}: ${mission.pickupAirfieldId} -> ${mission.deliveryAirfieldId} | ${mission.cargoWeightLbs} lbs ${mission.cargoCategory} (${mission.jmicCount} JMIC) via ${mission.deliveryMethod}. Autonomy FlightPlan ${fp.flightPlanId} uploaded.`,
     });
 
     return ac;
@@ -974,7 +975,7 @@ export class FoundryOntologyStore {
       if (ac) {
         if (ac.status === 'EMERGENCY') {
           ac.status = 'IN_FLIGHT';
-          ac.autonomyMode = 'MATRIX_AUTONOMOUS';
+          ac.autonomyMode = 'AUTONOMOUS';
         }
         ac.altitudeFt = fp.cruiseAltitudeFt;
         ac.groundSpeedKts = fp.cruiseSpeedKts;
@@ -987,7 +988,7 @@ export class FoundryOntologyStore {
       priority: 'IMMEDIATE',
       sender: 'JTF-LUZON-C2 (CLARK)',
       recipient: fp.aircraftId ? this.aircraft.find((a) => a.aircraftId === fp.aircraftId)?.callsign ?? fp.aircraftId : 'FLEET-OPS',
-      channel: 'MATRIX_AUTONOMY',
+      channel: 'AUTONOMY_LINK',
       aircraftId: fp.aircraftId,
       missionId: fp.missionId,
       airfieldId: fp.destinationAirfieldId,
@@ -1022,7 +1023,7 @@ export class FoundryOntologyStore {
         lat: Number(ac.latitude.toFixed(4)),
         lon: Number(ac.longitude.toFixed(4)),
         altitudeFt: Math.max(ac.altitudeFt, 6500),
-        speedKts: MV250_SPECS.cruiseSpeedKts,
+        speedKts: NCU_M_SPECS.cruiseSpeedKts,
         action: 'WEATHER_DEVIATION',
       },
       {
@@ -1057,7 +1058,7 @@ export class FoundryOntologyStore {
     ac.activeLeg = 'DIVERT';
     ac.waypointIndex = 1;
     ac.headingDeg = bearingDeg(ac.latitude, ac.longitude, alt.latitude, alt.longitude);
-    ac.groundSpeedKts = MV250_SPECS.cruiseSpeedKts;
+    ac.groundSpeedKts = NCU_M_SPECS.cruiseSpeedKts;
 
     this.pushC2Message({
       messageType: 'DIVERT_ORDER',
@@ -1098,7 +1099,7 @@ export class FoundryOntologyStore {
     const readyAircraft = () =>
       this.aircraft.filter((a) => a.status === 'READY' && a.fuelLbs >= 400);
 
-    // 1. First assign READY MV250s to existing PLANNED missions by priority
+    // 1. First assign READY NCU-M aircraft to existing PLANNED missions by priority
     const priorityRank: Record<MissionPriority, number> = {
       FLASH: 0,
       IMMEDIATE: 1,
@@ -1114,7 +1115,7 @@ export class FoundryOntologyStore {
       const candidates = readyAircraft();
       if (candidates.length === 0) break;
       const pickup = this.airfields.find((a) => a.airfieldId === mission.pickupAirfieldId)!;
-      // Pick closest ready MV250 to the pickup airfield
+      // Pick closest ready NCU-M to the pickup airfield
       candidates.sort(
         (a, b) =>
           haversineDistanceNm(a.latitude, a.longitude, pickup.latitude, pickup.longitude) -
@@ -1197,7 +1198,7 @@ export class FoundryOntologyStore {
         sender: 'FOUNDRY-AIP-DISPATCHER',
         recipient: 'JTF-LUZON-C2 (CLARK)',
         channel: 'LINK_16',
-        body: `AIP Auto-Dispatch tasked ${dispatched} READY MV250 aircraft (${dispatchedMissions.join(', ')}) optimizing payload-range envelopes and Luzon typhoon demand urgency.`,
+        body: `AIP Auto-Dispatch tasked ${dispatched} READY NCU-M aircraft (${dispatchedMissions.join(', ')}) optimizing payload-range envelopes and Luzon typhoon demand urgency.`,
       });
     }
 

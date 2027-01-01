@@ -7,7 +7,10 @@ import {
   Radio,
   Route,
 } from 'lucide-react';
+import { FLEET } from '@shared/performance';
 import type { TheaterSnapshot } from '@shared/types';
+
+const ncuM = FLEET.classes['NCU-M'];
 
 export type NavTab =
   | 'map'
@@ -40,7 +43,7 @@ export function NavRail({ activeTab, onSelectTab, snapshot }: NavRailProps) {
     { id: 'map', label: 'Theater Map', icon: Globe2 },
     {
       id: 'fleet',
-      label: 'MV250 Fleet',
+      label: 'NCU-M Fleet',
       icon: Plane,
       count: snapshot?.aircraft.length ?? 50,
       alert: emergencyCount > 0,
@@ -119,14 +122,16 @@ export function NavRail({ activeTab, onSelectTab, snapshot }: NavRailProps) {
             marginBottom: 4,
           }}
         >
-          BETA MV250 Envelope
+          NCU-M Envelope
         </div>
         <div style={{ color: '#9ab0c9', lineHeight: 1.55 }}>
-          <div>• Payload: <span className="mono">2,000 lb</span> / 3 JMIC</div>
-          <div>• Tactical: <span className="mono">250+ nm</span> @ max</div>
-          <div>• Intra-Theater: <span className="mono">750+ nm</span> @ 1k lb</div>
-          <div>• Ferry: <span className="mono">1,300+ nm</span> · 175 kt</div>
-          <div>• Power: <span className="mono">1.3 MW</span> Hybrid VTOL</div>
+          <div>• Payload: <span className="mono">{ncuM.maxPayloadLbs.value.toLocaleString()} lb</span> / {ncuM.maxJmic.value} JMIC</div>
+          {ncuM.rangeCurve.map((p) => (
+            <div key={p.payloadLbs}>
+              • Range at {p.payloadLbs.toLocaleString()} lb: <span className="mono">{p.rangeNm.toLocaleString()} nm</span>
+            </div>
+          ))}
+          <div>• Cruise: <span className="mono">{ncuM.cruiseKts.value} kt</span></div>
         </div>
       </div>
     </nav>

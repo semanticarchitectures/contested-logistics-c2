@@ -15,7 +15,7 @@ import {
 import type {
   Airfield,
   FlightPlan,
-  Mv250Aircraft,
+  CargoUas,
   TheaterSnapshot,
 } from '@shared/types';
 
@@ -35,7 +35,7 @@ interface TheaterMapProps {
 
 const NM_TO_METERS = 1852;
 
-function aircraftColor(ac: Mv250Aircraft): string {
+function aircraftColor(ac: CargoUas): string {
   if (ac.status === 'EMERGENCY') return '#ef4444';
   if (ac.status === 'IN_FLIGHT') {
     return ac.activeLeg === 'TO_PICKUP' ? '#f59e0b' : '#38bdf8';
@@ -45,7 +45,7 @@ function aircraftColor(ac: Mv250Aircraft): string {
   return '#64748b';
 }
 
-function buildAircraftIcon(ac: Mv250Aircraft, isSelected: boolean, showLabel: boolean): L.DivIcon {
+function buildAircraftIcon(ac: CargoUas, isSelected: boolean, showLabel: boolean): L.DivIcon {
   const color = aircraftColor(ac);
   const size = isSelected ? 30 : 22;
   const ring = isSelected
@@ -59,7 +59,7 @@ function buildAircraftIcon(ac: Mv250Aircraft, isSelected: boolean, showLabel: bo
       ? `<span style="position:absolute;left:22px;top:-2px;padding:1px 4px;border-radius:3px;background:rgba(9,13,18,0.88);border:1px solid ${color};color:#e8eef6;font:600 9.5px 'JetBrains Mono',monospace;white-space:nowrap;pointer-events:none;">${ac.callsign}</span>`
       : '';
 
-  // Stylized MV250 hybrid VTOL quad-lift + fixed wing + pusher icon rotated by heading
+  // Stylized VTOL quad-lift + fixed wing + pusher icon rotated by heading
   return L.divIcon({
     className: 'uav-marker',
     iconSize: [size, size],
@@ -315,7 +315,7 @@ export function TheaterMap({
     layers.routes.clearLayers();
     layers.rangeRings.clearLayers();
 
-    // MV250 Tactical (250nm) & Intra-Theater (750nm) range rings centered on selected aircraft/airfield or Clark hub
+    // NCU-M Tactical (250nm) & Intra-Theater (750nm) range rings centered on selected aircraft/airfield or Clark hub
     if (showRangeRings) {
       let centerLat = 15.1858;
       let centerLon = 120.5597;
@@ -345,7 +345,7 @@ export function TheaterMap({
         opacity: 0.45,
         interactive: false,
       })
-        .bindTooltip(`${centerLabel}: 250 nm MV250 Tactical Range (2,000 lb)`, {
+        .bindTooltip(`${centerLabel}: 250 nm NCU-M Tactical Range (2,000 lb)`, {
           className: 'tactical-tooltip',
         })
         .addTo(layers.rangeRings);
@@ -416,7 +416,7 @@ export function TheaterMap({
     }
   }, [snapshot.flightPlans, snapshot.aircraft, snapshot.missions, snapshot.airfields, selected, showRoutes, showRangeRings, onSelect]);
 
-  // Smoothly update all 50 BETA MV250 markers in place
+  // Smoothly update all 50 NCU-M markers in place
   useEffect(() => {
     const layers = layersRef.current;
     if (!layers) return;
@@ -483,7 +483,7 @@ export function TheaterMap({
           onClick={() => setShowRangeRings((v) => !v)}
         >
           <Radar size={13} aria-hidden="true" />
-          MV250 Range (250/750nm)
+          NCU-M Range (250/750nm)
         </button>
         <button
           type="button"
@@ -514,7 +514,7 @@ export function TheaterMap({
       <div className="map-legend" aria-label="Map Symbology Legend">
         <span className="legend-item">
           <span className="legend-dot" style={{ background: '#38bdf8' }} />
-          MV250 Cargo Transit
+          NCU-M Cargo Transit
         </span>
         <span className="legend-item">
           <span className="legend-dot" style={{ background: '#f59e0b' }} />

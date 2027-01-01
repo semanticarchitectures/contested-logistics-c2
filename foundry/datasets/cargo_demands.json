@@ -57,7 +57,7 @@
     "affectedPopulation": 64000,
     "preferredDeliveryMethod": "HOVER_POWER_SUPPORT",
     "status": "IN_PROGRESS",
-    "notes": "Baguio General Hospital microgrid gensets + MV250 offboard power."
+    "notes": "Baguio General Hospital microgrid gensets + NCU-M offboard power."
   },
   {
     "demandId": "DEM-006",

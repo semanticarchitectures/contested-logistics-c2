@@ -62,7 +62,7 @@ export function C2CommsView({ snapshot, onSendC2, onAckC2 }: C2CommsViewProps) {
         <div>
           <h1 className="view-title">Tactical C2 Message Traffic ({snapshot.c2Messages.length})</h1>
           <p className="view-subtitle">
-            Foundry Object Set `C2Message` · SATCOM BLOS, Link-16, Sikorsky MATRIX™ Autonomy & VHF ATC
+            Foundry Object Set `C2Message` · SATCOM BLOS, Link-16, Autonomy Link & VHF ATC
           </p>
         </div>
         <div className="filter-bar">
@@ -134,12 +134,12 @@ export function C2CommsView({ snapshot, onSendC2, onAckC2 }: C2CommsViewProps) {
           >
             <option value="SATCOM_BLOS">SATCOM_BLOS</option>
             <option value="LINK_16">LINK_16</option>
-            <option value="MATRIX_AUTONOMY">MATRIX_AUTONOMY</option>
+            <option value="AUTONOMY_LINK">AUTONOMY_LINK</option>
             <option value="VHF_ATC">VHF_ATC</option>
           </select>
         </div>
         <div className="field">
-          <label htmlFor="c2-uav">Target MV250</label>
+          <label htmlFor="c2-uav">Target NCU-M</label>
           <select
             id="c2-uav"
             className="select"

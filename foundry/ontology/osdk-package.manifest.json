@@ -2,10 +2,10 @@
   "packageName": "@luzon-lifeline/sdk",
   "sdkVersion": "2.1.0",
   "ontologyRid": "ri.ontology.main.ontology.luzon-lifeline-001",
-  "developerConsoleApp": "Luzon Lifeline MV250 Contested Logistics C2",
+  "developerConsoleApp": "Luzon Lifeline NCU-M Contested Logistics C2",
   "osdkApiVersion": "v2",
   "exportedObjects": [
-    "Mv250Aircraft",
+    "CargoUas",
     "Airfield",
     "TransportMission",
     "FlightPlan",

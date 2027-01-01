@@ -124,7 +124,7 @@ Proposal fields are chosen to map onto the AKS decision-trace schema. Writing tr
 | `Mv250Aircraft` | `CargoUas`, with `vehicleClass` |
 | `MV250-01` | `NCU-M-01` |
 | `mv250_aircraft` dataset | `cargo_uas` |
-| `mv250Specs.ts` | `performance.ts` and `fleetClasses.json` |
+| `mv250Specs.ts` | `performance.ts` and `fleetClasses.json`; route building moves to `routing.ts` |
 | `MATRIX_AUTONOMOUS`; channel `MATRIX_AUTONOMY` | `AUTONOMOUS`; `AUTONOMY_LINK` |
 | `turbogeneratorHours` | `engineHours` |
 | `WITHIN_TACTICAL_250NM`, `WITHIN_INTRA_THEATER_750NM`, `FERRY_PROFILE_1300NM` | `WITHIN_RANGE`, `NEAR_LIMIT` (above 90%) |

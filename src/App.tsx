@@ -33,7 +33,7 @@ export function App() {
   const [activeTab, setActiveTab] = useState<NavTab>('map');
   const [selected, setSelected] = useState<SelectedEntity>({
     kind: 'aircraft',
-    id: 'MV250-15',
+    id: 'NCU-M-15',
   });
   const [focusCoords, setFocusCoords] = useState<{
     lat: number;
@@ -126,7 +126,7 @@ export function App() {
                 <p style={{ fontSize: 12.5, color: '#9ab0c9', margin: '0 0 14px' }}>
                   {authCallbackPending
                     ? 'Exchanging authorization code with Palantir Multipass...'
-                    : error || `Loading 50 BETA MV250 UAVs and Luzon theater Ontology (${config.ontologyRid})`}
+                    : error || `Loading 50 NCU-M aircraft and Luzon theater Ontology (${config.ontologyRid})`}
                 </p>
                 {error && !authCallbackPending && (
                   <div style={{ display: 'flex', justifyContent: 'center', gap: 8, flexWrap: 'wrap' }}>

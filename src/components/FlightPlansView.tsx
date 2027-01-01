@@ -21,7 +21,7 @@ export function FlightPlansView({
         <div>
           <h1 className="view-title">Autonomous Flight Plans ({snapshot.flightPlans.length})</h1>
           <p className="view-subtitle">
-            Foundry Object Set `FlightPlan` · Waypoints, MV250 Payload-Range Validation & Typhoon Weather Risk
+            Foundry Object Set `FlightPlan` · Waypoints, NCU-M Payload-Range Validation & Typhoon Weather Risk
           </p>
         </div>
       </div>
@@ -93,7 +93,7 @@ export function FlightPlansView({
                       className={`badge ${
                         fp.rangeEnvelopeStatus === 'EXCEEDS_ENVELOPE'
                           ? 'badge-red'
-                          : fp.rangeEnvelopeStatus === 'WITHIN_TACTICAL_250NM'
+                          : fp.rangeEnvelopeStatus === 'WITHIN_RANGE'
                           ? 'badge-green'
                           : 'badge-cyan'
                       }`}

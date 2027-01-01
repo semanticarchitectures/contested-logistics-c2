@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { AlertTriangle, X } from 'lucide-react';
-import { haversineDistanceNm } from '@shared/mv250Specs';
+import { haversineDistanceNm } from '@shared/routing';
 import type { DivertAircraftParams, TheaterSnapshot } from '@shared/types';
 
 interface DivertAircraftDialogProps {

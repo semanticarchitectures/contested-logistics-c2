@@ -35,7 +35,7 @@
     "radiusNm": 22.0,
     "maxWindKts": 34,
     "ceilingFt": 900,
-    "advisoryText": "Low IMC ceilings over Baguio-Bontoc ridge; MATRIX terrain-following radar required.",
+    "advisoryText": "Low IMC ceilings over Baguio-Bontoc ridge; Terrain-following radar required.",
     "active": true
   },
   {

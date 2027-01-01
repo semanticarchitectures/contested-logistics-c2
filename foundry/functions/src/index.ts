@@ -8,36 +8,37 @@
  * so the demonstration app behaves identically in Emulator Mode and Live Foundry Mode.
  */
 
+import { FLEET } from './fleetClasses';
+
 export interface FoundryFunctionResult {
   success: boolean;
   summary: string;
   createdIds?: string[];
 }
 
-export const MV250_LIMITS = {
-  MAX_PAYLOAD_LBS: 2000,
-  MAX_JMIC: 3,
-  TACTICAL_RANGE_NM: 250,
-  INTRA_THEATER_RANGE_NM: 750,
-  FERRY_RANGE_NM: 1300,
-  CRUISE_KTS: 175,
+const NCU_M = FLEET.classes['NCU-M'];
+
+export const NCU_M_LIMITS = {
+  MAX_PAYLOAD_LBS: NCU_M.maxPayloadLbs.value,
+  MAX_JMIC: NCU_M.maxJmic.value,
 };
 
 /**
- * Computes maximum permissible MV250 range (nm) for a given payload (lbs).
+ * Computes maximum permissible NCU-M range (nm) for a given payload (lbs), from the class range curve.
  * Mirrors `@Function()` validateMissionEnvelope in Foundry.
  */
-export function computeMv250MaxRangeNm(payloadLbs: number): number {
-  const clamped = Math.max(0, Math.min(MV250_LIMITS.MAX_PAYLOAD_LBS, payloadLbs));
-  if (clamped <= 1000) {
-    return 1300 - (clamped / 1000) * 550;
-  }
-  return 750 - ((clamped - 1000) / 1000) * 500;
+export function computeMaxRangeNm(payloadLbs: number): number {
+  const payload = Math.max(0, Math.min(NCU_M_LIMITS.MAX_PAYLOAD_LBS, payloadLbs));
+  const curve = NCU_M.rangeCurve;
+  const i = Math.max(1, curve.findIndex((point) => payload <= point.payloadLbs));
+  const [a, b] = [curve[i - 1], curve[i]];
+  const share = (payload - a.payloadLbs) / (b.payloadLbs - a.payloadLbs);
+  return a.rangeNm + share * (b.rangeNm - a.rangeNm);
 }
 
 /**
  * @OntologyEditFunction() — createTransportMission
- * Validates MV250 payload/range envelope and delivery method compatibility with destination runway/LZ,
+ * Validates NCU-M payload/range envelope and delivery method compatibility with destination runway/LZ,
  * then edits the Ontology to create TransportMission + FlightPlan + TASKING_ORDER C2Message.
  */
 export function validateTransportMissionInput(params: {
@@ -47,23 +48,23 @@ export function validateTransportMissionInput(params: {
   destinationRunwayStatus: string;
   deliveryMethod: string;
 }): FoundryFunctionResult {
-  if (params.cargoWeightLbs <= 0 || params.cargoWeightLbs > MV250_LIMITS.MAX_PAYLOAD_LBS) {
+  if (params.cargoWeightLbs <= 0 || params.cargoWeightLbs > NCU_M_LIMITS.MAX_PAYLOAD_LBS) {
     return {
       success: false,
-      summary: `Payload ${params.cargoWeightLbs} lbs exceeds BETA MV250 max capacity (${MV250_LIMITS.MAX_PAYLOAD_LBS} lbs).`,
+      summary: `Payload ${params.cargoWeightLbs} lbs exceeds NCU-M max capacity (${NCU_M_LIMITS.MAX_PAYLOAD_LBS} lbs).`,
     };
   }
-  if (params.jmicCount < 0 || params.jmicCount > MV250_LIMITS.MAX_JMIC) {
+  if (params.jmicCount < 0 || params.jmicCount > NCU_M_LIMITS.MAX_JMIC) {
     return {
       success: false,
-      summary: `JMIC count ${params.jmicCount} exceeds MV250 cabin limit (3 JMIC / 250 cu ft).`,
+      summary: `JMIC count ${params.jmicCount} exceeds NCU-M cabin limit (${NCU_M_LIMITS.MAX_JMIC} JMIC).`,
     };
   }
-  const maxNm = computeMv250MaxRangeNm(params.cargoWeightLbs);
+  const maxNm = computeMaxRangeNm(params.cargoWeightLbs);
   if (params.distanceNm > maxNm) {
     return {
       success: false,
-      summary: `Route distance ${params.distanceNm.toFixed(1)} nm exceeds MV250 range (${Math.round(maxNm)} nm) at ${params.cargoWeightLbs} lbs payload. Reduce payload or stage via Clark/Bicol.`,
+      summary: `Route distance ${params.distanceNm.toFixed(1)} nm exceeds NCU-M range (${Math.round(maxNm)} nm) at ${params.cargoWeightLbs} lbs payload. Reduce payload or stage via Clark/Bicol.`,
     };
   }
   if (
@@ -77,6 +78,6 @@ export function validateTransportMissionInput(params: {
   }
   return {
     success: true,
-    summary: `Validated within MV250 envelope (${params.distanceNm.toFixed(1)} / ${Math.round(maxNm)} nm).`,
+    summary: `Validated within NCU-M envelope (${params.distanceNm.toFixed(1)} / ${Math.round(maxNm)} nm).`,
   };
 }
