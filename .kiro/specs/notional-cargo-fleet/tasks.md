@@ -2,13 +2,13 @@
 
 - Requirements: [requirements.md](requirements.md) (approved 2027-01-01)
 - Design: [design.md](design.md) (approved 2027-01-01)
-- Status: Proposed (2027-01-01), awaiting approval
+- Status: Tasks approved (Kevin, 2027-01-01). In progress
 - All tasks land in contested-logistics-c2. Each group is one pull request and leaves tests and build passing
 
 ## 1. Safety net
 
-- [ ] 1.1 Add CI that runs `npm ci`, `npm test` and `npm run build` on every pull request.
-- [ ] 1.2 Write tests that reproduce the known defects and confirm each fails on `ab6f037`: diverted cargo
+- [x] 1.1 Add CI that runs `npm ci`, `npm test` and `npm run build` on every pull request.
+- [x] 1.2 Write tests that reproduce the known defects and confirm each fails on `ab6f037`: diverted cargo
       credited as delivered; cargo credited without pickup; fuel floor; divert of a grounded aircraft;
       mission left behind by a rejected create; range not checked on assign, reroute and divert.
       Mark them as expected failures until the group that fixes them. _Requirements: R2.3, R2.5, R3.2, R6.1, R6.2_
