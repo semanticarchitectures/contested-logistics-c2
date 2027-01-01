@@ -15,9 +15,9 @@
 
 ## 2. Class definitions and performance model
 
-- [ ] 2.1 Add `shared/fleetClasses.json` with a source on every value, and its types. _Requirements: R1.3, R2.1_
-- [ ] 2.2 Add `shared/performance.ts`: range curve, fuel, reserve. Test each class at full range. _Requirements: R3.1_
-- [ ] 2.3 Add `evaluateMission` with all eight checks, tested at and just past each limit.
+- [x] 2.1 Add `shared/fleetClasses.json` with a source on every value, and its types. _Requirements: R1.3, R2.1_
+- [x] 2.2 Add `shared/performance.ts`: range curve, fuel, reserve. Test each class at full range. _Requirements: R3.1_
+- [x] 2.3 Add `evaluateMission` with all eight checks, tested at and just past each limit.
       _Requirements: R2.3, R2.4, R2.6, R4.1_
 
 ## 3. Rename to notional classes
@@ -28,7 +28,8 @@
 - [ ] 3.2 Update the ontology, SDK manifest, Foundry functions, seed script and datasets together. Generate
       the class copies and add the drift test. _Requirements: R2.1, R7.2_
 - [ ] 3.3 Rewrite the README and add the test for old product names. _Requirements: R1.1, R1.4_
-- [ ] 3.4 Write the Foundry migration note. **Needs Kevin: does the old type exist in the enrollment?**
+- [ ] 3.4 Record in the README that only `CargoUas` is created in Foundry. The old type was never created in
+      the enrollment (Kevin, 2027-01-01), so there is nothing to migrate.
       _Requirements: R7.3_
 
 ## 4. Actions and simulation

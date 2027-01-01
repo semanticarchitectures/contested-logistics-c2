@@ -135,4 +135,4 @@ NCU-L load equals 21 full NCU-M loads, so one miscounted sortie would dominate t
       found by search) give a 1,320 lb takeoff weight and 87 kt ceiling, and 55 lb for package delivery
       under a permit. NCU-S cruise was set to 85 kt to fit the speed limit. NCU-M and NCU-L are outside the rule on
       payload alone. Confirm against the final rule text.
-- [ ] **Foundry state.** Has the old aircraft object type already been created in the enrollment?
+- [x] **Foundry state.** The old aircraft object type was never created (Kevin, 2027-01-01). No migration.
