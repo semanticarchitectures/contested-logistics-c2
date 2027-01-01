@@ -1,7 +1,8 @@
 # Requirements Document: Notional Cargo Fleet (NCU-S, NCU-M, NCU-L)
 
 - Owning repo: contested-logistics-c2
-- Status: Requirements approved (Kevin, 2027-01-01). One amendment proposed after approval: R5.2
+- Status: Requirements approved (Kevin, 2027-01-01). Amended with the design approval the same
+  day: NCU-S cruise, R2.4 and R5.2
 - Written against commit `ab6f037`
 - Umbrella: [AKS ADR 0017](https://github.com/semanticarchitectures/acquisition-knowledge-system/blob/claude/peaceful-mayer-yb43s1/docs/adr/0017-contested-logistics-c2-joins-aks.md) (Proposed)
 
@@ -25,7 +26,7 @@ All values are **proposed and representative**; none describes a real unmanned a
 | Max payload | 300 lb | 2,000 lb | 42,000 lb [1] |
 | Range at reference payload | 100 nm at 300 lb | 250 nm at 2,000 lb; 750 nm at 1,000 lb | 1,600 nm at 35,000 lb [1] |
 | Range empty | 200 nm | 1,300 nm | Gap: needs a source |
-| Cruise speed | 90 kt | 175 kt | 356 kt [1] |
+| Cruise speed | 85 kt | 175 kt | 356 kt [1] |
 | Cargo unit | Loose, 20 cu ft | 3 JMIC, 250 cu ft | 6 463L pallets [1] |
 | Takeoff and landing | Vertical | Vertical or runway | **Runway only** |
 | Delivery methods | Vertical landing, airdrop | All current methods | Runway unload, airdrop |
@@ -62,7 +63,8 @@ claim about a real product.
 2. THE ontology SHALL have one aircraft object type with a vehicle-class property, not one type per class.
 3. WHEN an aircraft is assigned, rerouted or diverted THEN THE app SHALL check payload, volume, cargo
    units, range and delivery method against that aircraft's class.
-4. THE range check SHALL include the flight to pickup and a fuel reserve.
+4. THE range check SHALL include the flight to pickup, a fuel reserve, and recovery: after delivery the
+   aircraft can refuel on site or reach a usable refueling site.
 5. IF a check fails THEN THE app SHALL reject the action, name the limit that failed, and change nothing.
 6. WHEN a mission is created without an aircraft THEN THE app SHALL report which classes can fly it, and
    SHALL reject it if none can.
@@ -91,12 +93,8 @@ claim about a real product.
 **User Story:** As an operator, I want the smallest suitable aircraft proposed for each demand.
 
 1. WHEN dispatch runs THEN THE app SHALL consider only aircraft whose class can fly the mission.
-2. WHEN several classes qualify THEN THE app SHALL prefer the one that leaves the least payload unused,
-   and SHALL show the reason.
-   - *Amendment proposed 2027-01-01, not yet approved:* WHEN several classes qualify THEN THE app SHALL
-     prefer, among those able to meet the outstanding demand in at most six sorties, the one that leaves
-     the least total payload unused, and SHALL show the reason. As approved, the rule would fly 20 NCU-S
-     sorties for a 6,000 lb demand.
+2. WHEN several classes qualify THEN THE app SHALL prefer, among those able to meet the outstanding demand
+   in at most six sorties, the one that leaves the least total payload unused, and SHALL show the reason.
 3. THE app SHALL present dispatch results as proposals that a person approves (AKS ADR 0017).
 
 ### Requirement 6: Honest delivery accounting
@@ -135,6 +133,6 @@ NCU-L load equals 21 full NCU-M loads, so one miscounted sortie would dominate t
 - [ ] **Part 108 fit.** AKS requirements start from FAA Part 108. Secondary
       summaries of the proposed rule ([DLA Piper](https://www.dlapiper.com/en/insights/publications/2025/08/faa-proposes-comprehensive-bvlos-uas-regulatory-framework),
       found by search) give a 1,320 lb takeoff weight and 87 kt ceiling, and 55 lb for package delivery
-      under a permit. NCU-S at 90 kt is just over the speed limit. NCU-M and NCU-L are outside the rule on
+      under a permit. NCU-S cruise was set to 85 kt to fit the speed limit. NCU-M and NCU-L are outside the rule on
       payload alone. Confirm against the final rule text.
 - [ ] **Foundry state.** Has the old aircraft object type already been created in the enrollment?

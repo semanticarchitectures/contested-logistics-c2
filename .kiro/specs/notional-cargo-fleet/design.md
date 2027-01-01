@@ -1,7 +1,7 @@
 # Design Document: Notional Cargo Fleet
 
-- Requirements: [requirements.md](requirements.md) (approved 2027-01-01; R5.2 amendment proposed)
-- Status: Draft (2027-01-01), awaiting approval. Tasks follow approval
+- Requirements: [requirements.md](requirements.md) (approved and amended 2027-01-01)
+- Status: Design approved (Kevin, 2027-01-01)
 - Written against commit `ab6f037`
 
 ## Overview
@@ -31,9 +31,9 @@ Each value carries `source`: a URL, or `representative`.
 | --- | --- | --- | --- |
 | `maxPayloadLbs` | 300 | 2,000 | 42,000 [1] |
 | `rangeCurve` (lb: nm) | 0: 200, 300: 100 | 0: 1,300, 1,000: 750, 2,000: 250 | 0: 2,400, 35,000: 1,600 [1], 42,000: 1,000 |
-| `cruiseKts` | 90 | 175 | 356 [1] |
+| `cruiseKts` | 85 | 175 | 356 [1] |
 | `burnLbsPerNm` | 0.5 | 0.7686 | 14 |
-| `fuelCapacityLbs` | 134 | 1,100 | 37,338 |
+| `fuelCapacityLbs` | 132 | 1,100 | 37,338 |
 | `maxVolumeCuFt` | 20 | 250 | 2,700 |
 | `maxJmic` | 0 | 3 | 24 (6 pallets [1], 4 each) |
 | `minRunwayFt` | none | none for vertical; 3,000 for runway | 3,000 [2] |
@@ -84,7 +84,7 @@ still balances (R6.3).
 | Parking | A free pad or runway spot at each landing |
 | Pickup stock | Uncommitted stock covers the load |
 
-- **Recovery is stricter than the approved requirement.** Without it, an aircraft can land legally at
+- **Recovery** was added to R2.4 with this design. Without it, an aircraft can land legally at
   LZ-BONTOC, which has no fuel, and be stranded.
 - Aircraft refuel at pickup only if the site has the fuel, and the site's stock is reduced.
 - A flight plan built before assignment uses the smallest feasible class and is rebuilt on assignment.
@@ -111,7 +111,7 @@ with the demand, aircraft, load, reason and rejected options. Two new actions, `
 `rejectDispatchProposal`, record who decided. Approval runs the mission check again, because conditions may
 have changed.
 
-Class choice, as amended in R5.2: outstanding need is requested minus delivered minus already committed.
+Class choice (R5.2): outstanding need is requested minus delivered minus already committed.
 Among classes that can meet it in at most six sorties, take the least total unused payload, then the fewest
 sorties. If none can, take the fewest sorties.
 
@@ -169,8 +169,8 @@ The scenario spec (larger hub-to-hub demand, small urgent loads, cargo transfer)
 
 Defect tests are written first and must fail on `ab6f037`.
 
-## Needs a decision at approval
+## Decided at approval (Kevin, 2027-01-01)
 
-1. R5.2 amendment (dispatch rule).
-2. The recovery check.
-3. NCU-S cruise: keep 90 kt, or 85 kt to fit the proposed Part 108 limit of 87 kt.
+1. Dispatch rule amended (R5.2).
+2. Recovery check added (R2.4).
+3. NCU-S cruise is 85 kt, to fit the proposed Part 108 limit of 87 kt.
