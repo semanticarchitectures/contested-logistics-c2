@@ -1,7 +1,7 @@
 # Requirements Document: Notional Cargo Fleet (NCU-S, NCU-M, NCU-L)
 
 - Owning repo: contested-logistics-c2
-- Status: Draft (2027-01-01), awaiting approval. Design and tasks follow approval
+- Status: Requirements approved (Kevin, 2027-01-01). One amendment proposed after approval: R5.2
 - Written against commit `ab6f037`
 - Umbrella: [AKS ADR 0017](https://github.com/semanticarchitectures/acquisition-knowledge-system/blob/claude/peaceful-mayer-yb43s1/docs/adr/0017-contested-logistics-c2-joins-aks.md) (Proposed)
 
@@ -93,6 +93,10 @@ claim about a real product.
 1. WHEN dispatch runs THEN THE app SHALL consider only aircraft whose class can fly the mission.
 2. WHEN several classes qualify THEN THE app SHALL prefer the one that leaves the least payload unused,
    and SHALL show the reason.
+   - *Amendment proposed 2027-01-01, not yet approved:* WHEN several classes qualify THEN THE app SHALL
+     prefer, among those able to meet the outstanding demand in at most six sorties, the one that leaves
+     the least total payload unused, and SHALL show the reason. As approved, the rule would fly 20 NCU-S
+     sorties for a 6,000 lb demand.
 3. THE app SHALL present dispatch results as proposals that a person approves (AKS ADR 0017).
 
 ### Requirement 6: Honest delivery accounting
@@ -123,11 +127,14 @@ NCU-L load equals 21 full NCU-M loads, so one miscounted sortie would dominate t
 
 ## Open questions
 
-- [ ] **Fleet mix.** Proposed: 50 aircraft as 16 NCU-S, 30 NCU-M, 4 NCU-L.
+- [x] **Fleet mix** (approved as proposed). 50 aircraft as 16 NCU-S, 30 NCU-M, 4 NCU-L.
 - [ ] **Scenario scale.** Proposed: raise demand and add hub-and-spoke transfers, as a separate spec
       after this one. Without it NCU-L makes the scenario trivial.
-- [ ] **NCU-S values.** 300 lb and 100 nm are proposals with no source.
-- [ ] **NCU-L variant.** Standard C-130J (proposed) or C-130J-30.
-- [ ] **Part 108 fit.** AKS requirements start from FAA Part 108. Confirm its weight limit from the rule
-      text and whether NCU-S should be sized to fit; NCU-L is not expected to.
+- [x] **NCU-S values** (approved as proposed). 300 lb and 100 nm, representative.
+- [x] **NCU-L variant** (approved as proposed). Standard C-130J.
+- [ ] **Part 108 fit.** AKS requirements start from FAA Part 108. Secondary
+      summaries of the proposed rule ([DLA Piper](https://www.dlapiper.com/en/insights/publications/2025/08/faa-proposes-comprehensive-bvlos-uas-regulatory-framework),
+      found by search) give a 1,320 lb takeoff weight and 87 kt ceiling, and 55 lb for package delivery
+      under a permit. NCU-S at 90 kt is just over the speed limit. NCU-M and NCU-L are outside the rule on
+      payload alone. Confirm against the final rule text.
 - [ ] **Foundry state.** Has the old aircraft object type already been created in the enrollment?
