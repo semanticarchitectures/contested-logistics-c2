@@ -3,7 +3,7 @@ import { AlertTriangle, CheckCircle2, X } from 'lucide-react';
 import {
   buildFlightPlanRoute,
   evaluateRangeEnvelope,
-} from '@shared/mv250Specs';
+} from '@shared/routing';
 import type {
   CargoCategory,
   CreateTransportMissionParams,
@@ -126,7 +126,7 @@ export function MissionPlannerDialog({
       onClose={onClose}
     >
       <div className="dialog-head">
-        <h1 id="mission-dialog-title">Plan Transport Mission & MV250 Flight Plan</h1>
+        <h1 id="mission-dialog-title">Plan Transport Mission & NCU-M Flight Plan</h1>
         <button type="button" className="btn btn-sm btn-icon" aria-label="Close dialog" onClick={onClose}>
           <X size={14} />
         </button>
@@ -205,7 +205,7 @@ export function MissionPlannerDialog({
                 </option>
                 <option value="SLING_LOAD_RELEASE">SLING_LOAD_RELEASE (Austere / Mountain)</option>
                 <option value="LOW_ALTITUDE_AIRDROP">LOW_ALTITUDE_AIRDROP (Flooded / Cut-Off)</option>
-                <option value="HOVER_POWER_SUPPORT">HOVER_POWER_SUPPORT (1 MW Ground Power)</option>
+                <option value="HOVER_POWER_SUPPORT">HOVER_POWER_SUPPORT (Ground Power)</option>
               </select>
             </div>
 
@@ -341,7 +341,7 @@ export function MissionPlannerDialog({
                     <span style={{ color: '#fca5a5' }}>
                       {preview.runwayBlocked
                         ? `Runway at ${deliveryId} is ${deliveryAf?.runwayStatus} — select VTOL, Sling, or Airdrop.`
-                        : `Exceeds MV250 Payload-Range Envelope (${preview.route.totalDistanceNm} nm > ${Math.round(preview.env.maxAllowedNm)} nm max @ ${cargoWeightLbs} lb). Reduce payload <= 1,000 lb or stage via Clark/Bicol.`}
+                        : `Exceeds NCU-M Payload-Range Envelope (${preview.route.totalDistanceNm} nm > ${Math.round(preview.env.maxAllowedNm)} nm max @ ${cargoWeightLbs} lb). Reduce payload <= 1,000 lb or stage via Clark/Bicol.`}
                     </span>
                   </>
                 )}

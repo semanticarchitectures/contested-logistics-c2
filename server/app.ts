@@ -10,7 +10,7 @@ import {
 import { TheaterSimulationEngine } from './simulationEngine';
 
 const VALID_OBJECT_TYPES = new Set<OntologyObjectTypeName>([
-  'Mv250Aircraft',
+  'CargoUas',
   'Airfield',
   'TransportMission',
   'FlightPlan',

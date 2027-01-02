@@ -66,12 +66,12 @@ export function FleetView({
   }, [snapshot.aircraft, query, statusFilter]);
 
   return (
-    <section className="view-container" aria-label="BETA MV250 Fleet Table">
+    <section className="view-container" aria-label="NCU-M Fleet Table">
       <div className="view-header">
         <div>
-          <h1 className="view-title">BETA Technologies MV250 Fleet (50 Aircraft)</h1>
+          <h1 className="view-title">NCU-M Fleet (50 Aircraft)</h1>
           <p className="view-subtitle">
-            Live Foundry Object Set `Mv250Aircraft` · Series Hybrid-Electric VTOL · Sikorsky MATRIX™ Autonomy
+            Live Foundry Object Set `CargoUas` · Notional aircraft classes · Autonomy Link
           </p>
         </div>
 
@@ -83,7 +83,7 @@ export function FleetView({
             placeholder="Search callsign, tail, mission..."
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            aria-label="Search MV250 fleet"
+            aria-label="Search NCU-M fleet"
           />
           <select
             className="select"
@@ -133,7 +133,7 @@ export function FleetView({
                       {ac.aircraftId}
                       {ac.offboardPowerActive && (
                         <span style={{ color: '#fcd34d', marginLeft: 6 }}>
-                          <Zap size={10} style={{ verticalAlign: -1 }} /> 1MW PWR
+                          <Zap size={10} style={{ verticalAlign: -1 }} /> EXPORTING PWR
                         </span>
                       )}
                     </div>

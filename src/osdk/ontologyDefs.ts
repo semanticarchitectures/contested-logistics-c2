@@ -8,7 +8,7 @@ import type {
   CreateTransportMissionParams,
   DivertAircraftParams,
   FlightPlan,
-  Mv250Aircraft,
+  CargoUas,
   RerouteFlightPlanParams,
   SendC2MessageParams,
   TransportMission,
@@ -35,11 +35,11 @@ export interface ActionTypeDescriptor<P> {
   readonly __phantom?: P;
 }
 
-export const Mv250AircraftType: ObjectTypeDescriptor<Mv250Aircraft> = {
+export const CargoUasType: ObjectTypeDescriptor<CargoUas> = {
   type: 'object',
-  apiName: 'Mv250Aircraft',
-  rid: 'ri.ontology.main.object-type.mv250-aircraft',
-  displayName: 'MV250 Cargo UAV',
+  apiName: 'CargoUas',
+  rid: 'ri.ontology.main.object-type.cargo-uas',
+  displayName: 'Cargo UAS',
 };
 
 export const AirfieldType: ObjectTypeDescriptor<Airfield> = {
@@ -95,7 +95,7 @@ export const assignAircraftToMissionAction: ActionTypeDescriptor<AssignAircraftP
   type: 'action',
   apiName: 'assignAircraftToMission',
   rid: 'ri.ontology.main.action-type.assign-aircraft',
-  displayName: 'Assign MV250 to Mission',
+  displayName: 'Assign NCU-M to Mission',
 };
 
 export const rerouteFlightPlanAction: ActionTypeDescriptor<RerouteFlightPlanParams> = {
@@ -109,7 +109,7 @@ export const divertAircraftAction: ActionTypeDescriptor<DivertAircraftParams> = 
   type: 'action',
   apiName: 'divertAircraft',
   rid: 'ri.ontology.main.action-type.divert-aircraft',
-  displayName: 'Divert Airborne MV250',
+  displayName: 'Divert Airborne NCU-M',
 };
 
 export const sendC2MessageAction: ActionTypeDescriptor<SendC2MessageParams> = {

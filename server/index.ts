@@ -18,6 +18,6 @@ if (fs.existsSync(distDir)) {
 
 app.listen(PORT, '127.0.0.1', () => {
   console.log(
-    `[Palantir Foundry Emulator] Ontology ${ONTOLOGY_RID} live on http://127.0.0.1:${PORT} (${store.aircraft.length} BETA MV250 UAVs)`
+    `[Palantir Foundry Emulator] Ontology ${ONTOLOGY_RID} live on http://127.0.0.1:${PORT} (${store.aircraft.length} NCU-M aircraft)`
   );
 });

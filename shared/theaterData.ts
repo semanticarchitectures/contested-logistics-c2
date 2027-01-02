@@ -81,7 +81,7 @@ export const INITIAL_AIRFIELDS: Airfield[] = [
     visibilityNm: 10,
     ceilingFt: 11000,
     supportedDeliveryMethods: ['VTOL_LAND_UNLOAD', 'CTOL_RUNWAY_UNLOAD'],
-    notes: 'Western flank maritime supply reserve feeding Subic and Clark via intra-theater 750nm MV250 legs.',
+    notes: 'Western flank maritime supply reserve feeding Subic and Clark via intra-theater 750nm NCU-M legs.',
   },
   {
     airfieldId: 'RPLK',
@@ -106,7 +106,7 @@ export const INITIAL_AIRFIELDS: Airfield[] = [
     visibilityNm: 8,
     ceilingFt: 6500,
     supportedDeliveryMethods: ['VTOL_LAND_UNLOAD', 'CTOL_RUNWAY_UNLOAD'],
-    notes: 'Forward Southern Luzon logistics node enabling high-tempo 250nm full-payload (2,000 lb) MV250 runs into Aurora & Cagayan.',
+    notes: 'Forward Southern Luzon logistics node enabling high-tempo 250nm full-payload (2,000 lb) NCU-M runs into Aurora & Cagayan.',
   },
   {
     airfieldId: 'RPVA',
@@ -158,7 +158,7 @@ export const INITIAL_AIRFIELDS: Airfield[] = [
     visibilityNm: 7,
     ceilingFt: 4800,
     supportedDeliveryMethods: ['VTOL_LAND_UNLOAD', 'CTOL_RUNWAY_UNLOAD'],
-    notes: 'JTF-Luzon Forward C2 Center, Palantir Foundry tactical edge node, and primary MV250 maintenance & rapid-refuel hub.',
+    notes: 'JTF-Luzon Forward C2 Center, Palantir Foundry tactical edge node, and primary NCU-M maintenance & rapid-refuel hub.',
   },
   {
     airfieldId: 'RPUF',
@@ -183,7 +183,7 @@ export const INITIAL_AIRFIELDS: Airfield[] = [
     visibilityNm: 7,
     ceilingFt: 5000,
     supportedDeliveryMethods: ['VTOL_LAND_UNLOAD', 'CTOL_RUNWAY_UNLOAD'],
-    notes: 'Philippine Air Force tactical launch base supporting high-tempo MV250 turnaround for Cordillera and Ilocos corridors.',
+    notes: 'Philippine Air Force tactical launch base supporting high-tempo NCU-M turnaround for Cordillera and Ilocos corridors.',
   },
   {
     airfieldId: 'RPLB',
@@ -208,7 +208,7 @@ export const INITIAL_AIRFIELDS: Airfield[] = [
     visibilityNm: 8,
     ceilingFt: 5500,
     supportedDeliveryMethods: ['VTOL_LAND_UNLOAD', 'CTOL_RUNWAY_UNLOAD'],
-    notes: 'Deep-water port & amphibious ship-to-shore transshipment hub loading JMIC containers directly onto MV250 UAVs.',
+    notes: 'Deep-water port & amphibious ship-to-shore transshipment hub loading JMIC containers directly onto NCU-M aircraft.',
   },
   {
     airfieldId: 'RPLL',
@@ -437,7 +437,7 @@ export const INITIAL_AIRFIELDS: Airfield[] = [
     visibilityNm: 3,
     ceilingFt: 1200,
     supportedDeliveryMethods: ['VTOL_LAND_UNLOAD', 'LOW_ALTITUDE_AIRDROP', 'SLING_LOAD_RELEASE', 'HOVER_POWER_SUPPORT'],
-    notes: 'Completely cut off from ground & sea transport. Municipal plaza cleared as austere MV250 VTOL LZ; zero commercial power.',
+    notes: 'Completely cut off from ground & sea transport. Municipal plaza cleared as austere NCU-M VTOL LZ; zero commercial power.',
   },
   {
     airfieldId: 'LZ-BONTOC',
@@ -506,7 +506,7 @@ export const INITIAL_WEATHER_HAZARDS: WeatherHazard[] = [
     radiusNm: 22,
     maxWindKts: 34,
     ceilingFt: 900,
-    advisoryText: 'Low IMC ceilings over Baguio-Bontoc ridge. MATRIX terrain-following radar required for VTOL descents.',
+    advisoryText: 'Low IMC ceilings over Baguio-Bontoc ridge. Terrain-following radar required for VTOL descents.',
     active: true,
   },
   {
@@ -597,7 +597,7 @@ export const INITIAL_CARGO_DEMANDS: CargoDemand[] = [
     affectedPopulation: 64000,
     preferredDeliveryMethod: 'HOVER_POWER_SUPPORT',
     status: 'IN_PROGRESS',
-    notes: 'Baguio General Hospital microgrid down; request portable diesel gensets + MV250 1MW offboard power link.',
+    notes: 'Baguio General Hospital microgrid down; request portable diesel gensets + NCU-M offboard power link.',
   },
   {
     demandId: 'DEM-006',

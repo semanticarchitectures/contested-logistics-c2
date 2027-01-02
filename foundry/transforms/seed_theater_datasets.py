@@ -1,7 +1,7 @@
 """
 Palantir Foundry Python Transform & Standalone Dataset Seeder
 =============================================================
-Operation Luzon Lifeline — 50-Aircraft BETA Technologies MV250 Cargo UAV Fleet
+Operation Luzon Lifeline — 50-Aircraft NCU-M Cargo UAS Fleet
 
 In a live Palantir Foundry repository (Code Repositories -> Python Transforms),
 the `@transform_df` functions materialize the 7 backing datasets that power the
@@ -21,6 +21,8 @@ import random
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+from fleet_classes import FLEET  # generated copy; deploy it beside this file
+
 try:
     # Available inside Palantir Foundry Code Repositories
     from transforms.api import Output, transform_df  # type: ignore
@@ -36,9 +38,9 @@ AIRFIELDS = [
     ("RPVM", "Mactan-Cebu Intl / Benito Ebuen AB", "Central Visayas (Southern Supply Hub)", "SOUTHERN_SUPPLY_HUB", 10.3072, 123.9789, 31, 10827, "OPEN", 14, 4, 420000, 380000, 0, "NONE", "OPEN", "NORMAL", 9, 110, 10.0, 12000, ["VTOL_LAND_UNLOAD", "CTOL_RUNWAY_UNLOAD"], "Primary Southern Strategic Logistics Hub."),
     ("RPVI", "Iloilo International Airport", "Western Visayas (Southern Supply Hub)", "SOUTHERN_SUPPLY_HUB", 10.8328, 122.4933, 170, 8202, "OPEN", 8, 2, 185000, 195000, 0, "NONE", "OPEN", "NORMAL", 11, 125, 10.0, 10000, ["VTOL_LAND_UNLOAD", "CTOL_RUNWAY_UNLOAD"], "Western Visayas relief stock depot."),
     ("RPVP", "Puerto Princesa / Antonio Bautista AB", "Palawan (Southern Maritime Supply)", "SOUTHERN_SUPPLY_HUB", 9.7419, 118.7589, 71, 8530, "OPEN", 6, 1, 140000, 120000, 0, "NONE", "OPEN", "NORMAL", 8, 140, 10.0, 11000, ["VTOL_LAND_UNLOAD", "CTOL_RUNWAY_UNLOAD"], "Western flank maritime supply reserve."),
-    ("RPLK", "Bicol International Airport (Daraga)", "Bicol / Southern Luzon Supply Hub", "SOUTHERN_SUPPLY_HUB", 13.1122, 123.6772, 164, 8202, "OPEN", 10, 3, 160000, 210000, 0, "MINOR", "OPEN", "NORMAL", 14, 95, 8.0, 6500, ["VTOL_LAND_UNLOAD", "CTOL_RUNWAY_UNLOAD"], "Forward Southern Luzon logistics node enabling 250nm full-payload MV250 runs."),
+    ("RPLK", "Bicol International Airport (Daraga)", "Bicol / Southern Luzon Supply Hub", "SOUTHERN_SUPPLY_HUB", 13.1122, 123.6772, 164, 8202, "OPEN", 10, 3, 160000, 210000, 0, "MINOR", "OPEN", "NORMAL", 14, 95, 8.0, 6500, ["VTOL_LAND_UNLOAD", "CTOL_RUNWAY_UNLOAD"], "Forward Southern Luzon logistics node enabling 250nm full-payload NCU-M runs."),
     ("RPVA", "Tacloban / D.Z. Romualdez Airport", "Eastern Visayas (Southern Supply Hub)", "SOUTHERN_SUPPLY_HUB", 11.2275, 125.0278, 10, 7021, "OPEN", 6, 1, 110000, 145000, 0, "NONE", "OPEN", "NORMAL", 12, 105, 9.0, 9000, ["VTOL_LAND_UNLOAD", "CTOL_RUNWAY_UNLOAD"], "Eastern Visayas medical cold-chain and power-generator depot."),
-    ("RPLC", "Clark International / Clark Air Base", "Central Luzon (JTF C2 & Main UAV Hub)", "STAGING_HUB", 15.1858, 120.5597, 484, 10499, "OPEN", 20, 8, 310000, 265000, 0, "MINOR", "OPEN", "NORMAL", 16, 85, 7.0, 4800, ["VTOL_LAND_UNLOAD", "CTOL_RUNWAY_UNLOAD"], "JTF-Luzon Forward C2 Center and primary MV250 maintenance hub."),
+    ("RPLC", "Clark International / Clark Air Base", "Central Luzon (JTF C2 & Main UAV Hub)", "STAGING_HUB", 15.1858, 120.5597, 484, 10499, "OPEN", 20, 8, 310000, 265000, 0, "MINOR", "OPEN", "NORMAL", 16, 85, 7.0, 4800, ["VTOL_LAND_UNLOAD", "CTOL_RUNWAY_UNLOAD"], "JTF-Luzon Forward C2 Center and primary NCU-M maintenance hub."),
     ("RPUF", "Basa Air Base (Floridablanca)", "Central Luzon (Tactical Launch Base)", "STAGING_HUB", 14.9833, 120.4833, 151, 9843, "OPEN", 14, 4, 190000, 150000, 0, "MINOR", "OPEN", "GENERATOR", 15, 90, 7.0, 5000, ["VTOL_LAND_UNLOAD", "CTOL_RUNWAY_UNLOAD"], "PAF tactical launch base for Cordillera and Ilocos corridors."),
     ("RPLB", "Subic Bay International Airport", "Central Luzon (Maritime Transshipment)", "STAGING_HUB", 14.7942, 120.2708, 64, 9003, "OPEN", 12, 3, 225000, 215000, 0, "MINOR", "OPEN", "NORMAL", 14, 100, 8.0, 5500, ["VTOL_LAND_UNLOAD", "CTOL_RUNWAY_UNLOAD"], "Deep-water port & amphibious ship-to-shore transshipment hub."),
     ("RPLL", "Villamor Air Base (Metro Manila)", "NCR / Southern Luzon Staging", "STAGING_HUB", 14.5086, 121.0194, 75, 12260, "OPEN", 10, 3, 250000, 175000, 0, "MINOR", "RESTRICTED", "NORMAL", 13, 95, 8.0, 6000, ["VTOL_LAND_UNLOAD", "CTOL_RUNWAY_UNLOAD"], "NDRRMC medical trauma, blood bank, and Starlink comms dispatch point."),
@@ -49,14 +51,14 @@ AIRFIELDS = [
     ("RPUB", "Baguio / Loakan Airport", "Cordillera Autonomous Region (Mountain Isolation)", "DISASTER_RELIEF_AIRFIELD", 16.3750, 120.6194, 4251, 5912, "DEGRADED_VTOL_ONLY", 4, 1, 5200, 4800, 22000, "SEVERE", "SEVERED", "OUTAGE", 23, 80, 2.5, 1100, ["VTOL_LAND_UNLOAD", "SLING_LOAD_RELEASE", "HOVER_POWER_SUPPORT"], "Highways severed by landslides; high-altitude VTOL + medical cold-chain priority."),
     ("RPLI", "Laoag International Airport", "Ilocos Norte (Northwestern Luzon)", "DISASTER_RELIEF_AIRFIELD", 18.1781, 120.5319, 25, 7940, "OPEN", 6, 1, 22000, 11000, 18000, "MODERATE", "RESTRICTED", "GENERATOR", 20, 85, 6.0, 3200, ["VTOL_LAND_UNLOAD", "CTOL_RUNWAY_UNLOAD"], "Typhoon exit corridor; runway clear for VTOL & CTOL."),
     ("RPUQ", "Vigan / Mindoro Airport", "Ilocos Sur Coastal Relief", "DISASTER_RELIEF_AIRFIELD", 17.5547, 120.3561, 30, 3937, "OPEN", 4, 0, 6500, 3900, 14000, "SEVERE", "RESTRICTED", "OUTAGE", 22, 90, 5.0, 2400, ["VTOL_LAND_UNLOAD", "CTOL_RUNWAY_UNLOAD", "LOW_ALTITUDE_AIRDROP"], "Coastal highway bridges damaged by storm surge."),
-    ("LZ-CASIGURAN", "Casiguran Coastal Relief Pad (LZ ALPHA)", "Northern Aurora (Isolated Coastal Pocket)", "AUSTERE_VTOL_LZ", 16.2833, 122.1230, 40, 0, "NONE_VTOL_PAD", 2, 0, 400, 1200, 19000, "CATASTROPHIC", "SEVERED", "OUTAGE", 27, 70, 3.0, 1200, ["VTOL_LAND_UNLOAD", "LOW_ALTITUDE_AIRDROP", "SLING_LOAD_RELEASE", "HOVER_POWER_SUPPORT"], "Isolated coastal pocket; municipal plaza cleared as austere MV250 VTOL LZ."),
+    ("LZ-CASIGURAN", "Casiguran Coastal Relief Pad (LZ ALPHA)", "Northern Aurora (Isolated Coastal Pocket)", "AUSTERE_VTOL_LZ", 16.2833, 122.1230, 40, 0, "NONE_VTOL_PAD", 2, 0, 400, 1200, 19000, "CATASTROPHIC", "SEVERED", "OUTAGE", 27, 70, 3.0, 1200, ["VTOL_LAND_UNLOAD", "LOW_ALTITUDE_AIRDROP", "SLING_LOAD_RELEASE", "HOVER_POWER_SUPPORT"], "Isolated coastal pocket; municipal plaza cleared as austere NCU-M VTOL LZ."),
     ("LZ-BONTOC", "Bontoc Mountain Triage Pad (LZ BRAVO)", "Mountain Province (Cordillera Interior)", "AUSTERE_VTOL_LZ", 17.0894, 120.9769, 2950, 0, "NONE_VTOL_PAD", 2, 0, 0, 800, 15000, "CATASTROPHIC", "SEVERED", "OUTAGE", 20, 85, 2.2, 1000, ["VTOL_LAND_UNLOAD", "SLING_LOAD_RELEASE", "LOW_ALTITUDE_AIRDROP"], "Chico River valley landslides severed all road links; field hospital cold-chain priority."),
 ]
 
 WEATHER_HAZARDS = [
     ("WX-AMIHAN-CORE", "Typhoon Amihan Remnant Eye-Wall Cell", "TYPHOON_REMNANT", "EXTREME", 16.95, 119.85, 38.0, 58, 600, "Exiting Lingayen Gulf / South China Sea. Severe convective shear and 55+ kt gusts.", True),
     ("WX-SIERRA-MADRE", "Sierra Madre Orographic Turbulence Cell", "SEVERE_TURBULENCE", "HIGH", 16.35, 121.85, 26.0, 42, 1100, "Strong easterly moisture feeder band slamming Sierra Madre ridge.", True),
-    ("WX-CORDILLERA-OBSC", "Cordillera Ridge Cloud Obscuration", "MOUNTAIN_OBSCURATION", "HIGH", 16.72, 120.85, 22.0, 34, 900, "Low IMC ceilings over Baguio-Bontoc ridge; MATRIX terrain-following radar required.", True),
+    ("WX-CORDILLERA-OBSC", "Cordillera Ridge Cloud Obscuration", "MOUNTAIN_OBSCURATION", "HIGH", 16.72, 120.85, 22.0, 34, 900, "Low IMC ceilings over Baguio-Bontoc ridge; Terrain-following radar required.", True),
     ("WX-CAGAYAN-FLOOD", "Cagayan Basin Monsoon Squall Line", "FLOOD_ZONE", "MODERATE", 17.42, 121.62, 24.0, 29, 1800, "Persistent heavy rain cells over flooded Cagayan River valley.", True),
 ]
 
@@ -65,7 +67,7 @@ CARGO_DEMANDS = [
     ("DEM-002", "LZ-CASIGURAN", "CLEAN_WATER", 8000, 800, "CRITICAL", 26500, "VTOL_LAND_UNLOAD", "OPEN", "Water purification pods and potable bladders required."),
     ("DEM-003", "LZ-BONTOC", "MEDICAL_TRAUMA", 4500, 0, "CRITICAL", 18400, "SLING_LOAD_RELEASE", "OPEN", "Mountain triage surgical trauma packs and insulin cold-chain."),
     ("DEM-004", "RPUT", "CLEAN_WATER", 12000, 2800, "CRITICAL", 95000, "VTOL_LAND_UNLOAD", "IN_PROGRESS", "Evacuation centers across Tuguegarao need bulk water filtration JMICs."),
-    ("DEM-005", "RPUB", "GENERATOR_POWER", 7500, 1500, "HIGH", 64000, "HOVER_POWER_SUPPORT", "IN_PROGRESS", "Baguio General Hospital microgrid gensets + MV250 offboard power."),
+    ("DEM-005", "RPUB", "GENERATOR_POWER", 7500, 1500, "HIGH", 64000, "HOVER_POWER_SUPPORT", "IN_PROGRESS", "Baguio General Hospital microgrid gensets + NCU-M offboard power."),
     ("DEM-006", "RPUY", "FOOD_MRE", 10000, 3200, "HIGH", 71000, "CTOL_RUNWAY_UNLOAD", "IN_PROGRESS", "72-hour food packs for displaced barangays along Magat River."),
     ("DEM-007", "RPUQ", "SHELTER_TARPS", 6500, 1200, "HIGH", 33000, "LOW_ALTITUDE_AIRDROP", "OPEN", "Emergency roofing tarps and family tent kits for coastal evacuees."),
     ("DEM-008", "RPLI", "COMMS_STARLINK", 3600, 900, "STANDARD", 48000, "VTOL_LAND_UNLOAD", "IN_PROGRESS", "Starlink terminal kits, VHF repeaters, and solar battery packs."),
@@ -97,6 +99,21 @@ def bearing_deg(lat1: float, lon1: float, lat2: float, lon2: float) -> int:
     y = math.sin(dl) * math.cos(p2)
     x = math.cos(p1) * math.sin(p2) - math.sin(p1) * math.cos(p2) * math.cos(dl)
     return round((math.degrees(math.atan2(y, x)) + 360) % 360)
+
+
+def range_status(dist_nm: float, payload_lbs: float) -> str:
+    """Mirrors evaluateRangeEnvelope in shared/routing.ts for NCU-M."""
+    curve = [(p["payloadLbs"], p["rangeNm"]) for p in FLEET["classes"]["NCU-M"]["rangeCurve"]]
+    if payload_lbs > curve[-1][0]:
+        return "EXCEEDS_ENVELOPE"
+    max_nm = next(
+        r0 + (payload_lbs - p0) / (p1 - p0) * (r1 - r0)
+        for (p0, r0), (p1, r1) in zip(curve, curve[1:])
+        if payload_lbs <= p1
+    )
+    if dist_nm > max_nm:
+        return "EXCEEDS_ENVELOPE"
+    return "NEAR_LIMIT" if dist_nm > max_nm * 0.9 else "WITHIN_RANGE"
 
 
 def build_waypoints(origin: tuple, dest: tuple, cruise_alt: int, method: str) -> list[dict]:
@@ -210,7 +227,7 @@ def generate_seed_datasets() -> dict[str, list[dict]]:
 
         mission_id = f"MSN-LL-{m_idx:03d}"
         fp_id = f"FP-LL-{m_idx:03d}"
-        assigned_ac = f"MV250-{m_idx:02d}" if m_idx <= 28 else ""
+        assigned_ac = f"NCU-M-{m_idx:02d}" if m_idx <= 28 else ""
         priority = "FLASH" if delivery in ("RPUR", "LZ-CASIGURAN", "LZ-BONTOC") else ("IMMEDIATE" if m_idx % 3 == 0 else "PRIORITY")
         cruise_alt = 11000 if delivery in ("RPUB", "LZ-BONTOC", "RPUR") else 8500
         wps = build_waypoints(p_af, d_af, cruise_alt, method)
@@ -254,7 +271,7 @@ def generate_seed_datasets() -> dict[str, list[dict]]:
             "cruiseSpeedKts": 175,
             "estimatedFuelBurnLbs": burn,
             "fuelReserveLbs": max(0, 1100 - burn),
-            "rangeEnvelopeStatus": "WITHIN_TACTICAL_250NM" if dist <= 250 else "WITHIN_INTRA_THEATER_750NM",
+            "rangeEnvelopeStatus": range_status(dist, wt),
             "weatherHazardRisk": "MODERATE" if delivery in ("RPUB", "LZ-BONTOC", "RPUR") else "LOW",
             "approvalStatus": "ACTIVE" if assigned_ac else "VALIDATED",
             "approvedBy": "JTF-LUZON-AOC",
@@ -274,8 +291,8 @@ def generate_seed_datasets() -> dict[str, list[dict]]:
                     "priority": priority,
                     "sender": "JTF-LUZON-C2 (CLARK)" if m_idx % 2 == 1 else f"LIFELINE-{m_idx:02d}",
                     "recipient": f"LIFELINE-{m_idx:02d}" if m_idx % 2 == 1 else "JTF-LUZON-C2 (CLARK)",
-                    "channel": "SATCOM_BLOS" if m_idx % 2 == 1 else "MATRIX_AUTONOMY",
-                    "aircraftId": f"MV250-{m_idx:02d}",
+                    "channel": "SATCOM_BLOS" if m_idx % 2 == 1 else "AUTONOMY_LINK",
+                    "aircraftId": f"NCU-M-{m_idx:02d}",
                     "missionId": mission_id,
                     "airfieldId": delivery,
                     "body": f"{mission_id} {pickup}->{delivery} ({wt} lbs {cat} via {method}).",
@@ -288,7 +305,7 @@ def generate_seed_datasets() -> dict[str, list[dict]]:
     for idx in range(1, 51):
         sq_name, home_id = SQUADRONS[(idx - 1) % len(SQUADRONS)]
         home = airfield_map[home_id]
-        ac_id = f"MV250-{idx:02d}"
+        ac_id = f"NCU-M-{idx:02d}"
         callsign = f"LIFELINE-{idx:02d}"
         status = "EMERGENCY" if idx == 15 else ("IN_FLIGHT" if idx <= 28 else ("LOADING" if idx <= 32 else ("UNLOADING" if idx == 33 else ("READY" if idx <= 44 else ("REFUELING" if idx <= 47 else ("MAINTENANCE" if idx <= 49 else "READY"))))))
         linked = active_by_ac.get(ac_id)
@@ -315,12 +332,13 @@ def generate_seed_datasets() -> dict[str, list[dict]]:
         aircraft_rows.append(
             {
                 "aircraftId": ac_id,
+                "vehicleClass": "NCU-M",
                 "callsign": callsign,
-                "serialNumber": f"BETA-MV250-2026-{1000 + idx}",
+                "serialNumber": f"NCU-M-SN-2026-{1000 + idx}",
                 "squadron": sq_name,
                 "status": status,
-                "autonomyMode": "SUPERVISED_BLOS" if status == "EMERGENCY" else ("MATRIX_AUTONOMOUS" if status == "IN_FLIGHT" else "GROUND_IDLE"),
-                "autonomyFirmware": "MATRIX-v4.8.2-BLOS",
+                "autonomyMode": "SUPERVISED_BLOS" if status == "EMERGENCY" else ("AUTONOMOUS" if status == "IN_FLIGHT" else "GROUND_IDLE"),
+                "autonomyFirmware": "AUTONOMY-v4.8.2-BLOS",
                 "homeAirfieldId": home_id,
                 "currentAirfieldId": cur_af,
                 "assignedMissionId": msn_id,
@@ -338,7 +356,7 @@ def generate_seed_datasets() -> dict[str, list[dict]]:
                 "maxPayloadLbs": 2000.0,
                 "cabinVolumeUsedCuFt": vol,
                 "jmicLoaded": jmic,
-                "turbogeneratorHours": round(RNG.uniform(110, 680), 1),
+                "engineHours": round(RNG.uniform(110, 680), 1),
                 "offboardPowerActive": idx == 33,
                 "healthScorePct": RNG.randint(92, 100) if status != "MAINTENANCE" else RNG.randint(71, 84),
                 "sortiesCompleted": RNG.randint(4, 18),
@@ -349,7 +367,7 @@ def generate_seed_datasets() -> dict[str, list[dict]]:
 
     return {
         "airfields": airfield_rows,
-        "mv250_aircraft": aircraft_rows,
+        "cargo_uas": aircraft_rows,
         "transport_missions": mission_rows,
         "flight_plans": flight_plan_rows,
         "c2_messages": c2_rows,
@@ -376,9 +394,9 @@ def export_local_datasets(out_dir: Path) -> None:
 
 # Palantir Foundry Transform entrypoints (active when deployed in Foundry Code Repositories)
 if transform_df is not None and Output is not None:
-    @transform_df(Output("/LuzonLifeline/datasets/mv250_aircraft"))
-    def build_mv250_aircraft(ctx):  # pragma: no cover
-        return ctx.spark_session.createDataFrame(generate_seed_datasets()["mv250_aircraft"])
+    @transform_df(Output("/LuzonLifeline/datasets/cargo_uas"))
+    def build_cargo_uas(ctx):  # pragma: no cover
+        return ctx.spark_session.createDataFrame(generate_seed_datasets()["cargo_uas"])
 
 
 if __name__ == "__main__":

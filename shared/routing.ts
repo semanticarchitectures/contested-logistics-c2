@@ -6,32 +6,21 @@ import type {
   Waypoint,
   WeatherHazard,
 } from './types';
+import { FLEET, fuelCapacityLbs, rangeNm } from './performance';
+
+const NCU_M = FLEET.classes['NCU-M'];
 
 /**
- * Authoritative BETA Technologies MV250 Performance Envelope
- * - Series Hybrid-Electric VTOL UAV (GE Aerospace 1.3 MW turbogenerator + Sikorsky Matrix Autonomy)
- * - Four fixed-pitch lift propellers + single variable-pitch pusher propeller
- * - Military fuel compatible: JP-8 / JP-5 / NATO F-34 / F-44
+ * NCU-M limits for the current single-class simulation. Class values come from fleetClasses.json. The
+ * burn rates below are the old hourly model, which task 4.2 replaces with the per-class model.
  */
-export const MV250_SPECS = {
-  model: 'BETA Technologies MV250',
-  propulsion: 'Series Hybrid-Electric VTOL (GE 1.3 MW Turbogenerator)',
-  autonomySuite: 'Sikorsky MATRIX™ Autonomous Flight Control',
-  maxPayloadLbs: 2000,
-  cabinVolumeCuFt: 250,
-  maxJmicContainers: 3,
-  cruiseSpeedKts: 175,
-  ferrySpeedKts: 165,
-  tacticalRangeFullPayloadNm: 250, // 2,000 lb payload
-  intraTheaterRange1000LbNm: 750, // 1,000 lb payload
-  ferryRangeZeroPayloadNm: 1300, // 0 lb payload / ISR ferry profile
-  maxEnduranceHrs: 12,
-  serviceCeilingFt: 20000,
-  standardCruiseAltFt: 8500,
-  maxFuelLbs: 1100, // JP-8 usable fuel
-  baseFuelBurnLbsPerHr: 125, // Baseline cruise burn at ~175 kts
+export const NCU_M_SPECS = {
+  maxPayloadLbs: NCU_M.maxPayloadLbs.value,
+  maxJmicContainers: NCU_M.maxJmic.value,
+  cruiseSpeedKts: NCU_M.cruiseKts.value,
+  maxFuelLbs: Math.round(fuelCapacityLbs('NCU-M')),
+  baseFuelBurnLbsPerHr: 125,
   vtolTransitionBurnLbs: 28, // Per vertical takeoff/landing cycle
-  offboardPowerKw: 1000, // >1.0 MW available for ground units / airborne payloads
 } as const;
 
 const DEG_TO_RAD = Math.PI / 180;
@@ -73,19 +62,12 @@ export function bearingDeg(
   return Math.round(deg);
 }
 
-/**
- * Computes max allowable range (nm) for a given cargo payload (lbs)
- * piecewise-linearly interpolated across the official MV250 payload-range curve:
- *   0 lbs     -> 1,300 nm (ferry)
- *   1,000 lbs -> 750 nm (intra-theater)
- *   2,000 lbs -> 250 nm (tactical full payload)
- */
+/** Share of the maximum range above which a route is flagged NEAR_LIMIT. */
+const NEAR_LIMIT_SHARE = 0.9;
+
+/** Maximum NCU-M range (nm) at a payload, from the class range curve. */
 export function maxRangeForPayloadNm(payloadLbs: number): number {
-  const clamped = Math.max(0, Math.min(MV250_SPECS.maxPayloadLbs, payloadLbs));
-  if (clamped <= 1000) {
-    return 1300 - (clamped / 1000) * (1300 - 750);
-  }
-  return 750 - ((clamped - 1000) / 1000) * (750 - 250);
+  return rangeNm('NCU-M', Math.max(0, Math.min(NCU_M_SPECS.maxPayloadLbs, payloadLbs)));
 }
 
 export function evaluateRangeEnvelope(
@@ -97,28 +79,23 @@ export function evaluateRangeEnvelope(
   feasible: boolean;
 } {
   const maxAllowedNm = maxRangeForPayloadNm(payloadLbs);
-  if (payloadLbs > MV250_SPECS.maxPayloadLbs || distanceNm > maxAllowedNm) {
+  if (payloadLbs > NCU_M_SPECS.maxPayloadLbs || distanceNm > maxAllowedNm) {
     return { status: 'EXCEEDS_ENVELOPE', maxAllowedNm, feasible: false };
   }
-  if (distanceNm <= 250) {
-    return { status: 'WITHIN_TACTICAL_250NM', maxAllowedNm, feasible: true };
-  }
-  if (distanceNm <= 750) {
-    return { status: 'WITHIN_INTRA_THEATER_750NM', maxAllowedNm, feasible: true };
-  }
-  return { status: 'FERRY_PROFILE_1300NM', maxAllowedNm, feasible: true };
+  const status = distanceNm > maxAllowedNm * NEAR_LIMIT_SHARE ? 'NEAR_LIMIT' : 'WITHIN_RANGE';
+  return { status, maxAllowedNm, feasible: true };
 }
 
 export function estimateFuelBurnLbs(
   distanceNm: number,
   payloadLbs: number,
-  cruiseSpeedKts: number = MV250_SPECS.cruiseSpeedKts
+  cruiseSpeedKts: number = NCU_M_SPECS.cruiseSpeedKts
 ): number {
   const flightHours = distanceNm / Math.max(110, cruiseSpeedKts);
-  const payloadFactor = 1 + (payloadLbs / MV250_SPECS.maxPayloadLbs) * 0.34;
+  const payloadFactor = 1 + (payloadLbs / NCU_M_SPECS.maxPayloadLbs) * 0.34;
   const burn =
-    flightHours * MV250_SPECS.baseFuelBurnLbsPerHr * payloadFactor +
-    MV250_SPECS.vtolTransitionBurnLbs * 2;
+    flightHours * NCU_M_SPECS.baseFuelBurnLbsPerHr * payloadFactor +
+    NCU_M_SPECS.vtolTransitionBurnLbs * 2;
   return Math.round(burn);
 }
 
@@ -176,7 +153,7 @@ export function assessWeatherRisk(
 }
 
 /**
- * Generates an ordered, weather-aware MV250 flight plan between two airfields/LZs.
+ * Generates an ordered, weather-aware NCU-M flight plan between two airfields/LZs.
  */
 export function buildFlightPlanRoute(params: {
   origin: Airfield;
@@ -215,7 +192,7 @@ export function buildFlightPlanRoute(params: {
       ? 155
       : routeType === 'HIGH_ALTITUDE_FERRY'
       ? 180
-      : MV250_SPECS.cruiseSpeedKts;
+      : NCU_M_SPECS.cruiseSpeedKts;
 
   const midLat = (origin.latitude + destination.latitude) / 2;
   const midLon = (origin.longitude + destination.longitude) / 2;
@@ -349,7 +326,7 @@ export function buildFlightPlanRoute(params: {
     payloadLbs,
     cruiseSpeedKts
   );
-  const fuelReserveLbs = Math.max(0, Math.round(MV250_SPECS.maxFuelLbs - estimatedFuelBurnLbs));
+  const fuelReserveLbs = Math.max(0, Math.round(NCU_M_SPECS.maxFuelLbs - estimatedFuelBurnLbs));
   const envelope = evaluateRangeEnvelope(totalDistanceNm, payloadLbs);
   const wx = assessWeatherRisk(waypoints, hazards);
 

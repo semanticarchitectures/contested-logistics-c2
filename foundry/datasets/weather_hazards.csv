@@ -1,5 +1,5 @@
 hazardId,name,hazardType,severity,centerLat,centerLon,radiusNm,maxWindKts,ceilingFt,advisoryText,active
 WX-AMIHAN-CORE,Typhoon Amihan Remnant Eye-Wall Cell,TYPHOON_REMNANT,EXTREME,16.95,119.85,38.0,58,600,Exiting Lingayen Gulf / South China Sea. Severe convective shear and 55+ kt gusts.,True
 WX-SIERRA-MADRE,Sierra Madre Orographic Turbulence Cell,SEVERE_TURBULENCE,HIGH,16.35,121.85,26.0,42,1100,Strong easterly moisture feeder band slamming Sierra Madre ridge.,True
-WX-CORDILLERA-OBSC,Cordillera Ridge Cloud Obscuration,MOUNTAIN_OBSCURATION,HIGH,16.72,120.85,22.0,34,900,Low IMC ceilings over Baguio-Bontoc ridge; MATRIX terrain-following radar required.,True
+WX-CORDILLERA-OBSC,Cordillera Ridge Cloud Obscuration,MOUNTAIN_OBSCURATION,HIGH,16.72,120.85,22.0,34,900,Low IMC ceilings over Baguio-Bontoc ridge; Terrain-following radar required.,True
 WX-CAGAYAN-FLOOD,Cagayan Basin Monsoon Squall Line,FLOOD_ZONE,MODERATE,17.42,121.62,24.0,29,1800,Persistent heavy rain cells over flooded Cagayan River valley.,True

@@ -19,6 +19,6 @@
       "@osdk-local/*": ["src/osdk/*"]
     }
   },
-  "include": ["src", "shared", "server", "tests"],
+  "include": ["src", "shared", "server", "tests", "scripts"],
   "exclude": ["node_modules", "dist", "foundry/functions"]
 }

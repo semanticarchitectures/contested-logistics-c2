@@ -11,7 +11,7 @@ function foundryEmulatorPlugin(): Plugin {
       if (process.env.VITEST) return;
       const { app, store, stop } = createFoundryEmulatorApp();
       console.log(
-        `[Palantir Foundry Emulator] Mounted on Vite dev server — Ontology ${ONTOLOGY_RID} (${store.aircraft.length} BETA MV250 UAVs)`
+        `[Palantir Foundry Emulator] Mounted on Vite dev server — Ontology ${ONTOLOGY_RID} (${store.aircraft.length} NCU-M aircraft)`
       );
       server.middlewares.use((req, res, next) => {
         if (req.url?.startsWith('/api/')) {

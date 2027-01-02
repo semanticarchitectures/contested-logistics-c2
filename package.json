@@ -3,12 +3,13 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Palantir Foundry OSDK Contested Logistics & Typhoon Disaster Relief C2 Demonstration for a 50-aircraft BETA Technologies MV250 Cargo UAV Fleet over Luzon",
+  "description": "Palantir Foundry OSDK Contested Logistics & Typhoon Disaster Relief C2 Demonstration for a 50-aircraft NCU-M Cargo UAS Fleet over Luzon",
   "scripts": {
     "dev": "vite",
     "start": "tsx server/index.ts",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
+    "generate": "tsx scripts/generate-fleet-classes.ts",
     "seed": "python3 foundry/transforms/seed_theater_datasets.py",
     "test": "vitest run"
   },

@@ -1,32 +1,34 @@
 import { describe, expect, it } from 'vitest';
 import {
-  MV250_SPECS,
+  NCU_M_SPECS,
   assessWeatherRisk,
   buildFlightPlanRoute,
   evaluateRangeEnvelope,
   maxRangeForPayloadNm,
-} from '../shared/mv250Specs';
+} from '../shared/routing';
 import { FoundryOntologyStore } from '../server/ontologyStore';
 import { TheaterSimulationEngine } from '../server/simulationEngine';
 import {
-  computeMv250MaxRangeNm,
+  computeMaxRangeNm,
   validateTransportMissionInput,
 } from '../foundry/functions/src/index';
 import { normalizeFoundryObject } from '../src/osdk/client';
 import type { Airfield, FlightPlan } from '../shared/types';
 
-describe('BETA Technologies MV250 Performance Envelope & Foundry Functions', () => {
-  it('enforces the official payload-range curve (250nm @ 2000lb, 750nm @ 1000lb, 1300nm @ 0lb)', () => {
+describe('NCU-M Performance Envelope & Foundry Functions', () => {
+  it('enforces the payload-range curve (250nm @ 2000lb, 750nm @ 1000lb, 1300nm @ 0lb)', () => {
     expect(maxRangeForPayloadNm(2000)).toBe(250);
     expect(maxRangeForPayloadNm(1000)).toBe(750);
     expect(maxRangeForPayloadNm(0)).toBe(1300);
-    expect(computeMv250MaxRangeNm(1500)).toBe(500);
+    expect(computeMaxRangeNm(1500)).toBe(500);
 
     expect(evaluateRangeEnvelope(220, 2000).feasible).toBe(true);
-    expect(evaluateRangeEnvelope(220, 2000).status).toBe('WITHIN_TACTICAL_250NM');
+    expect(evaluateRangeEnvelope(220, 2000).status).toBe('WITHIN_RANGE');
     expect(evaluateRangeEnvelope(450, 1000).feasible).toBe(true);
-    expect(evaluateRangeEnvelope(450, 1000).status).toBe('WITHIN_INTRA_THEATER_750NM');
-    expect(evaluateRangeEnvelope(1100, 200).status).toBe('FERRY_PROFILE_1300NM');
+    expect(evaluateRangeEnvelope(450, 1000).status).toBe('WITHIN_RANGE');
+    expect(evaluateRangeEnvelope(225, 2000).status).toBe('WITHIN_RANGE'); // exactly 90%
+    expect(evaluateRangeEnvelope(226, 2000).status).toBe('NEAR_LIMIT');
+    expect(evaluateRangeEnvelope(1100, 200).status).toBe('NEAR_LIMIT');
     expect(evaluateRangeEnvelope(450, 2000).feasible).toBe(false);
     expect(evaluateRangeEnvelope(450, 2000).status).toBe('EXCEEDS_ENVELOPE');
   });
@@ -96,7 +98,7 @@ describe('BETA Technologies MV250 Performance Envelope & Foundry Functions', () 
 });
 
 describe('Palantir Foundry Ontology Store, OSDK v2 Queries & All 7 Actions', () => {
-  it('initializes exactly 50 MV250 aircraft, 18 Philippine airfields/LZs, and active Luzon missions', () => {
+  it('initializes exactly 50 NCU-M aircraft, 18 Philippine airfields/LZs, and active Luzon missions', () => {
     const store = new FoundryOntologyStore();
     expect(store.aircraft).toHaveLength(50);
     expect(store.airfields).toHaveLength(18);
@@ -106,13 +108,13 @@ describe('Palantir Foundry Ontology Store, OSDK v2 Queries & All 7 Actions', () 
 
     const southernHubs = store.airfields.filter((a) => a.role === 'SOUTHERN_SUPPLY_HUB');
     expect(southernHubs.length).toBeGreaterThanOrEqual(4);
-    expect(store.aircraft.every((a) => a.maxPayloadLbs === MV250_SPECS.maxPayloadLbs)).toBe(true);
+    expect(store.aircraft.every((a) => a.maxPayloadLbs === NCU_M_SPECS.maxPayloadLbs)).toBe(true);
   });
 
   it('supports OSDK v2 fetchObjects ($where, $orderBy, $pageSize) and getObject', () => {
     const store = new FoundryOntologyStore();
 
-    const readyPage = store.fetchObjects('Mv250Aircraft', {
+    const readyPage = store.fetchObjects('CargoUas', {
       where: { status: 'READY' },
       orderBy: { fuelLbs: 'desc' },
       pageSize: 5,
@@ -130,7 +132,7 @@ describe('Palantir Foundry Ontology Store, OSDK v2 Queries & All 7 Actions', () 
     expect(baler?.typhoonDamageLevel).toBe('CATASTROPHIC');
     expect(store.getObject('WeatherHazard', 'WX-AMIHAN-CORE')).toBeDefined();
     expect(store.getObject('CargoDemand', 'DEM-001')).toBeDefined();
-    expect(store.getObject('Mv250Aircraft', 'MV250-01')).toBeDefined();
+    expect(store.getObject('CargoUas', 'NCU-M-01')).toBeDefined();
     expect(store.getObject('TransportMission', 'MSN-LL-001')).toBeDefined();
     expect(store.getObject('FlightPlan', 'FP-LL-001')).toBeDefined();
     expect(store.getObject('C2Message', 'C2-0001')).toBeDefined();
@@ -163,7 +165,7 @@ describe('Palantir Foundry Ontology Store, OSDK v2 Queries & All 7 Actions', () 
         deliveryMethod: 'VTOL_LAND_UNLOAD',
         priority: 'PRIORITY',
       })
-    ).toThrow(/exceeds BETA MV250 payload-range envelope/);
+    ).toThrow(/exceeds NCU-M payload-range envelope/);
 
     expect(() =>
       store.applyAction('createTransportMission', {
@@ -189,7 +191,7 @@ describe('Palantir Foundry Ontology Store, OSDK v2 Queries & All 7 Actions', () 
         deliveryMethod: 'VTOL_LAND_UNLOAD',
         priority: 'ROUTINE',
       })
-    ).toThrow(/exceeds MV250 cabin limit/);
+    ).toThrow(/exceeds NCU-M cabin limit/);
   });
 
   it('executes assignAircraftToMission on a PLANNED mission and rejects non-READY aircraft', () => {
@@ -203,7 +205,7 @@ describe('Palantir Foundry Ontology Store, OSDK v2 Queries & All 7 Actions', () 
         missionId: planned.missionId,
         aircraftId: busyAc.aircraftId,
       })
-    ).toThrow(/select a READY MV250/);
+    ).toThrow(/select a READY NCU-M/);
 
     const res = store.applyAction('assignAircraftToMission', {
       missionId: planned.missionId,
@@ -218,7 +220,7 @@ describe('Palantir Foundry Ontology Store, OSDK v2 Queries & All 7 Actions', () 
 
   it('executes rerouteFlightPlan, clears EMERGENCY on re-routed aircraft, and emits FLIGHT_PLAN_AUTH', () => {
     const store = new FoundryOntologyStore();
-    const emergencyAc = store.aircraft.find((a) => a.aircraftId === 'MV250-15')!;
+    const emergencyAc = store.aircraft.find((a) => a.aircraftId === 'NCU-M-15')!;
     expect(emergencyAc.status).toBe('EMERGENCY');
     const fpId = emergencyAc.activeFlightPlanId!;
 
@@ -233,7 +235,7 @@ describe('Palantir Foundry Ontology Store, OSDK v2 Queries & All 7 Actions', () 
     expect(fp.routeType).toBe('COASTAL_LOW_LEVEL');
     expect(fp.cruiseAltitudeFt).toBe(4500);
     expect(emergencyAc.status).toBe('IN_FLIGHT');
-    expect(emergencyAc.autonomyMode).toBe('MATRIX_AUTONOMOUS');
+    expect(emergencyAc.autonomyMode).toBe('AUTONOMOUS');
     expect(store.c2Messages[0].messageType).toBe('FLIGHT_PLAN_AUTH');
   });
 
@@ -247,7 +249,7 @@ describe('Palantir Foundry Ontology Store, OSDK v2 Queries & All 7 Actions', () 
       sender: 'JTF-LUZON-C2 (CLARK)',
       recipient: 'LIFELINE-01',
       channel: 'SATCOM_BLOS',
-      aircraftId: 'MV250-01',
+      aircraftId: 'NCU-M-01',
       body: 'Confirm Baler Pad 2 clearance prior to VTOL descent.',
     });
     expect(sent.validation.result).toBe('VALID');
